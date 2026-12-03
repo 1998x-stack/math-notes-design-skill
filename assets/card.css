@@ -73,3 +73,19 @@
 .card:not([data-mode=editorial]) svg .grid{opacity:.18}
 .card:not([data-mode=editorial]).layout-cover .takeaway{font-size:48px}
 .card[data-mode=classroom].layout-visual .figure svg{max-height:430px}
+/* V4 channel identity: one reserved quiet footer, no account aliasing. */
+.card footer{font-size:32px;gap:16px;padding-top:14px;align-items:center}
+.card footer .brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;min-width:0;white-space:normal;letter-spacing:0;line-height:1.35}
+.card footer .brand span{white-space:nowrap;letter-spacing:0}
+.card footer .brand-name{color:var(--ink);font-weight:500}
+.card footer .brand-platform{font-size:30px}
+.card footer .brand-id{font-size:30px;font-variant-numeric:tabular-nums}
+.card footer .page-index{font-size:28px;flex:none}
+.card[data-language^=en]{--sans:Arial,"Noto Sans CJK SC",sans-serif;--title-font:Georgia,"Noto Serif CJK SC",serif;overflow-wrap:break-word}
+.card[data-language^=en][data-theme=textbook],.card[data-language^=en][data-theme=morandi],.card[data-language^=en][data-theme=dark-tech],.card[data-language^=en][data-theme=bauhaus],.card[data-language^=en][data-mode=parent-feed]{--title-font:var(--sans)}
+.card[data-language^=en] footer .brand-name{font-family:"Noto Sans CJK SC","PingFang SC",sans-serif}
+.card[data-language^=en]:not([data-mode=editorial]).layout-cover h1{font-size:112px;line-height:1.09;letter-spacing:-1px}
+.card[data-language^=en]:not([data-mode=editorial]) h1{font-size:76px;line-height:1.15}
+.card[data-language^=en]:not([data-mode=editorial]) p,.card[data-language^=en]:not([data-mode=editorial]) .takeaway{line-height:1.36}
+.card[data-stage=primary]:not([data-mode=editorial]) .block p{font-size:48px;line-height:1.42}
+.card[data-stage=primary]:not([data-mode=editorial]) .figure svg{max-height:430px}

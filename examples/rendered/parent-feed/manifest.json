@@ -62,19 +62,19 @@
   "files": [
     {
       "name": "card-01.png",
-      "sha256": "c2562e7e5438231366a6ddb660b6b042ea5570776034f175c59befc7f9d2bca4"
+      "sha256": "1d72cfd578565c3d0c37bcaff9630cbee832602a99a4f66c16e58f003d7a9482"
     },
     {
       "name": "card-02.png",
-      "sha256": "1212747953f252476b863e8921a3dd663a337cead7d90e7289607c83e2721816"
+      "sha256": "bafe8d5fd566e285217fb8cce516d9a7cff3eccde08afc6c02296829eaa22108"
     },
     {
       "name": "card-03.png",
-      "sha256": "77c23955d33d89b92cec7a5935fc0941f361c0755baf98e298995726ba917b69"
+      "sha256": "761767c56d90c0cae446fa2cbc73eb0573465d376bc3e0479ffe48ef3ef41ad0"
     },
     {
       "name": "card-04.png",
-      "sha256": "edab7feafaf9b6a1a33a61f653ba9f2226bf8e67d360ef7c55d3ea6898f049ef"
+      "sha256": "6502c8df6b36f0be563f3c7d353d394fbb0aa17c05aba2073136b525a5e6e76f"
     }
   ],
   "limitations": "Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards."

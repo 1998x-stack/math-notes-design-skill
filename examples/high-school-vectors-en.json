@@ -1,0 +1,80 @@
+{
+  "title": "Dot product: signed projection",
+  "mode": "student-feed",
+  "theme": "academic",
+  "series": "Vectors",
+  "goal": "Calculate a dot product and identify a negative projection.",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "Dot product\nProjection",
+      "lead": "How can two vectors give a scalar?",
+      "eyebrow": "Upper secondary • 5 cards",
+      "figure": "projection",
+      "cue": "Learn",
+      "takeaway": "Read projections and solve a problem."
+    },
+    {
+      "layout": "visual",
+      "purpose": "explain",
+      "title": "Project, then multiply",
+      "lead": "Project a onto the direction of nonzero b.",
+      "figure": "projection",
+      "formula": "<math display=\"block\"><mrow><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>12</mn></mrow></math>",
+      "caption": "a=(3,2), b=(4,0). Projection 3, length of b 4.",
+      "cue": "Key idea",
+      "takeaway": "A signed projection can be positive, zero or negative."
+    },
+    {
+      "layout": "concept",
+      "purpose": "example",
+      "title": "Use coordinates",
+      "lead": "In an orthonormal basis, a=(3,2), b=(4,0).",
+      "formula": "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>b</mi><mn>2</mn></msub></mrow></math>",
+      "blocks": [
+        {
+          "title": "Substitute",
+          "math": "<math display=\"block\"><mrow><mn>3</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>0</mn><mo>=</mo><mn>12</mn></mrow></math>"
+        },
+        {
+          "title": "Why?",
+          "text": "b is along the x-axis; projection is 3."
+        }
+      ],
+      "cue": "Condition",
+      "takeaway": "The formula uses an orthonormal basis."
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "What if it is negative?",
+      "lead": "a=(−3,2), b=(4,0).",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>?</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "Think",
+          "text": "Is the signed projection positive or negative?"
+        }
+      ],
+      "question_id": "negative",
+      "cue": "Try it",
+      "takeaway": "Calculate before turning."
+    },
+    {
+      "layout": "visual",
+      "purpose": "answer",
+      "title": "The answer is −12",
+      "lead": "The projection of a onto b is −3.",
+      "formula": "<math display=\"block\"><mrow><mo>−</mo><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>12</mn></mrow></math>",
+      "answer_to": "negative",
+      "cue": "Check",
+      "takeaway": "If you got +12, check the projection sign.",
+      "figure": "negative-projection"
+    }
+  ],
+  "stage": "high-school",
+  "platform": "xiaohongshu",
+  "language": "en-GB",
+  "content_type": "notes"
+}

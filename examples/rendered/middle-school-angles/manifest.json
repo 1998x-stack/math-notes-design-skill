@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "source": "middle-school-angles.html",
+  "scale": 1,
+  "width": 1080,
+  "height": 1440,
+  "browser_version": "144.0.7559.96",
+  "pages": [
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "purpose": "hook",
+      "headlinePx180": 19.3,
+      "headlineLines": 2,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 2,
+      "layout": "visual",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "purpose": "example",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 95
+    },
+    {
+      "page": 3,
+      "layout": "summary",
+      "theme": "morandi",
+      "mode": "student-feed",
+      "purpose": "recap",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 15.3,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    }
+  ],
+  "files": [
+    {
+      "name": "card-01.png",
+      "sha256": "d8eba5de5ffd25865a794a3b5c7453e919f2ab92f22f916d06eb88ddba866545"
+    },
+    {
+      "name": "card-02.png",
+      "sha256": "229362d705bda8cd58f158d51ef692ef95b8de0646373abb3f2d876c2405055f"
+    },
+    {
+      "name": "card-03.png",
+      "sha256": "fe100bd5a0f5b616668b19d36686131dc62f0f54a225130eda24ba1ca52b164b"
+    }
+  ],
+  "limitations": "Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards."
+}

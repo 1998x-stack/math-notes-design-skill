@@ -168,5 +168,9 @@
       ],
       "takeaway": "先识别问题类型 → 选择表示 → 检查条件 → 完成计算。"
     }
-  ]
+  ],
+  "stage": "high-school",
+  "platform": "xiaohongshu",
+  "language": "zh-CN",
+  "content_type": "notes"
 }

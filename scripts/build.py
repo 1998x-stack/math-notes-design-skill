@@ -5,6 +5,8 @@ from pathlib import Path
 from html import escape
 from figures import FIGURES
 from communication import review
+from profiles import resolve, footer_html, english_leaks
+from figures import render_figure
 ROOT=Path(__file__).resolve().parents[1]
 THEMES=json.loads((ROOT/'assets/themes.json').read_text())
 MODES={'editorial','student-feed','parent-feed','classroom'}
@@ -36,13 +38,14 @@ def block_html(b):
     return out+'</section>'
 def card_html(c,n,total,d):
     require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
-    layout=c.get('layout'); theme=c.get('theme',d.get('theme','academic'))
+    layout=c.get('layout'); theme=c.get('theme',d.get('theme',resolve(d)['level']['theme'] if 'stage' in d else 'academic'))
     require(layout in LAYOUTS,f'card {n}: invalid layout'); require(theme in THEMES,f'card {n}: invalid theme')
     mode=d.get('mode','editorial'); purpose=c.get('purpose','explain')
     require(purpose in PURPOSES,'invalid purpose')
     tokens=THEMES[theme]; styles=';'.join(f'--{k}:{v}' for k,v in tokens.items() if k!='label')
     series=string(d['series'],'series',70); title=string(c.get('title'),'title',55)
-    out=f'<article class="card layout-{layout}" style="{styles}" data-layout="{layout}" data-theme="{theme}" data-mode="{mode}" data-purpose="{purpose}"><header><span>{series}</span><span>{n:02d} · 数学笔记</span></header><div class="content">'
+    p=resolve(d); level=p['level']['en' if p['english'] else 'zh']; note=('Worked example' if p['content_type']=='exercise' else 'Math notes') if p['english'] else ('习题讲解' if p['content_type']=='exercise' else '数学笔记')
+    out=f'<article class="card layout-{layout}" style="{styles}" data-layout="{layout}" data-theme="{theme}" data-mode="{mode}" data-purpose="{purpose}" data-platform="{p['platform']}" data-stage="{p['stage']}" data-language="{p['language']}" data-content-type="{p['content_type']}"><header><span>{series}</span><span>{level} · {note}</span></header><div class="content">'
     if 'eyebrow' in c: out+=f'<div class="eyebrow">{string(c["eyebrow"],"eyebrow",60)}</div>'
     out+=f'<h1>{title}</h1>'
     if 'lead' in c: out+=f'<p class="lead">{string(c["lead"],"lead",160)}</p>'
@@ -50,20 +53,24 @@ def card_html(c,n,total,d):
     if layout!='visual': out+=formula
     if 'figure' in c:
         require(c['figure'] in FIGURES,f'unknown diagram {c["figure"]}')
-        out+=f'<figure class="figure">{FIGURES[c["figure"]](f"fig{n}")}'
+        out+=f'<figure class="figure">{render_figure(c["figure"],f"fig{n}",p["language"])}'
         if 'caption' in c: out+=f'<figcaption>{string(c["caption"],"caption",120)}</figcaption>'
         out+='</figure>'
     else: require('caption' not in c,'caption requires figure')
     if layout=='visual': out+=formula
     blocks=c.get('blocks',[]); require(isinstance(blocks,list) and len(blocks)<=6,'blocks must be list (max 6)')
     if blocks: out+=f'<div class="blocks" data-count="{len(blocks)}">'+''.join(block_html(b) for b in blocks)+'</div>'
-    if 'takeaway' in c: out+=f'<div class="takeaway"><b>{string(c.get("cue","核心理解"),"cue",20)}</b>{string(c["takeaway"],"takeaway",150)}</div>'
+    if 'takeaway' in c: out+=f'<div class="takeaway"><b>{string(c.get("cue","Key idea" if p["english"] else "核心理解"),"cue",20)}</b>{string(c["takeaway"],"takeaway",150)}</div>'
     else: require('cue' not in c,'cue requires takeaway')
     for key in ('question_id','answer_to'):
         if key in c: string(c[key],key,40)
-    return out+f'</div><footer><span>{string(d.get("footer","理解数学，而不止于解题。"),"footer",80)}</span><span>{n:02d} / {total:02d}</span></footer></article>'
+    return out+'</div>'+footer_html(p,n,total,d.get("footer"))+'</article>'
 def build(d):
-    require(isinstance(d,dict) and set(d)<= {'title','series','theme','footer','cards','mode','goal'},'unknown deck fields')
+    require(isinstance(d,dict) and set(d)<= {'title','series','theme','footer','cards','mode','goal','platform','stage','language','content_type','curriculum','source'},'unknown deck fields')
+    p=resolve(d)
+    for key,maxlen in [('footer',80),('curriculum',100),('source',200)]:
+        if key in d:string(d[key],key,maxlen)
+    if p['english']:require(not english_leaks(d),'untranslated Chinese prose: '+', '.join(english_leaks(d)))
     require(d.get('mode','editorial') in MODES,'invalid mode')
     if 'goal' in d: string(d['goal'],'goal',120)
     require('series' in d,'missing series'); string(d['series'],'series',70)
@@ -72,8 +79,8 @@ def build(d):
     content='\n'.join(card_html(c,i,len(cards),d) for i,c in enumerate(cards,1))
     result=review(d); require(result['status']!='FAIL','communication preflight: '+ '; '.join(result['errors']))
     template=(ROOT/'assets/template.html').read_text(); css=(ROOT/'assets/card.css').read_text()
-    values={'TITLE':string(d.get('title'),'title',100),'CSS':css,'CARDS':content}
-    return re.sub(r'@@(TITLE|CSS|CARDS)@@',lambda m:values[m.group(1)],template)
+    values={'TITLE':string(d.get('title'),'title',100),'CSS':css,'CARDS':content,'LANG':p['language'],'ARIA':'Math notes' if p['english'] else '数学笔记'}
+    return re.sub(r'@@(TITLE|CSS|CARDS|LANG|ARIA)@@',lambda m:values[m.group(1)],template)
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('input',type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args()
     try: result=build(json.loads(a.input.read_text(encoding='utf-8')))

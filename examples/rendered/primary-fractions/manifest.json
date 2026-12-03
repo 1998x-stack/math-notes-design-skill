@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "source": "primary-fractions.html",
+  "scale": 1,
+  "width": 1080,
+  "height": 1440,
+  "browser_version": "144.0.7559.96",
+  "pages": [
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "purpose": "hook",
+      "headlinePx180": 19.3,
+      "headlineLines": 2,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 2,
+      "layout": "visual",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "purpose": "explain",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 87
+    },
+    {
+      "page": 3,
+      "layout": "concept",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "purpose": "example",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 4,
+      "layout": "concept",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "purpose": "practice",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 5,
+      "layout": "concept",
+      "theme": "matcha",
+      "mode": "student-feed",
+      "purpose": "answer",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    }
+  ],
+  "files": [
+    {
+      "name": "card-01.png",
+      "sha256": "2b14e6aaa3049f92412e54d5ccfa9880cb2b675d525b67c5dcd0395cf972fccc"
+    },
+    {
+      "name": "card-02.png",
+      "sha256": "83dad20b5465810c91bd48de770854d508bedcf5045e1b343099ee4c518f6bb7"
+    },
+    {
+      "name": "card-03.png",
+      "sha256": "1aaea864b4f31de40de52439464b623e595f7998b7db881f34353df690a85185"
+    },
+    {
+      "name": "card-04.png",
+      "sha256": "aba5cebb53c47c2c4445ad129d8dc43a43b9fdbe5989b7fe3bfc6e48944c1c58"
+    },
+    {
+      "name": "card-05.png",
+      "sha256": "550dc05fb72179cf15ee9089eff4897a902cd88916d6870514a76b27d25dd170"
+    }
+  ],
+  "limitations": "Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards."
+}

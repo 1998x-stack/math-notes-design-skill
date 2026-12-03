@@ -1,0 +1,73 @@
+{
+  "title": "微分：切线斜率",
+  "series": "A-Level · Pure Maths",
+  "stage": "a-level",
+  "language": "zh-CN",
+  "platform": "xiaohongshu",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "会求多项式函数在指定点的切线斜率。",
+  "source": "原创练习，非考试局真题",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "求切线斜率\n先求导",
+      "cue": "学习目标",
+      "takeaway": "先求导，再代入。",
+      "eyebrow": "A-Level · 5张图",
+      "lead": "x=1 时切线的斜率是多少？",
+      "figure": "derivative"
+    },
+    {
+      "layout": "visual",
+      "purpose": "explain",
+      "title": "从割线到切线",
+      "cue": "关键",
+      "takeaway": "导数给出切线斜率。",
+      "figure": "derivative",
+      "lead": "y=x² 的斜率随 x 改变。",
+      "formula": "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>"
+    },
+    {
+      "layout": "concept",
+      "purpose": "example",
+      "title": "求 x=1 处的斜率",
+      "cue": "结论",
+      "takeaway": "切线斜率为2。",
+      "lead": "已知 y=x²，对 x 求导。",
+      "formula": "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>",
+      "blocks": [
+        {
+          "title": "代入 x=1",
+          "math": "<math display=\"block\"><mrow><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math>"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "换个函数试一试",
+      "cue": "独立试做",
+      "takeaway": "先求导，再代入。",
+      "lead": "求 y=x³ 在 x=2 处的切线斜率。",
+      "question_id": "d1"
+    },
+    {
+      "layout": "concept",
+      "purpose": "answer",
+      "title": "斜率为12",
+      "cue": "检查",
+      "takeaway": "不要在求导前代入。",
+      "lead": "应用幂函数求导法则。",
+      "answer_to": "d1",
+      "formula": "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+      "blocks": [
+        {
+          "title": "代入 x=2",
+          "math": "<math display=\"block\"><mrow><mn>3</mn><mo>×</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>12</mn></mrow></math>"
+        }
+      ]
+    }
+  ]
+}

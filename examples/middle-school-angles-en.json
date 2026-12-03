@@ -1,0 +1,50 @@
+{
+  "title": "Angles in an isosceles triangle",
+  "series": "Geometry",
+  "stage": "middle-school",
+  "language": "en",
+  "platform": "douyin",
+  "content_type": "exercise",
+  "mode": "student-feed",
+  "goal": "Use equal base angles and the angle sum to find the apex angle.",
+  "source": "Original worked example",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "Find the\nmissing angle",
+      "cue": "Goal",
+      "takeaway": "Use two known angles.",
+      "eyebrow": "Lower secondary • Geometry",
+      "lead": "Two base angles are 50° each.",
+      "figure": "triangle-question"
+    },
+    {
+      "layout": "visual",
+      "purpose": "example",
+      "title": "Subtract the base angles",
+      "cue": "Reason",
+      "takeaway": "Triangle angles sum to 180°.",
+      "lead": "Both base angles are 50°.",
+      "figure": "triangle-angles",
+      "formula": "<math display=\"block\"><mrow><mn>180</mn><mo>°</mo><mo>−</mo><mn>2</mn><mo>×</mo><mn>50</mn><mo>°</mo><mo>=</mo><mn>80</mn><mo>°</mo></mrow></math>"
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "Remember the conditions",
+      "cue": "Check",
+      "takeaway": "Which sides and angles are equal?",
+      "blocks": [
+        {
+          "title": "Equal sides",
+          "text": "The angles opposite equal sides are equal."
+        },
+        {
+          "title": "Angle sum",
+          "text": "Subtract the two known angles from 180°."
+        }
+      ]
+    }
+  ]
+}

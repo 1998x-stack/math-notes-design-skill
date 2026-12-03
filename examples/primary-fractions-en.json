@@ -1,0 +1,72 @@
+{
+  "title": "Fractions: equal parts",
+  "series": "Primary maths",
+  "stage": "primary",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "Read a fraction from equal parts and solve a new example.",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "Fractions\nEqual parts",
+      "cue": "Learn",
+      "takeaway": "Read a fraction from a diagram.",
+      "eyebrow": "Primary maths • 5 cards",
+      "lead": "Each part must be the same size.",
+      "figure": "fraction-bar"
+    },
+    {
+      "layout": "visual",
+      "purpose": "explain",
+      "title": "What is three quarters?",
+      "cue": "Remember",
+      "takeaway": "Bottom: total parts. Top: chosen parts.",
+      "figure": "fraction-bar",
+      "formula": "<math display=\"block\"><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></math>",
+      "caption": "Four equal parts; three are shaded."
+    },
+    {
+      "layout": "concept",
+      "purpose": "example",
+      "title": "Read the fraction",
+      "cue": "Answer",
+      "takeaway": "Five eighths.",
+      "lead": "A sheet has 8 equal parts; 5 are shaded.",
+      "formula": "<math display=\"block\"><mrow><mfrac><mn>5</mn><mn>8</mn></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "Count the parts",
+          "text": "8 equal parts; 5 shaded."
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "Your turn",
+      "cue": "Try it",
+      "takeaway": "Write the fraction before turning.",
+      "lead": "A whole has 6 equal parts; take 2.",
+      "question_id": "f1",
+      "blocks": [
+        {
+          "title": "Question",
+          "text": "What fraction is chosen?"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "purpose": "answer",
+      "title": "Answer: two sixths",
+      "cue": "Check",
+      "takeaway": "Denominator 6, numerator 2.",
+      "formula": "<math display=\"block\"><mrow><mfrac><mn>2</mn><mn>6</mn></mfrac></mrow></math>",
+      "answer_to": "f1",
+      "lead": "6 equal parts; 2 chosen."
+    }
+  ],
+  "platform": "xiaohongshu",
+  "language": "en-GB"
+}

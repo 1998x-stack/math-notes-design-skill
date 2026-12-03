@@ -71,5 +71,9 @@
       "cue": "下一步",
       "takeaway": "不会就补一个同类例题；会了再换题，不用比较分数。"
     }
-  ]
+  ],
+  "stage": "high-school",
+  "platform": "xiaohongshu",
+  "language": "zh-CN",
+  "content_type": "notes"
 }

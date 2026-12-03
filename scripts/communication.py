@@ -1,5 +1,6 @@
 """Preflight for audience-specific decks. Rules are editorial proxies, not engagement predictions."""
 import re, unicodedata, xml.etree.ElementTree as ET
+from profiles import resolve
 
 def weight(s):
     return sum(1 if unicodedata.east_asian_width(c) in ('W','F','A') else .55 for c in s if not c.isspace())
@@ -10,25 +11,25 @@ def visible_text(c):
     if c.get('formula'):out.append(''.join(ET.fromstring(c['formula']).itertext()))
     return '\n'.join(out)
 
-RISK=re.compile(r'必提\s*\d*\s*分|保证.{0,8}(提分|满分|上岸)|不看.{0,6}(后悔|吃亏)|再不.{0,8}(来不及|落后)|秒杀所有|点赞自取|评论区领答案|转发才能|\d+%\s*(的)?(学生|家长).{0,8}(不会|做错)')
+RISK=re.compile(r'必提\s*\d*\s*分|保证.{0,8}(提分|满分|上岸)|不看.{0,6}(后悔|吃亏)|再不.{0,8}(来不及|落后)|秒杀所有|点赞自取|评论区领答案|转发才能|\d+%\s*(的)?(学生|家长).{0,8}(不会|做错)|guaranteed?\s+(?:score|marks|grade|A\*)|(?:like|share|comment)\s+(?:to|for)\s+(?:unlock|get)\s+(?:the\s+)?(?:answer|solution)',re.I)
 
 def review(d):
-    mode=d.get('mode','editorial');issues=[];warnings=[];pages=[]
+    profile=resolve(d); mode=d.get('mode','editorial');issues=[];warnings=[];pages=[]
     if mode=='editorial':return {'status':'SKIP','mode':mode,'errors':[],'warnings':['editorial mode: communication checks not applied'],'pages':[]}
     cards=d['cards'];pending={};seen=set();answered=set();
     def err(i,msg):issues.append(f'{i}: {msg}')
     if not d.get('goal','').strip():err('deck','missing observable goal')
     if not 2<=len(cards)<=9:err('deck','audience deck must have 2–9 cards; split larger lessons')
     if cards[0].get('layout')!='cover' or cards[0].get('purpose')!='hook':err(1,'first page must be an explicit cover/hook')
-    if len({c.get('theme',d.get('theme','academic')) for c in cards})>1:err('deck','single theme required in a lesson')
+    if len({c.get('theme',d.get('theme',profile['level']['theme'] if 'stage' in d else 'academic')) for c in cards})>1:err('deck','single theme required in a lesson')
     if RISK.search(d.get('title','')+' '+d.get('goal','')):err('deck','potential misleading or manipulative claim')
     for i,c in enumerate(cards,1):
-        purpose=c.get('purpose');text=visible_text(c);w=round(weight(text),1);tw=round(weight(c['title']),1);blocks=len(c.get('blocks',[]));limit=80 if i==1 else (150 if mode=='classroom' else 170)
+        purpose=c.get('purpose');text=visible_text(c);w=round(weight(text),1);tw=round(weight(c['title']),1);blocks=len(c.get('blocks',[]));limit=80 if i==1 else min(150 if mode=='classroom' else 170,profile['level']['page_budget']); limit+=25 if profile['english'] else 0
         if purpose not in {'hook','explain','example','practice','answer','recap','diagnosis','action'}:err(i,'explicit page purpose required')
         if i>1 and purpose=='hook':err(i,'hook reserved for first page')
-        if tw>(16 if i==1 else 24):err(i,'headline exceeds scan budget')
+        if tw>((22 if i==1 else 30) if profile['english'] else (16 if i==1 else 24)):err(i,'headline exceeds scan budget')
         if w>limit:err(i,f'weighted text {w} exceeds {limit}; split, not shrink')
-        if blocks>(1 if i==1 else 3):err(i,'too many competing blocks')
+        if blocks>(1 if i==1 else profile['level']['max_blocks']):err(i,'too many competing blocks')
         if not c.get('takeaway') or not c.get('cue'):err(i,'explicit labelled takeaway/action required')
         if i==1 and (not c.get('lead') or not c.get('eyebrow')):err(i,'cover requires audience/level context and concrete promise')
         if i==1 and c.get('formula') and c.get('figure'):err(i,'cover has two competing mathematical focal points')
@@ -50,7 +51,9 @@ def review(d):
         pages.append({'page':i,'purpose':purpose,'weighted_chars':w,'headline_weight':tw,'blocks':blocks,'budget':limit})
     if pending:err('deck','practice without answer: '+', '.join(pending))
     purposes={c.get('purpose') for c in cards}
-    if mode in {'student-feed','classroom'} and not {'example','practice','answer'}<=purposes:err('deck','requires worked example, independent practice and feedback')
+    if mode in {'student-feed','classroom'}:
+        if profile['content_type']=='notes' and not {'example','practice','answer'}<=purposes:err('deck','requires worked example, independent practice and feedback')
+        if profile['content_type']=='exercise' and 'example' not in purposes:err('deck','exercise requires a worked example')
     if mode=='parent-feed' and not {'diagnosis','action'}<=purposes:err('deck','requires observable check and concrete supportive action')
     if cards[-1].get('purpose') not in {'answer','recap','action'}:err('deck','last card must provide feedback, recap or next step')
     return {'status':'FAIL' if issues else 'PASS','mode':mode,'errors':issues,'warnings':warnings,'pages':pages,'scope':'Proxy only; no audience comprehension, click rate, or teaching efficacy measured.'}

@@ -1,3 +1,11 @@
+# 4.0.0
+
+- Exact platform branding on every card; default Xiaohongshu, explicit Douyin, English account name retained as registered.
+- Independent stage, language and content-type routing; primary and middle-school examples, A-Level and English examples, eight exact SVG generators with English labels.
+- Stage-specific content budgets; standalone worked-exercise sequence; English typography and fail-closed untranslated-prose check.
+- Brand layout and identity audits; cross-platform and locale matrix; expanded references.
+- Migration: legacy footer tagline remains as HTML tooltip, no longer visible in PNG. Source metadata remains in JSON; important provenance must be authored visibly when relevant. Static 3:4 cards only, not native platform posting.
+
 # Changelog
 
 ## 2.0.0 — editorial redesign

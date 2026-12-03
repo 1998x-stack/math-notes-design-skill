@@ -1,3 +1,7 @@
+# V4 additional gates
+
+Verify exact channel identity on every page and no cross-platform leakage. Validate stage, content_type and locale; inspect both English and Chinese screenshots with long brand. Check stage-specific content budget, exercise conditions and solution, no untranslated text/diagram labels, no invented exam-board provenance. Use `evals/platform_matrix.py`; matrix pass is not evidence of platform acceptance or real learning outcomes.
+
 # 验收与评测
 
 ## 发布门禁（任何 P0 不通过即停止）

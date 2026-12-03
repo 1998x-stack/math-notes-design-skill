@@ -1,3 +1,7 @@
+# V4 routing fields (supersedes legacy footer instructions)
+
+`platform` xiaohongshu/douyin; `stage` primary/middle-school/high-school/a-level; `language` zh-CN/en/en-GB; `content_type` notes/exercise. Optional `curriculum` and `source` are descriptive metadata; include important provenance in card text if readers need it. `footer` is legacy HTML tooltip only. `assets/profiles.json` supplies brand. For English, write all instructional fields in English, including SVG labels (built-in localisation), while original Chinese account name is retained. See [platform branding](platform-branding.md), [curriculum](curriculum-playbook.md), [English localisation](english-localization.md).
+
 # 结构化内容接口
 
 输入为 UTF-8 JSON，完整约束参见 `assets/content.schema.json`。`scripts/build.py` 实际检查字段、类型、主题/布局、文本长度和 MathML 白名单，不依赖 jsonschema 包。

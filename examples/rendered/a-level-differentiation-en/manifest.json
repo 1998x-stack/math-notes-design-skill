@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "source": "a-level-differentiation-en.html",
+  "scale": 1,
+  "width": 1080,
+  "height": 1440,
+  "browser_version": "144.0.7559.96",
+  "pages": [
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "purpose": "hook",
+      "headlinePx180": 18.7,
+      "headlineLines": 2,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 2,
+      "layout": "visual",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "purpose": "explain",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 57
+    },
+    {
+      "page": 3,
+      "layout": "concept",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "purpose": "example",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 4,
+      "layout": "concept",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "purpose": "practice",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 5,
+      "layout": "concept",
+      "theme": "textbook",
+      "mode": "student-feed",
+      "purpose": "answer",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    }
+  ],
+  "files": [
+    {
+      "name": "card-01.png",
+      "sha256": "9a6fb1bf4b0627722b4d549ab889e133cbf858682b792b7d14ec62bdd1529d11"
+    },
+    {
+      "name": "card-02.png",
+      "sha256": "7eb393cce94774acdcd3d66d9fc7b427981cca7dd3b4a0802195674dd6c1e4af"
+    },
+    {
+      "name": "card-03.png",
+      "sha256": "e5a382399c66d3b950a693ec0a1b30d5f1cd8eb5c6e4f5402772631329e4ac36"
+    },
+    {
+      "name": "card-04.png",
+      "sha256": "c8c4588f26b4f628cdf3fba913938b5fc400c34be3cebef67dedc8425ce38b26"
+    },
+    {
+      "name": "card-05.png",
+      "sha256": "04fcf9590fd657d3ea1d29fe81b5fef940274945cdfa34df09e74dde6403b638"
+    }
+  ],
+  "limitations": "Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards."
+}

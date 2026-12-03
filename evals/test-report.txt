@@ -17,6 +17,21 @@ test_title_budget (test_communication.CommunicationTests.test_title_budget) ... 
 test_too_many_blocks (test_communication.CommunicationTests.test_too_many_blocks) ... ok
 test_unanswered (test_communication.CommunicationTests.test_unanswered) ... ok
 test_wrong_link (test_communication.CommunicationTests.test_wrong_link) ... ok
+test_all_figures_bilingual (test_profiles.ProfileTests.test_all_figures_bilingual) ... ok
+test_default (test_profiles.ProfileTests.test_default) ... ok
+test_douyin (test_profiles.ProfileTests.test_douyin) ... ok
+test_english (test_profiles.ProfileTests.test_english) ... ok
+test_english_clickbait (test_profiles.ProfileTests.test_english_clickbait) ... ok
+test_english_mathml_text (test_profiles.ProfileTests.test_english_mathml_text) ... ok
+test_english_reject_untranslated (test_profiles.ProfileTests.test_english_reject_untranslated) ... ok
+test_exact_brand (test_profiles.ProfileTests.test_exact_brand) ... ok
+test_exercise_needs_solution (test_profiles.ProfileTests.test_exercise_needs_solution) ... ok
+test_exercise_short (test_profiles.ProfileTests.test_exercise_short) ... ok
+test_geometry (test_profiles.ProfileTests.test_geometry) ... ok
+test_invalid_routes (test_profiles.ProfileTests.test_invalid_routes) ... ok
+test_primary_budget (test_profiles.ProfileTests.test_primary_budget) ... ok
+test_schema_routes (test_profiles.ProfileTests.test_schema_routes) ... ok
+test_stage_theme (test_profiles.ProfileTests.test_stage_theme) ... ok
 test_contrast (test_skill.SkillTests.test_contrast) ... ok
 test_empty_cards (test_skill.SkillTests.test_empty_cards) ... ok
 test_escape_text (test_skill.SkillTests.test_escape_text) ... ok
@@ -39,6 +54,6 @@ test_unknown_theme (test_skill.SkillTests.test_unknown_theme) ... ok
 test_visual_order (test_skill.SkillTests.test_visual_order) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 0.023s
+Ran 54 tests in 0.042s
 
 OK

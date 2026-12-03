@@ -17,6 +17,21 @@ AUDIT_JS = r'''() => [...document.querySelectorAll('.card')].map((c,i)=>{
  for(const e of c.querySelectorAll('.block')){const q=e.getBoundingClientRect();for(const ch of e.children){const z=ch.getBoundingClientRect();if(!bounds(z,q.left,q.right)||z.bottom>q.bottom+2)errors.push('block child overflow: '+ch.tagName)}}
  for(const e of c.querySelectorAll('svg text')){const q=e.getBBox(),v=e.ownerSVGElement.viewBox.baseVal;if(q.x<v.x-2||q.y<v.y-2||q.x+q.width>v.x+v.width+2||q.y+q.height>v.y+v.height+2)errors.push('SVG label clipped: '+e.textContent)}
  if(b.bottom>f.top+1)errors.push('content overlaps footer');
+ const brand=c.querySelector('footer .brand'), pg=c.querySelector('footer .page-index'), platform=c.dataset.platform;
+ if(!brand||!pg)errors.push('missing brand footer');
+ else {
+  const expected=platform==='douyin'?['上海初高中数学直通车','@emptyandbetter']:['初高中数学','ID: 575281238'];
+  if(!expected.every(x=>brand.textContent.includes(x)))errors.push('wrong platform identity');
+  if((platform==='douyin'&&brand.textContent.includes('575281238'))||(platform==='xiaohongshu'&&brand.textContent.includes('emptyandbetter')))errors.push('cross-platform brand leakage');
+  const br=brand.getBoundingClientRect(), pr=pg.getBoundingClientRect();
+  if(!bounds(br,left,right)||!bounds(pr,left,right)||br.right>pr.left+1||f.bottom>r.bottom-20)errors.push('footer bounds or collision');
+  for(const e of brand.querySelectorAll('span')){const q=e.getBoundingClientRect();if(!bounds(q,left,right)||q.bottom>f.bottom+1||parseFloat(getComputedStyle(e).fontSize)<30)errors.push('brand readability or overflow');}
+  if(br.height>parseFloat(getComputedStyle(brand).lineHeight)*2.1)errors.push('brand wraps beyond two lines');
+ }
+ if(c.dataset.language?.startsWith('en')&&/[\u3400-\u9fff]/.test(c.querySelector('.content').textContent))errors.push('untranslated visible Chinese content');
+ const he=c.querySelector('header'), hl=he.firstElementChild.getBoundingClientRect(), hr2=he.lastElementChild.getBoundingClientRect();
+ if(!bounds(hl,left,right)||!bounds(hr2,left,right)||hl.right>hr2.left+1)errors.push('header metadata overflow');
+
  const mode=c.dataset.mode||'editorial', purpose=c.dataset.purpose, h=c.querySelector('h1'),hr=h.getBoundingClientRect(),hs=getComputedStyle(h);
  const headlinePx180=+(parseFloat(hs.fontSize)/6).toFixed(1), headlineLines=+(hr.height/parseFloat(hs.lineHeight)).toFixed(1);
  const primary=[...c.querySelectorAll('.lead,.block p,.takeaway')].map(e=>parseFloat(getComputedStyle(e).fontSize)/3);

@@ -1,0 +1,73 @@
+{
+  "title": "Differentiation: tangent gradient",
+  "series": "Pure mathematics",
+  "stage": "a-level",
+  "language": "en-GB",
+  "platform": "xiaohongshu",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "Find the gradient of a tangent to a polynomial at a given point.",
+  "source": "Original practice, not an exam-board question",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "Find the\ntangent gradient",
+      "cue": "Learn",
+      "takeaway": "Differentiate, then substitute.",
+      "eyebrow": "A-Level • Pure maths",
+      "lead": "What is the gradient at x = 1?",
+      "figure": "derivative"
+    },
+    {
+      "layout": "visual",
+      "purpose": "explain",
+      "title": "From secant to tangent",
+      "cue": "Key idea",
+      "takeaway": "The derivative gives the tangent gradient.",
+      "figure": "derivative",
+      "lead": "For y = x², the gradient changes with x.",
+      "formula": "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>"
+    },
+    {
+      "layout": "concept",
+      "purpose": "example",
+      "title": "Find the gradient at x = 1",
+      "cue": "Result",
+      "takeaway": "The tangent gradient is 2.",
+      "lead": "Given y = x², differentiate with respect to x.",
+      "formula": "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi></mrow></math>",
+      "blocks": [
+        {
+          "title": "Substitute x = 1",
+          "math": "<math display=\"block\"><mrow><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math>"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "Try a new function",
+      "cue": "Your turn",
+      "takeaway": "Differentiate first, then substitute.",
+      "lead": "Find the tangent gradient of y = x³ at x = 2.",
+      "question_id": "d1"
+    },
+    {
+      "layout": "concept",
+      "purpose": "answer",
+      "title": "The gradient is 12",
+      "cue": "Check",
+      "takeaway": "Do not substitute before differentiating.",
+      "lead": "Apply the power rule.",
+      "answer_to": "d1",
+      "formula": "<math display=\"block\"><mrow><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow></math>",
+      "blocks": [
+        {
+          "title": "At x = 2",
+          "math": "<math display=\"block\"><mrow><mn>3</mn><mo>×</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>12</mn></mrow></math>"
+        }
+      ]
+    }
+  ]
+}

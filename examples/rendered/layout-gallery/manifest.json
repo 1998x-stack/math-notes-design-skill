@@ -43,7 +43,7 @@
       "phoneBodyMin": 12.7,
       "errors": [],
       "warnings": [],
-      "maxGap": 33
+      "maxGap": 30
     },
     {
       "page": 4,
@@ -114,35 +114,35 @@
   "files": [
     {
       "name": "card-01.png",
-      "sha256": "21a8fc43cebe192b1b4028497f583726da0cfffbca1839c05df1a8a1896431d4"
+      "sha256": "e3edb9ffebd4bcd60b001b98d2ee8638e4922fd5e603d4b88d17980cbfb2fb47"
     },
     {
       "name": "card-02.png",
-      "sha256": "c812d567fb8acebe439bb365e0a3fac35515d228b4b50f1e227c1844b3bc127f"
+      "sha256": "fdf4385087b7536cea8a00dd7db188bbfa077e04ca21b6eb820457f974b34b05"
     },
     {
       "name": "card-03.png",
-      "sha256": "7941dc56402aba77e6f0b8fc38667613985d93e45e01279118859362a8f04e9d"
+      "sha256": "d50d4e896da4e9cb0792a048ff03acbb5adad1358949af71a83a73df6325ba0f"
     },
     {
       "name": "card-04.png",
-      "sha256": "f1e74623956ab388f3e5a2cde0dda63e58609a3cccb282b777df653fc7a9d0bd"
+      "sha256": "bf62a1b2a7d688310739ac53916b0bd85abe81200db7369621bfa2233cee095d"
     },
     {
       "name": "card-05.png",
-      "sha256": "1b69167bfbf0002a7821c60a7348093b8a443bd8ee5ec4e8c55e3b9d4d2cae12"
+      "sha256": "ce14c653c2f194db33ec45476ec151455b4f6b394bcae589330e90ed9ed89560"
     },
     {
       "name": "card-06.png",
-      "sha256": "90cd20206e7403106de0959a1eaf109480afeda2728fbc8eb70ad75e4921111d"
+      "sha256": "05489b6b2a17778a15ef9582990052805181d6621c9f38b9f289e55ac5e347c5"
     },
     {
       "name": "card-07.png",
-      "sha256": "00babb0edb02acf1c24691fcdd153362e1c4b50f94fbb50e1fe0d890dc5faa7a"
+      "sha256": "c0dc12ef09267abc120fac3e587dee99bd0e236551337d514b2441b5a3efeb60"
     },
     {
       "name": "card-08.png",
-      "sha256": "b2260a7f7ec788950062dea289e22bc0ddd6af227d64235c31a428f94dd039be"
+      "sha256": "eb38184017444322003df739d9b458e9ed517489b54c113e964af7d02afe3136"
     }
   ],
   "limitations": "Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards."

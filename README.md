@@ -1,3 +1,26 @@
+# Math Note Design Skill v4.0.0
+
+V4 builds on the V3 editorial and communication engine. Default Xiaohongshu branding (`初高中数学`, `575281238`) on every page; explicit Douyin preset (`上海初高中数学直通车`, `emptyandbetter`). Four stages, notes or exercises, Chinese/English/UK-English routing independent of audience. Existing themes/layouts and V3 samples retained and re-rendered. See SKILL.md and new platform-branding, curriculum-playbook, english-localization references.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+python -m playwright install chromium
+python scripts/build.py examples/primary-fractions.json --out output/primary.html
+python scripts/build.py examples/middle-school-angles.json --out output/douyin.html
+python scripts/build.py examples/a-level-differentiation-en.json --out output/alevel.html
+python scripts/export.py output/alevel.html --out output/alevel-png
+python -m unittest discover -s evals -v
+python evals/browser_matrix.py
+python evals/audience_matrix.py
+python evals/platform_matrix.py
+```
+
+Routing fields are optional for backwards compatibility: `platform`, `stage`, `language`, `content_type`, plus optional `curriculum`/`source`. Set stage explicitly for new work. Change platform in a copied JSON and rebuild (do not edit screenshot). Separate deck for each language. Legacy `footer` tagline becomes tooltip, never overrides identity. New stage defaults apply when `stage` is explicit and theme omitted. For mobile content, set mode `student-feed`, `parent-feed` or `classroom`; the low-level builder still defaults to `editorial` for legacy JSON. The Agent defaults to student-feed for social posts. Both platform presets export 3:4 images; no posting/video generation. No real human/platform tests, official exam-board mapping or automatic mathematical proof verification. See evals/v4-self-review.md.
+
+## V3 documentation (historical; current routing rules above supersede old footer/level defaults)
+
 # Math Note Design · 数学笔记视觉设计 Skill
 
 **v3.0.0**｜70% 教材质感 + 20% 数学可视化 + 10% 轻手账。

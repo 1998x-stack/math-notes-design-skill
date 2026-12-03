@@ -73,5 +73,9 @@
       "takeaway": "若算成 +12，检查投影是否漏掉负号。",
       "figure": "negative-projection"
     }
-  ]
+  ],
+  "stage": "high-school",
+  "platform": "xiaohongshu",
+  "language": "zh-CN",
+  "content_type": "notes"
 }

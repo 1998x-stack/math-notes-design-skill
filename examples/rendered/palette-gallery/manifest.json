@@ -114,35 +114,35 @@
   "files": [
     {
       "name": "card-01.png",
-      "sha256": "8373899a31d44cabbf8ddb05db4254964982c1d8ac19f1e226c22db1f2a6c08b"
+      "sha256": "1f83d765ffba1f288096c148b8d139d4be00ef0661638fe425d31187bdfff0b8"
     },
     {
       "name": "card-02.png",
-      "sha256": "ecad6d12536c9bae54108cd20e4d3872df78c4b1ae633e1db98304f3f71c1e72"
+      "sha256": "e54eda12941688e1570ef71f8cd5ac3c19e8a8eb9a1336107bfe3330db040b05"
     },
     {
       "name": "card-03.png",
-      "sha256": "ac3d6a1a33c1880e0ef593be860d252997bdfa538f16b6c2c05ad360089bf263"
+      "sha256": "f94f32c7ebdd1dc6353e4458549d18b8050a65806f57cc8503e99ed6bcbe52ce"
     },
     {
       "name": "card-04.png",
-      "sha256": "c15f66295a123d0ab02d0e735fb5ff8391348991d992b53a3b44cfb58c00c6b9"
+      "sha256": "8885190b4354731840905ca2f6ac7276e9404b0c763c46926f0eb4e2abede673"
     },
     {
       "name": "card-05.png",
-      "sha256": "e0ab8eff36ee3cf884eef909a7e9d077e6290c8466fb203fc5995de87aba8da5"
+      "sha256": "a11b8c7679e1bb4a5b7305ff247b9298c697484d9a0c16f80193b3d2d97a7e2a"
     },
     {
       "name": "card-06.png",
-      "sha256": "7c700927f84cd4e31fd3c7d1e44b8164ff653b803a91481d19c85fbad2d1e7a2"
+      "sha256": "326152f1ef3e8109c86d4e35c38fd5ec00aa44ca82a471a262a0500bf7d877c7"
     },
     {
       "name": "card-07.png",
-      "sha256": "47137ce4e262be66bc2c5bd7733b44202a313babddfec141b44fe9ff8a11c321"
+      "sha256": "b954bf480780c894cfd89c42b4f2c9f474fb34deceae3f0903d41a17c1a54129"
     },
     {
       "name": "card-08.png",
-      "sha256": "cd50f6dbcf73b52a8b6662a00025e0b277fdca08da2fc6c18c0e4ff1b559f957"
+      "sha256": "bf61f216c89ce32d5da1706875db356bfcc5a5149bc406ec705d8c7c45100544"
     }
   ],
   "limitations": "Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards."

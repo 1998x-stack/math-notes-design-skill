@@ -71,5 +71,9 @@
       "takeaway": "顶点在区间外；比较端点，选 x=3。",
       "figure": "restricted-quadratic"
     }
-  ]
+  ],
+  "stage": "high-school",
+  "platform": "xiaohongshu",
+  "language": "zh-CN",
+  "content_type": "notes"
 }

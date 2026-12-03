@@ -22,7 +22,8 @@
     "footer": {
       "type": "string",
       "minLength": 1,
-      "maxLength": 80
+      "maxLength": 80,
+      "description": "Legacy tagline (retained as footer tooltip); platform brand is always visible."
     },
     "theme": {
       "$ref": "#/$defs/theme"
@@ -47,6 +48,47 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 120
+    },
+    "platform": {
+      "enum": [
+        "xiaohongshu",
+        "douyin"
+      ],
+      "default": "xiaohongshu"
+    },
+    "stage": {
+      "enum": [
+        "primary",
+        "middle-school",
+        "high-school",
+        "a-level"
+      ],
+      "default": "high-school"
+    },
+    "language": {
+      "enum": [
+        "zh-CN",
+        "en",
+        "en-GB"
+      ],
+      "default": "zh-CN"
+    },
+    "content_type": {
+      "enum": [
+        "notes",
+        "exercise"
+      ],
+      "default": "notes"
+    },
+    "curriculum": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
     }
   },
   "$defs": {
@@ -171,7 +213,10 @@
             "quadratic",
             "derivative",
             "negative-projection",
-            "restricted-quadratic"
+            "restricted-quadratic",
+            "fraction-bar",
+            "triangle-angles",
+            "triangle-question"
           ]
         },
         "caption": {

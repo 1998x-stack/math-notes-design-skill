@@ -1,0 +1,72 @@
+{
+  "title": "分数：先看平均分",
+  "series": "小学数学 · 分数",
+  "stage": "primary",
+  "content_type": "notes",
+  "mode": "student-feed",
+  "goal": "能从等分图识别四分之三，并完成一道分数题。",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "分数\n先看平均分",
+      "cue": "学会什么",
+      "takeaway": "看图读出分数。",
+      "eyebrow": "小学数学 · 5张图",
+      "lead": "每一份必须一样大。",
+      "figure": "fraction-bar"
+    },
+    {
+      "layout": "visual",
+      "purpose": "explain",
+      "title": "四分之三是什么？",
+      "cue": "记住",
+      "takeaway": "分母是总份数，分子是取的份数。",
+      "figure": "fraction-bar",
+      "formula": "<math display=\"block\"><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow></math>",
+      "caption": "平均分成4份，取其中3份。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "example",
+      "title": "把分数读出来",
+      "cue": "答案",
+      "takeaway": "八分之五。",
+      "lead": "一张纸平均分成8份，涂色5份。",
+      "formula": "<math display=\"block\"><mrow><mfrac><mn>5</mn><mn>8</mn></mfrac></mrow></math>",
+      "blocks": [
+        {
+          "title": "先数总份数",
+          "text": "总共8份；涂色5份。"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "你来试一试",
+      "cue": "先自己做",
+      "takeaway": "写出分数，再翻页。",
+      "lead": "一个整体平均分成6份，取2份。",
+      "question_id": "f1",
+      "blocks": [
+        {
+          "title": "问题",
+          "text": "取出的部分占整体的几分之几？"
+        }
+      ]
+    },
+    {
+      "layout": "concept",
+      "purpose": "answer",
+      "title": "答案：六分之二",
+      "cue": "检查",
+      "takeaway": "先写分母6，再写分子2。",
+      "formula": "<math display=\"block\"><mrow><mfrac><mn>2</mn><mn>6</mn></mfrac></mrow></math>",
+      "answer_to": "f1",
+      "lead": "总份数6，取2份。"
+    }
+  ],
+  "platform": "xiaohongshu",
+  "language": "zh-CN"
+}
