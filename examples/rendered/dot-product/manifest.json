@@ -10,83 +10,99 @@
       "page": 1,
       "layout": "cover",
       "theme": "academic",
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "maxGap": 40
     },
     {
       "page": 2,
       "layout": "concept",
       "theme": "academic",
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "maxGap": 24
     },
     {
       "page": 3,
       "layout": "visual",
       "theme": "academic",
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "maxGap": 109
     },
     {
       "page": 4,
       "layout": "derivation",
       "theme": "academic",
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
     },
     {
       "page": 5,
       "layout": "methods",
       "theme": "academic",
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
     },
     {
       "page": 6,
       "layout": "comparison",
       "theme": "academic",
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
     },
     {
       "page": 7,
       "layout": "map",
       "theme": "academic",
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
     },
     {
       "page": 8,
       "layout": "summary",
       "theme": "academic",
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
     }
   ],
   "files": [
     {
       "name": "card-01.png",
-      "sha256": "7dc5ca7a505dc2095c6b855bd8ec43a131151b971e4bf1464e1020430a1e86ba"
+      "sha256": "737fa1d56dcd992f789e5c800ae961c990481f48b9dd001831fd3599e1400973"
     },
     {
       "name": "card-02.png",
-      "sha256": "6b7d1ff031c86210b0d629ef39a6f3dfc3568ea154f36f9661ce0c91acd7fa2c"
+      "sha256": "3f37c8713acad8eb1836692fade1d7885a5211ea7fbaa8d45339de6f307a0c92"
     },
     {
       "name": "card-03.png",
-      "sha256": "ccad103125f2c9a1df0565a3044184745104b7ebf4c1fc57bd919a7bf994404a"
+      "sha256": "b1bb4b3b5e498c5ae59d190ec59d6dcaf29b5078ac8d6fbe98275d3dcf668638"
     },
     {
       "name": "card-04.png",
-      "sha256": "5432e2b9deaadb7f03dceb811c34f306d14c89bd6218c41bb8e7857b04d398c0"
+      "sha256": "bafa48513618f21b3972b908423ea1f31ad440c7f151a1a06f1011984ae0db95"
     },
     {
       "name": "card-05.png",
-      "sha256": "1231f5dfbab054e8f56283e301476be7f41c8ee6c9b7b3f68abed0422ca8fa65"
+      "sha256": "424ed9a9b74d446287fc6fb506e243a7c5845314184126b5bb5a6dd36dc88126"
     },
     {
       "name": "card-06.png",
-      "sha256": "30b25e2730d67bcd7ba0d5502bdbef7f5567071f6161ee34f3f24e84b1156587"
+      "sha256": "05d6e3a6f1e8e9a7ed25c0ff04bd3a80f3983debecf67cc9ac72ff18511ed49e"
     },
     {
       "name": "card-07.png",
-      "sha256": "37bd638f93dc3a7f6aa1baf0df201480d867688dd35d65ee33ea28e020f36661"
+      "sha256": "0790f665809c09da076318a739fa5e3394ec6aa51479cfe7f302061cb2f475b8"
     },
     {
       "name": "card-08.png",
-      "sha256": "d11bc1e94412a14b624027ccc0cde118e93719ca3884e8aa70488317ccc0d361"
+      "sha256": "2b9f028c7adf82309aa7974718c2d0365bbcf5d45f6ad5672639a886d7b461b0"
     }
   ],
   "limitations": "Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards."

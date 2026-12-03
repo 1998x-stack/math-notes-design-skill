@@ -1,0 +1,519 @@
+{
+  "cases": 64,
+  "passed": 64,
+  "rows": [
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "academic",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 40
+    },
+    {
+      "page": 2,
+      "layout": "concept",
+      "theme": "academic",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 24
+    },
+    {
+      "page": 3,
+      "layout": "visual",
+      "theme": "academic",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 33
+    },
+    {
+      "page": 4,
+      "layout": "derivation",
+      "theme": "academic",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 5,
+      "layout": "methods",
+      "theme": "academic",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 6,
+      "layout": "comparison",
+      "theme": "academic",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 7,
+      "layout": "map",
+      "theme": "academic",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 8,
+      "layout": "summary",
+      "theme": "academic",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "morandi",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 40
+    },
+    {
+      "page": 2,
+      "layout": "concept",
+      "theme": "morandi",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 24
+    },
+    {
+      "page": 3,
+      "layout": "visual",
+      "theme": "morandi",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 33
+    },
+    {
+      "page": 4,
+      "layout": "derivation",
+      "theme": "morandi",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 5,
+      "layout": "methods",
+      "theme": "morandi",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 6,
+      "layout": "comparison",
+      "theme": "morandi",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 7,
+      "layout": "map",
+      "theme": "morandi",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 8,
+      "layout": "summary",
+      "theme": "morandi",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "matcha",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 40
+    },
+    {
+      "page": 2,
+      "layout": "concept",
+      "theme": "matcha",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 24
+    },
+    {
+      "page": 3,
+      "layout": "visual",
+      "theme": "matcha",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 27
+    },
+    {
+      "page": 4,
+      "layout": "derivation",
+      "theme": "matcha",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 5,
+      "layout": "methods",
+      "theme": "matcha",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 6,
+      "layout": "comparison",
+      "theme": "matcha",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 7,
+      "layout": "map",
+      "theme": "matcha",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 8,
+      "layout": "summary",
+      "theme": "matcha",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "lavender",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 40
+    },
+    {
+      "page": 2,
+      "layout": "concept",
+      "theme": "lavender",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 24
+    },
+    {
+      "page": 3,
+      "layout": "visual",
+      "theme": "lavender",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 27
+    },
+    {
+      "page": 4,
+      "layout": "derivation",
+      "theme": "lavender",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 5,
+      "layout": "methods",
+      "theme": "lavender",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 6,
+      "layout": "comparison",
+      "theme": "lavender",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 7,
+      "layout": "map",
+      "theme": "lavender",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 8,
+      "layout": "summary",
+      "theme": "lavender",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "chalkboard",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 40
+    },
+    {
+      "page": 2,
+      "layout": "concept",
+      "theme": "chalkboard",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 24
+    },
+    {
+      "page": 3,
+      "layout": "visual",
+      "theme": "chalkboard",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 33
+    },
+    {
+      "page": 4,
+      "layout": "derivation",
+      "theme": "chalkboard",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 5,
+      "layout": "methods",
+      "theme": "chalkboard",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 6,
+      "layout": "comparison",
+      "theme": "chalkboard",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 7,
+      "layout": "map",
+      "theme": "chalkboard",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 8,
+      "layout": "summary",
+      "theme": "chalkboard",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "dark-tech",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 40
+    },
+    {
+      "page": 2,
+      "layout": "concept",
+      "theme": "dark-tech",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 24
+    },
+    {
+      "page": 3,
+      "layout": "visual",
+      "theme": "dark-tech",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 33
+    },
+    {
+      "page": 4,
+      "layout": "derivation",
+      "theme": "dark-tech",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 5,
+      "layout": "methods",
+      "theme": "dark-tech",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 6,
+      "layout": "comparison",
+      "theme": "dark-tech",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 7,
+      "layout": "map",
+      "theme": "dark-tech",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 8,
+      "layout": "summary",
+      "theme": "dark-tech",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "textbook",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 40
+    },
+    {
+      "page": 2,
+      "layout": "concept",
+      "theme": "textbook",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 24
+    },
+    {
+      "page": 3,
+      "layout": "visual",
+      "theme": "textbook",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 33
+    },
+    {
+      "page": 4,
+      "layout": "derivation",
+      "theme": "textbook",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 5,
+      "layout": "methods",
+      "theme": "textbook",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 6,
+      "layout": "comparison",
+      "theme": "textbook",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 7,
+      "layout": "map",
+      "theme": "textbook",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 8,
+      "layout": "summary",
+      "theme": "textbook",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "bauhaus",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 40
+    },
+    {
+      "page": 2,
+      "layout": "concept",
+      "theme": "bauhaus",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 24
+    },
+    {
+      "page": 3,
+      "layout": "visual",
+      "theme": "bauhaus",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 29
+    },
+    {
+      "page": 4,
+      "layout": "derivation",
+      "theme": "bauhaus",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 5,
+      "layout": "methods",
+      "theme": "bauhaus",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 6,
+      "layout": "comparison",
+      "theme": "bauhaus",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 7,
+      "layout": "map",
+      "theme": "bauhaus",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    },
+    {
+      "page": 8,
+      "layout": "summary",
+      "theme": "bauhaus",
+      "errors": [],
+      "warnings": [],
+      "maxGap": 32
+    }
+  ],
+  "scope": "8 example layouts × 8 themes, Chromium; not arbitrary user content or human aesthetic ratings"
+}

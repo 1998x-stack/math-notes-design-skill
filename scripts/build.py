@@ -23,9 +23,10 @@ def mathml(s):
         for k,v in e.attrib.items(): require(k in MATH_ATTRS and v in MATH_ATTRS[k],f'unsupported MathML attribute: {k}={v}')
     return ET.tostring(root,encoding='unicode',short_empty_elements=False)
 def block_html(b):
-    require(isinstance(b,dict) and set(b)<= {'title','text','math','tone'},'invalid block fields')
+    require(isinstance(b,dict) and set(b)<= {'title','text','math','tone','role'},'invalid block fields')
     tone=b.get('tone','neutral'); require(tone in ('neutral','accent','secondary'),'invalid block tone')
-    out=f'<section class="block" data-tone="{tone}"><h2>{string(b.get("title"),"block.title",60)}</h2>'
+    require(b.get('role','neutral') in ('neutral','wrong','correct'),'invalid block role')
+    out=f'<section class="block" data-tone="{tone}" data-role="{b.get("role","neutral")}"><h2>{string(b.get("title"),"block.title",60)}</h2>'
     if 'text' in b: out+=f'<p>{string(b["text"],"block.text",180)}</p>'
     if 'math' in b: out+=mathml(b['math'])
     require('text' in b or 'math' in b,'block requires text or math')
@@ -36,20 +37,22 @@ def card_html(c,n,total,d):
     require(layout in LAYOUTS,f'card {n}: invalid layout'); require(theme in THEMES,f'card {n}: invalid theme')
     tokens=THEMES[theme]; styles=';'.join(f'--{k}:{v}' for k,v in tokens.items() if k!='label')
     series=string(d['series'],'series',70); title=string(c.get('title'),'title',55)
-    out=f'<article class="card layout-{layout}" style="{styles}" data-layout="{layout}" data-theme="{theme}"><header><span>{series}</span><span>MATHEMATICS / {n:02d}</span></header><div class="content">'
+    out=f'<article class="card layout-{layout}" style="{styles}" data-layout="{layout}" data-theme="{theme}"><header><span>{series}</span><span>{n:02d} · 数学笔记</span></header><div class="content">'
     if 'eyebrow' in c: out+=f'<div class="eyebrow">{string(c["eyebrow"],"eyebrow",60)}</div>'
     out+=f'<h1>{title}</h1>'
     if 'lead' in c: out+=f'<p class="lead">{string(c["lead"],"lead",160)}</p>'
-    if 'formula' in c: out+=f'<div class="formula">{mathml(c["formula"])}</div>'
+    formula=f'<div class="formula">{mathml(c["formula"])}</div>' if 'formula' in c else ''
+    if layout!='visual': out+=formula
     if 'figure' in c:
         require(c['figure'] in FIGURES,f'unknown diagram {c["figure"]}')
         out+=f'<figure class="figure">{FIGURES[c["figure"]](f"fig{n}")}'
         if 'caption' in c: out+=f'<figcaption>{string(c["caption"],"caption",120)}</figcaption>'
         out+='</figure>'
     else: require('caption' not in c,'caption requires figure')
+    if layout=='visual': out+=formula
     blocks=c.get('blocks',[]); require(isinstance(blocks,list) and len(blocks)<=6,'blocks must be list (max 6)')
-    if blocks: out+='<div class="blocks">'+''.join(block_html(b) for b in blocks)+'</div>'
-    if 'takeaway' in c: out+=f'<div class="takeaway"><b>核心理解 / TAKEAWAY</b>{string(c["takeaway"],"takeaway",150)}</div>'
+    if blocks: out+=f'<div class="blocks" data-count="{len(blocks)}">'+''.join(block_html(b) for b in blocks)+'</div>'
+    if 'takeaway' in c: out+=f'<div class="takeaway"><b>核心理解</b>{string(c["takeaway"],"takeaway",150)}</div>'
     return out+f'</div><footer><span>{string(d.get("footer","理解数学，而不止于解题。"),"footer",80)}</span><span>{n:02d} / {total:02d}</span></footer></article>'
 def build(d):
     require(isinstance(d,dict) and set(d)<= {'title','series','theme','footer','cards'},'unknown deck fields')

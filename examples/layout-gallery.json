@@ -6,7 +6,7 @@
     {
       "layout": "cover",
       "eyebrow": "思想专题 · 01",
-      "title": "向量数量积的本质",
+      "title": "向量数量积\n的本质",
       "lead": "从投影出发，把夹角、长度和垂直统一起来。",
       "figure": "projection",
       "takeaway": "先理解几何关系，再记住代数公式。"
@@ -91,13 +91,15 @@
       "blocks": [
         {
           "title": "错误推断",
-          "tone": "secondary",
-          "text": "只要 a·b = 0，就一定存在 90° 夹角。"
+          "tone": "neutral",
+          "text": "只要 a·b = 0，就一定存在 90° 夹角。",
+          "role": "wrong"
         },
         {
           "title": "正确结论",
-          "tone": "accent",
-          "text": "若 a、b 均非零，则 a·b = 0 当且仅当两者垂直。"
+          "tone": "neutral",
+          "text": "若 a、b 均非零，则 a·b = 0 当且仅当两者垂直。",
+          "role": "correct"
         },
         {
           "title": "反例",
@@ -116,7 +118,7 @@
       "layout": "map",
       "eyebrow": "06 / 统一关系",
       "title": "一条公式，连接四类问题",
-      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi mathvariant=\"normal\">cos</mi><mi>θ</mi></mrow></math>",
       "blocks": [
         {
           "title": "长度",
@@ -150,7 +152,7 @@
           "title": "几何定义",
           "tone": "accent",
           "text": "非零向量的夹角定义。",
-          "math": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>"
+          "math": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi mathvariant=\"normal\">cos</mi><mi>θ</mi></mrow></math>"
         },
         {
           "title": "坐标表达",

@@ -1,0 +1,10 @@
+# Changelog
+
+## 2.0.0 — editorial redesign
+- Added six-perspective design review and explicit human visual review rubric.
+- 84px editorial margins, 12-column conceptual grid, larger readable typography, restrained linework and optical page rhythm.
+- All eight theme IDs and eight layout IDs preserved; added semantic error/success tokens and optional block `role`.
+- Each layout now has distinct editorial composition: cover, formula band, diagram-first, proof rail, parallel or indexed methods, comparison, relationship matrix, indexed summary.
+- Improved SVG viewboxes, marker tips, grid density, labels and math operator styling.
+- Added browser audit and 64-case cross-theme layout matrix. Retained native MathML, offline HTML, and backward-compatible JSON fields.
+- No bundled fonts, no external assets; exact appearance varies with installed fonts. No social-media engagement evaluation or cross-client behavioral testing.

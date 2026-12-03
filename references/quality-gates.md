@@ -19,3 +19,6 @@
 ## Agent 行为评测
 
 见 `evals/scenarios.json`，是待执行的行为测试集，包含正负触发、数学纠错、长题拆页、主题选择和离线降级。`evals/test_skill.py` 是实际可执行回归测试。不要把场景定义当成已通过的模型评测结果。
+
+## 2.0 美学复核
+使用 `references/master-critique.md` 和 `references/review-rubric.md` 进行逐页人工复核。`scripts/audit.py` 是 Chromium DOM/SVG 检查实现；可检测标题行数、字号、图形标签视窗边界、内容框边界、水平溢出和内容重叠。文字字体墨迹可能超出正常行盒，未将普通可见墨迹误判为裁切。maxGap 是布局提示，不是审美分数。`python evals/browser_matrix.py` 对八个示例分别使用八套配色执行64种布局回归，不证明所有任意内容都能容纳。数学正确性及光学对齐仍需人工复核。

@@ -22,7 +22,7 @@ class SkillTests(unittest.TestCase):
         d=json.loads((ROOT/'examples/palette-gallery.json').read_text());self.assertEqual({c['theme'] for c in d['cards']},set(THEMES))
     def test_contrast(self):
         for t,v in THEMES.items():
-            for fg in ['ink','muted','accent','secondary']:
+            for fg in ['ink','muted','accent','secondary','error','success']:
                 for bg in ['paper','surface']:
                     self.assertGreaterEqual(contrast(v[fg],v[bg]),4.5,(t,fg,bg,contrast(v[fg],v[bg])))
     def test_mathml(self):self.assertIn('<mfrac>',mathml('<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>'))
@@ -46,6 +46,14 @@ class SkillTests(unittest.TestCase):
         self.assertEqual(3*4+2*0,12);self.assertEqual(12/4,3);self.assertEqual((2-2)**2+1,1);self.assertEqual((4-1)/(2-1),3);self.assertEqual(2*1,2)
     def test_marker_unique(self):
         h=build(self.d);ids=re.findall(r' id="(fig\d+-[ab])"',h);self.assertEqual(len(ids),len(set(ids)))
+    def test_role(self):
+        d=copy.deepcopy(self.d);d['cards'][5]['blocks'][0]['role']='wrong';self.assertIn('data-role="wrong"',build(d));d['cards'][5]['blocks'][0]['role']='oops';self.assertRaises(ValueError,build,d)
+    def test_visual_order(self):
+        h=build(self.d);card=h.split('data-layout="visual"')[1].split('</article>')[0];self.assertLess(card.index('<figure'),card.index('class="formula"'))
+    def test_grid(self):
+        t=json.loads((ROOT/'assets/design-tokens.json').read_text());g=t['grid'];self.assertEqual(g['columns']*g['columnWidth']+(g['columns']-1)*g['gutter'],t['canvas']['width']-2*t['canvas']['marginX'])
+    def test_marker_tip(self):
+        for f in FIGURES.values():self.assertIn('refX="8"',f('test'))
     def test_schema_alignment(self):
         s=json.loads((ROOT/'assets/content.schema.json').read_text());props=s['$defs']['card']['properties'];self.assertEqual(set(props['figure']['enum']),set(FIGURES));self.assertEqual(set(props['layout']['enum']),LAYOUTS);self.assertEqual(set(s['$defs']['theme']['enum']),set(THEMES))
 if __name__=='__main__':unittest.main()

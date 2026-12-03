@@ -3,6 +3,7 @@
 import argparse, json, shutil, hashlib
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from audit import AUDIT_JS
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('html',type=Path);p.add_argument('--out',type=Path,required=True);p.add_argument('--scale',type=int,choices=[1,2],default=1);p.add_argument('--browser');a=p.parse_args()
@@ -15,7 +16,7 @@ def main():
         page.route('**/*',lambda route: route.continue_() if route.request.url.startswith('file:') else route.abort())
         page.set_content(a.html.read_text(encoding='utf-8'),wait_until='load');page.evaluate('document.fonts.ready')
         cards=page.locator('.card'); count=cards.count()
-        audit=page.evaluate('''() => [...document.querySelectorAll('.card')].map((c,i)=>{const r=c.getBoundingClientRect(),f=c.querySelector('footer').getBoundingClientRect(),b=c.querySelector('.content').getBoundingClientRect(); const errors=[]; if(r.width!==1080||r.height!==1440)errors.push('wrong dimensions'); for(const e of c.querySelectorAll('.content > *, .block, math, h1, h2, p, figcaption')){const q=e.getBoundingClientRect();if(q.left<r.left+65||q.right>r.right-65||q.bottom>f.top+1)errors.push('outside content: '+e.tagName+' '+e.textContent.slice(0,32));if(e.scrollWidth>e.clientWidth+3 && e.clientWidth>0)errors.push('horizontal overflow: '+e.tagName+' '+e.textContent.slice(0,32));} if(b.bottom>f.top+1)errors.push('content overlaps footer');return {page:i+1,layout:c.dataset.layout,theme:c.dataset.theme,errors:[...new Set(errors)]};})''')
+        audit=page.evaluate(AUDIT_JS)
         ok=count>0 and all(not x['errors'] for x in audit)
         manifest={'status':'PASS' if ok else 'FAIL','source':a.html.name,'scale':a.scale,'width':1080*a.scale,'height':1440*a.scale,'browser_version':browser.version,'pages':audit,'files':[],'limitations':'Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards.'}
         if ok:

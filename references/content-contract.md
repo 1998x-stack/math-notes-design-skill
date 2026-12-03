@@ -25,3 +25,8 @@
 所有 prose 为纯文本（HTML 转义），formula 和 block.math 为单个无命名空间 `<math>` 根节点；白名单不支持 arbitrary HTML、外链、事件处理器、样式、DTD。MathML 用 Unicode 字符或 XML 实体 `&amp;`/`&lt;`/`&gt;`；不要用 HTML 命名实体。需要新图时在 figures.py 增加 generator 及 FIGURES 注册，同时更新 schema 枚举与测试，不传任意 SVG 字符串。
 
 若长公式拥挤，拆成多个推导模块并明确逻辑符号；不得直接删除条件或缩成不易阅读的小字。示例是原创教学示范，不是真题来源。真实资料出处由 Agent 在正文或交付说明中明确记录。
+
+## 2.0 增量
+- `block.role`: 可选 `neutral` / `wrong` / `correct`，正误对照用语义字段；`tone` 仍只表示视觉强调（不推断正误）。标题必须直接说明错误/正确，确保灰度下可辨识。
+- 封面 `title` 可以使用 JSON 的 `\n` 表示有语义的断行；标题最大行数由导出检查。内页不要人为断词。
+- visual 布局按图→公式的 DOM 顺序输出，与视觉顺序一致。

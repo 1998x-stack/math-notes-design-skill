@@ -3,7 +3,7 @@ name: math-note-design
 description: >-
   Design polished, mathematically accurate educational notes, Xiaohongshu (小红书) carousel images, formula cards, worked examples, proofs, revision maps and visual math lessons. Use when asked to create or redesign math notes, mathematical posters, high-school math teaching cards, 一题多解, 错题卡, 知识长图, 数学讲义可视化, or export reusable HTML, SVG and PNG. Do not use for ordinary text-only math answers unless visual design is requested.
 metadata:
-  version: '1.0.0'
+  version: '2.0.0'
   language: zh-CN
 ---
 
@@ -12,6 +12,10 @@ metadata:
 ## Design mission
 
 Make mathematics itself the visual hero. Use **70% professional textbook + 20% mathematical visualization + 10% light study-journal accents** as an editorial heuristic, not a pixel-area quota. Never trade mathematical truth for decoration. Default to Chinese high-school learners and 3:4 portrait cards only when the user has not specified another audience or format.
+
+## Art direction (required)
+
+Apply [six design perspectives](references/master-critique.md), and use [review rubric](references/review-rubric.md). Select a visual hierarchy before choosing decoration. Respect the 84 px editorial margin, 24 px column gutter, 38–40 px body, explicit role-based colors, restrained 0/12 px corner system, and one main focal point. Inspect optical balance at 360 px and full size. Do not assign fictitious designer scores.
 
 ## Workflow
 
@@ -32,6 +36,7 @@ Run from the skill directory (Python 3.10+):
 python scripts/build.py examples/dot-product.json --out output/dot-product.html
 python scripts/export.py output/dot-product.html --out output/png
 python -m unittest discover -s evals -v
+python evals/browser_matrix.py
 ```
 
 For palettes and layout demos:
