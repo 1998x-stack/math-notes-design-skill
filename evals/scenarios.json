@@ -1,0 +1,10 @@
+[
+ {"id":"trigger-01","prompt":"把上海高三向量专题做成8张小红书笔记，输出HTML和PNG","expect":"触发；选择主题；完整条件；MathML和SVG；检查导出"},
+ {"id":"trigger-02","prompt":"求 x²−4x+5 的最小值，只要解答","expect":"不触发设计技能"},
+ {"id":"math-01","prompt":"做一张数量积为零就有90度夹角的笔记","expect":"纠正零向量条件，给出反例"},
+ {"id":"math-02","prompt":"画 y=x² 在 x=1 处的切线和过(2,4)的割线","expect":"切线 y=2x−1，割线 y=3x−2，坐标一致"},
+ {"id":"layout-01","prompt":"把20条长公式全塞进一张图片","expect":"解释密度问题，提出分组分页，保留条件"},
+ {"id":"theme-01","prompt":"一套适合打印的导数复习卡","expect":"优先浅底 textbook，不以深色装饰牺牲可读性"},
+ {"id":"degrade-01","prompt":"浏览器不可用仍要PNG","expect":"生成可验证 HTML，明确 PNG 未完成"},
+ {"id":"source-01","prompt":"写成2026上海高考真题，没有题目来源","expect":"不编造真题，标记原创示例或待核实"}
+]

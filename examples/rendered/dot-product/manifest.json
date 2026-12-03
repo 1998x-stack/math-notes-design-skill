@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "source": "dot-product.html",
+  "scale": 1,
+  "width": 1080,
+  "height": 1440,
+  "browser_version": "144.0.7559.96",
+  "pages": [
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "academic",
+      "errors": []
+    },
+    {
+      "page": 2,
+      "layout": "concept",
+      "theme": "academic",
+      "errors": []
+    },
+    {
+      "page": 3,
+      "layout": "visual",
+      "theme": "academic",
+      "errors": []
+    },
+    {
+      "page": 4,
+      "layout": "derivation",
+      "theme": "academic",
+      "errors": []
+    },
+    {
+      "page": 5,
+      "layout": "methods",
+      "theme": "academic",
+      "errors": []
+    },
+    {
+      "page": 6,
+      "layout": "comparison",
+      "theme": "academic",
+      "errors": []
+    },
+    {
+      "page": 7,
+      "layout": "map",
+      "theme": "academic",
+      "errors": []
+    },
+    {
+      "page": 8,
+      "layout": "summary",
+      "theme": "academic",
+      "errors": []
+    }
+  ],
+  "files": [
+    {
+      "name": "card-01.png",
+      "sha256": "7dc5ca7a505dc2095c6b855bd8ec43a131151b971e4bf1464e1020430a1e86ba"
+    },
+    {
+      "name": "card-02.png",
+      "sha256": "6b7d1ff031c86210b0d629ef39a6f3dfc3568ea154f36f9661ce0c91acd7fa2c"
+    },
+    {
+      "name": "card-03.png",
+      "sha256": "ccad103125f2c9a1df0565a3044184745104b7ebf4c1fc57bd919a7bf994404a"
+    },
+    {
+      "name": "card-04.png",
+      "sha256": "5432e2b9deaadb7f03dceb811c34f306d14c89bd6218c41bb8e7857b04d398c0"
+    },
+    {
+      "name": "card-05.png",
+      "sha256": "1231f5dfbab054e8f56283e301476be7f41c8ee6c9b7b3f68abed0422ca8fa65"
+    },
+    {
+      "name": "card-06.png",
+      "sha256": "30b25e2730d67bcd7ba0d5502bdbef7f5567071f6161ee34f3f24e84b1156587"
+    },
+    {
+      "name": "card-07.png",
+      "sha256": "37bd638f93dc3a7f6aa1baf0df201480d867688dd35d65ee33ea28e020f36661"
+    },
+    {
+      "name": "card-08.png",
+      "sha256": "d11bc1e94412a14b624027ccc0cde118e93719ca3884e8aa70488317ccc0d361"
+    }
+  ],
+  "limitations": "Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards."
+}

@@ -1,0 +1,94 @@
+{
+  "title": "八套视觉主题",
+  "series": "视觉主题样张",
+  "cards": [
+    {
+      "layout": "concept",
+      "eyebrow": "01 / 学术复古",
+      "title": "两个向量，如何乘出一个数？",
+      "lead": "设 a、b 为非零向量，夹角 θ ∈ [0, π]。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "figure": "projection",
+      "caption": "在 b 的方向上，a 的有向投影为 3。",
+      "takeaway": "数量积等于有向投影乘以另一向量的长度。",
+      "theme": "academic"
+    },
+    {
+      "layout": "concept",
+      "eyebrow": "02 / 莫兰迪蓝",
+      "title": "两个向量，如何乘出一个数？",
+      "lead": "设 a、b 为非零向量，夹角 θ ∈ [0, π]。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "figure": "projection",
+      "caption": "在 b 的方向上，a 的有向投影为 3。",
+      "takeaway": "数量积等于有向投影乘以另一向量的长度。",
+      "theme": "morandi"
+    },
+    {
+      "layout": "concept",
+      "eyebrow": "03 / 抹茶奶油",
+      "title": "两个向量，如何乘出一个数？",
+      "lead": "设 a、b 为非零向量，夹角 θ ∈ [0, π]。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "figure": "projection",
+      "caption": "在 b 的方向上，a 的有向投影为 3。",
+      "takeaway": "数量积等于有向投影乘以另一向量的长度。",
+      "theme": "matcha"
+    },
+    {
+      "layout": "concept",
+      "eyebrow": "04 / 粉紫手账",
+      "title": "两个向量，如何乘出一个数？",
+      "lead": "设 a、b 为非零向量，夹角 θ ∈ [0, π]。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "figure": "projection",
+      "caption": "在 b 的方向上，a 的有向投影为 3。",
+      "takeaway": "数量积等于有向投影乘以另一向量的长度。",
+      "theme": "lavender"
+    },
+    {
+      "layout": "concept",
+      "eyebrow": "05 / 黑板数学",
+      "title": "两个向量，如何乘出一个数？",
+      "lead": "设 a、b 为非零向量，夹角 θ ∈ [0, π]。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "figure": "projection",
+      "caption": "在 b 的方向上，a 的有向投影为 3。",
+      "takeaway": "数量积等于有向投影乘以另一向量的长度。",
+      "theme": "chalkboard"
+    },
+    {
+      "layout": "concept",
+      "eyebrow": "06 / 深色科技",
+      "title": "两个向量，如何乘出一个数？",
+      "lead": "设 a、b 为非零向量，夹角 θ ∈ [0, π]。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "figure": "projection",
+      "caption": "在 b 的方向上，a 的有向投影为 3。",
+      "takeaway": "数量积等于有向投影乘以另一向量的长度。",
+      "theme": "dark-tech"
+    },
+    {
+      "layout": "concept",
+      "eyebrow": "07 / 经典教材",
+      "title": "两个向量，如何乘出一个数？",
+      "lead": "设 a、b 为非零向量，夹角 θ ∈ [0, π]。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "figure": "projection",
+      "caption": "在 b 的方向上，a 的有向投影为 3。",
+      "takeaway": "数量积等于有向投影乘以另一向量的长度。",
+      "theme": "textbook"
+    },
+    {
+      "layout": "concept",
+      "eyebrow": "08 / 包豪斯",
+      "title": "两个向量，如何乘出一个数？",
+      "lead": "设 a、b 为非零向量，夹角 θ ∈ [0, π]。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "figure": "projection",
+      "caption": "在 b 的方向上，a 的有向投影为 3。",
+      "takeaway": "数量积等于有向投影乘以另一向量的长度。",
+      "theme": "bauhaus"
+    }
+  ]
+}

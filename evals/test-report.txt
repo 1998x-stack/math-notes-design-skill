@@ -1,0 +1,25 @@
+test_contrast (test_skill.SkillTests.test_contrast) ... ok
+test_empty_cards (test_skill.SkillTests.test_empty_cards) ... ok
+test_escape_text (test_skill.SkillTests.test_escape_text) ... ok
+test_examples (test_skill.SkillTests.test_examples) ... ok
+test_layouts (test_skill.SkillTests.test_layouts) ... ok
+test_marker_unique (test_skill.SkillTests.test_marker_unique) ... ok
+test_math_examples (test_skill.SkillTests.test_math_examples) ... ok
+test_mathml (test_skill.SkillTests.test_mathml) ... ok
+test_metadata (test_skill.SkillTests.test_metadata) ... ok
+test_reject_script (test_skill.SkillTests.test_reject_script) ... ok
+test_schema_alignment (test_skill.SkillTests.test_schema_alignment) ... ok
+test_svg_valid (test_skill.SkillTests.test_svg_valid) ... ok
+test_themes (test_skill.SkillTests.test_themes) ... ok
+test_unknown_figure (test_skill.SkillTests.test_unknown_figure) ... ok
+test_unknown_layout (test_skill.SkillTests.test_unknown_layout) ... ok
+test_unknown_theme (test_skill.SkillTests.test_unknown_theme) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.007s
+
+OK
+
+Browser layout audit: 3 decks × 8 pages = 24 PNG, all PASS (1080×1440).
+Browser: Chromium 144.0.7559.96. See examples/rendered/*/manifest.json.
+Behavior scenario prompts are provided but not executed against multiple agents.

@@ -1,0 +1,170 @@
+{
+  "title": "八种排版模板",
+  "series": "排版样张 · 独立主题",
+  "theme": "academic",
+  "cards": [
+    {
+      "layout": "cover",
+      "eyebrow": "思想专题 · 01",
+      "title": "向量数量积的本质",
+      "lead": "从投影出发，把夹角、长度和垂直统一起来。",
+      "figure": "projection",
+      "takeaway": "先理解几何关系，再记住代数公式。"
+    },
+    {
+      "layout": "concept",
+      "theme": "textbook",
+      "eyebrow": "函数 · 顶点",
+      "title": "一个顶点，决定最小值",
+      "formula": "<math display=\"block\"><mi>y</mi><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn></math>",
+      "figure": "quadratic",
+      "caption": "图中展示 x∈[0,4] 的部分，函数定义域为全体实数。",
+      "takeaway": "平方项最小为 0，所以最小值是 1。"
+    },
+    {
+      "layout": "visual",
+      "theme": "dark-tech",
+      "eyebrow": "导数 · 几何意义",
+      "title": "割线如何变成切线？",
+      "lead": "以 y=x² 在 P=(1,1) 处的切线为例。",
+      "figure": "derivative",
+      "caption": "Q=(2,4) 时割线斜率为 3；当 Q 沿曲线趋近 P，斜率趋近 2。",
+      "formula": "<math display=\"block\"><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><mn>1</mn><mo>)</mo><mo>=</mo><mn>2</mn></math>",
+      "takeaway": "导数是割线斜率的极限。"
+    },
+    {
+      "layout": "derivation",
+      "eyebrow": "03 / 从几何到代数",
+      "title": "为什么坐标可以直接相乘？",
+      "lead": "在标准正交基 e₁、e₂ 下，利用数量积的双线性。",
+      "blocks": [
+        {
+          "title": "展开向量",
+          "tone": "neutral",
+          "text": "a = a₁e₁ + a₂e₂；b = b₁e₁ + b₂e₂。"
+        },
+        {
+          "title": "正交条件",
+          "tone": "neutral",
+          "text": "e₁·e₂ = 0，e₁·e₁ = e₂·e₂ = 1。"
+        },
+        {
+          "title": "展开并合并",
+          "tone": "accent",
+          "text": "两个交叉项消失。",
+          "math": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>b</mi><mn>2</mn></msub></mrow></math>"
+        }
+      ],
+      "takeaway": "坐标公式依赖正交归一基，不可直接推广到任意斜基。"
+    },
+    {
+      "layout": "methods",
+      "theme": "morandi",
+      "eyebrow": "函数 · 一题多解",
+      "title": "二次函数的最小值",
+      "lead": "在实数范围内，求 x²−4x+5 的最小值。",
+      "blocks": [
+        {
+          "title": "配方法",
+          "tone": "accent",
+          "text": "平方项非负。",
+          "math": "<math display=\"block\"><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>≥</mo><mn>1</mn></math>"
+        },
+        {
+          "title": "图像法",
+          "tone": "neutral",
+          "text": "抛物线开口向上，顶点为 (2,1)。"
+        },
+        {
+          "title": "导数法",
+          "tone": "neutral",
+          "text": "导数 2x−4 在 x=2 左侧为负，右侧为正。"
+        }
+      ],
+      "takeaway": "三个视角都得到：当 x=2 时，最小值为 1。"
+    },
+    {
+      "layout": "comparison",
+      "eyebrow": "05 / 易错辨析",
+      "title": "数量积为零，不一定夹角为 90°",
+      "lead": "先检查向量是否为零，再判断是否存在夹角。",
+      "blocks": [
+        {
+          "title": "错误推断",
+          "tone": "secondary",
+          "text": "只要 a·b = 0，就一定存在 90° 夹角。"
+        },
+        {
+          "title": "正确结论",
+          "tone": "accent",
+          "text": "若 a、b 均非零，则 a·b = 0 当且仅当两者垂直。"
+        },
+        {
+          "title": "反例",
+          "tone": "neutral",
+          "text": "a=(0,0)，b=(4,0)。数量积是 0，但零向量没有确定方向。"
+        },
+        {
+          "title": "补充",
+          "tone": "neutral",
+          "text": "零向量与任意向量的数量积为 0；夹角公式的除法要求分母非零。"
+        }
+      ],
+      "takeaway": "数学公式必须和使用条件一起记忆。"
+    },
+    {
+      "layout": "map",
+      "eyebrow": "06 / 统一关系",
+      "title": "一条公式，连接四类问题",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>",
+      "blocks": [
+        {
+          "title": "长度",
+          "tone": "neutral",
+          "text": "a·a = |a|²。"
+        },
+        {
+          "title": "夹角",
+          "tone": "neutral",
+          "text": "非零向量：cos θ = (a·b)/(|a||b|)。"
+        },
+        {
+          "title": "垂直",
+          "tone": "neutral",
+          "text": "非零向量：a·b = 0。"
+        },
+        {
+          "title": "投影",
+          "tone": "neutral",
+          "text": "b 非零：a 在 b 方向的有向投影为 (a·b)/|b|。"
+        }
+      ],
+      "takeaway": "遇到长度、夹角、垂直或投影，先考虑数量积。"
+    },
+    {
+      "layout": "summary",
+      "eyebrow": "07 / 复习清单",
+      "title": "数量积：带走这三件事",
+      "blocks": [
+        {
+          "title": "几何定义",
+          "tone": "accent",
+          "text": "非零向量的夹角定义。",
+          "math": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>|</mo><mi mathvariant=\"bold\">a</mi><mo>|</mo><mo>|</mo><mi mathvariant=\"bold\">b</mi><mo>|</mo><mi>cos</mi><mi>θ</mi></mrow></math>"
+        },
+        {
+          "title": "坐标表达",
+          "tone": "neutral",
+          "text": "在标准正交基下。",
+          "math": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><msub><mi>a</mi><mn>1</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>b</mi><mn>2</mn></msub></mrow></math>"
+        },
+        {
+          "title": "使用条件",
+          "tone": "neutral",
+          "text": "求夹角必须保证两向量非零；求投影必须保证被投影方向的向量非零。"
+        }
+      ],
+      "takeaway": "先识别问题类型 → 选择表示 → 检查条件 → 完成计算。"
+    }
+  ]
+}

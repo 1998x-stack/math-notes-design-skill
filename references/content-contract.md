@@ -1,0 +1,27 @@
+# 结构化内容接口
+
+输入为 UTF-8 JSON，完整约束参见 `assets/content.schema.json`。`scripts/build.py` 实际检查字段、类型、主题/布局、文本长度和 MathML 白名单，不依赖 jsonschema 包。
+
+```json
+{
+  "title":"平面向量",
+  "series":"高中数学 · 思想专题",
+  "theme":"academic",
+  "cards":[{
+    "layout":"concept",
+    "title":"数量积",
+    "lead":"设 a、b 为非零向量。",
+    "formula":"<math display=\"block\"><mi>a</mi><mo>·</mo><mi>b</mi></math>",
+    "figure":"projection",
+    "caption":"a=(3,2)，b=(4,0)。",
+    "blocks":[{"title":"坐标法","text":"本例数量积为12。","tone":"accent"}],
+    "takeaway":"先投影，再乘以长度。"
+  }]
+}
+```
+
+顶层 title / series / cards 必填；theme 默认 academic；footer 可自定义。cards 1–30 张。每页 layout/title 必填；eyebrow, lead, formula, figure, caption, blocks, takeaway 可选。theme 覆盖只用于单页例外或配色测试。blocks 每页最多 6，至少 title 及 text/math 之一。tone 为 neutral / accent / secondary。caption 必须有 figure。
+
+所有 prose 为纯文本（HTML 转义），formula 和 block.math 为单个无命名空间 `<math>` 根节点；白名单不支持 arbitrary HTML、外链、事件处理器、样式、DTD。MathML 用 Unicode 字符或 XML 实体 `&amp;`/`&lt;`/`&gt;`；不要用 HTML 命名实体。需要新图时在 figures.py 增加 generator 及 FIGURES 注册，同时更新 schema 枚举与测试，不传任意 SVG 字符串。
+
+若长公式拥挤，拆成多个推导模块并明确逻辑符号；不得直接删除条件或缩成不易阅读的小字。示例是原创教学示范，不是真题来源。真实资料出处由 Agent 在正文或交付说明中明确记录。

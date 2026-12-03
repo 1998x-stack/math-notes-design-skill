@@ -1,0 +1,10 @@
+{
+  "academic": {"label":"学术复古","paper":"#F7F3E8","ink":"#283A39","muted":"#5D655D","accent":"#A34430","secondary":"#38677F","surface":"#EAE6D9","line":"#C8C9BD"},
+  "morandi": {"label":"莫兰迪蓝","paper":"#F2F5F8","ink":"#253C54","muted":"#53677A","accent":"#305D85","secondary":"#9A4A38","surface":"#E0E8F0","line":"#C4D2DF"},
+  "matcha": {"label":"抹茶奶油","paper":"#F7F5E8","ink":"#2C432F","muted":"#55654F","accent":"#3D704A","secondary":"#9A4B35","surface":"#E3EBD5","line":"#C4D1B7"},
+  "lavender": {"label":"粉紫手账","paper":"#FCF4F8","ink":"#46354F","muted":"#705C70","accent":"#774C91","secondary":"#A24759","surface":"#F0E2EF","line":"#D8C2D4"},
+  "chalkboard": {"label":"黑板数学","paper":"#182B25","ink":"#F5F1DD","muted":"#BCCBC0","accent":"#EDCD77","secondary":"#82C4AC","surface":"#263D33","line":"#496457"},
+  "dark-tech": {"label":"深色科技","paper":"#101827","ink":"#F2F6FC","muted":"#AEBED0","accent":"#54C8E8","secondary":"#EABD66","surface":"#1D2A40","line":"#40536D"},
+  "textbook": {"label":"经典教材","paper":"#FFFFFF","ink":"#222222","muted":"#565E69","accent":"#2459A6","secondary":"#A43B35","surface":"#EEF3FA","line":"#D5DEE9"},
+  "bauhaus": {"label":"包豪斯","paper":"#F5F1E7","ink":"#202020","muted":"#59564D","accent":"#AE3529","secondary":"#725500","surface":"#E9E1CE","line":"#C8C0AA"}
+}
