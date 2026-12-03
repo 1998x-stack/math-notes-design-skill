@@ -20,9 +20,10 @@ AUDIT_JS = r'''() => [...document.querySelectorAll('.card')].map((c,i)=>{
  const brand=c.querySelector('footer .brand'), pg=c.querySelector('footer .page-index'), platform=c.dataset.platform;
  if(!brand||!pg)errors.push('missing brand footer');
  else {
-  const expected=platform==='douyin'?['上海初高中数学直通车','@emptyandbetter']:['初高中数学','ID: 575281238'];
-  if(!expected.every(x=>brand.textContent.includes(x)))errors.push('wrong platform identity');
-  if((platform==='douyin'&&brand.textContent.includes('575281238'))||(platform==='xiaohongshu'&&brand.textContent.includes('emptyandbetter')))errors.push('cross-platform brand leakage');
+  const english=c.dataset.language!=='zh-CN';
+  const expected={xiaohongshu:[english?'Xiaohongshu':'小红书','初高中数学','ID: 575281238'],douyin:[english?'Douyin':'抖音','上海初高中数学直通车','@emptyandbetter'],wechat:[english?'WeChat':'微信','上海初高中数学直通车','ID: emptyandbetter']}[platform];
+  const actual=['.brand-platform','.brand-name','.brand-id'].map(sel=>brand.querySelector(sel)?.textContent);
+  if(!expected||actual.length!==expected.length||!expected.every((x,j)=>actual[j]===x)||brand.querySelectorAll('span').length!==3)errors.push('wrong platform identity');
   const br=brand.getBoundingClientRect(), pr=pg.getBoundingClientRect();
   if(!bounds(br,left,right)||!bounds(pr,left,right)||br.right>pr.left+1||f.bottom>r.bottom-20)errors.push('footer bounds or collision');
   for(const e of brand.querySelectorAll('span')){const q=e.getBoundingClientRect();if(!bounds(q,left,right)||q.bottom>f.bottom+1||parseFloat(getComputedStyle(e).fontSize)<30)errors.push('brand readability or overflow');}
