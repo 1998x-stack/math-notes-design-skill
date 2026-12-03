@@ -1,0 +1,50 @@
+{
+  "title": "等腰三角形求角",
+  "series": "初中数学 · 几何",
+  "stage": "middle-school",
+  "platform": "wechat",
+  "content_type": "exercise",
+  "mode": "student-feed",
+  "goal": "能用等腰三角形的底角相等与内角和求角。",
+  "source": "原创示例题",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "等腰三角形\n求角两步走",
+      "cue": "本题目标",
+      "takeaway": "从条件找到等量关系。",
+      "eyebrow": "初中数学 · 3张图",
+      "lead": "两个底角都是50°，顶角是多少？",
+      "figure": "triangle-question"
+    },
+    {
+      "layout": "visual",
+      "purpose": "example",
+      "title": "用内角和求顶角",
+      "cue": "关键",
+      "takeaway": "三角形三个内角和为180°。",
+      "lead": "等腰三角形，两底角各50°。",
+      "figure": "triangle-angles",
+      "formula": "<math display=\"block\"><mrow><mn>180</mn><mo>°</mo><mo>−</mo><mn>2</mn><mo>×</mo><mn>50</mn><mo>°</mo><mo>=</mo><mn>80</mn><mo>°</mo></mrow></math>"
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "先看条件，再列式",
+      "cue": "总结",
+      "takeaway": "角度必须对应正确的位置。",
+      "blocks": [
+        {
+          "title": "底角相等",
+          "text": "先明确哪两条边相等。"
+        },
+        {
+          "title": "内角和",
+          "text": "已知两个角，用180°减去它们。"
+        }
+      ]
+    }
+  ],
+  "language": "zh-CN"
+}
