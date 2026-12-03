@@ -8,3 +8,10 @@
 - Improved SVG viewboxes, marker tips, grid density, labels and math operator styling.
 - Added browser audit and 64-case cross-theme layout matrix. Retained native MathML, offline HTML, and backward-compatible JSON fields.
 - No bundled fonts, no external assets; exact appearance varies with installed fonts. No social-media engagement evaluation or cross-client behavioral testing.
+
+## 3.0.0 — audience, communication, teaching
+- Three audience modes with large thumbnail headlines, 15px phone body minimum, vertical reading and semantic cues.
+- Communication preflight and practice/answer pairing; no clickbait, audience overload or answer gate.
+- New negative projection and restricted quadratic deterministic SVGs and 14 original demonstration cards.
+- Five professional references, self-review, human-test protocol, 112-case browser regression and 19 new unit tests.
+- Backward compatible editorial samples. No claim of real engagement or independent teaching evaluation.

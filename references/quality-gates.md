@@ -22,3 +22,6 @@
 
 ## 2.0 美学复核
 使用 `references/master-critique.md` 和 `references/review-rubric.md` 进行逐页人工复核。`scripts/audit.py` 是 Chromium DOM/SVG 检查实现；可检测标题行数、字号、图形标签视窗边界、内容框边界、水平溢出和内容重叠。文字字体墨迹可能超出正常行盒，未将普通可见墨迹误判为裁切。maxGap 是布局提示，不是审美分数。`python evals/browser_matrix.py` 对八个示例分别使用八套配色执行64种布局回归，不证明所有任意内容都能容纳。数学正确性及光学对齐仍需人工复核。
+
+## V3 增量门禁
+传播静态检查由 `scripts/communication.py` 执行；移动版浏览器检查增加180px封面名义字号、2行、模拟中心裁切、360px正文名义字号≥15px。`evals/audience_matrix.py` 检查三组真实样例 × 八套主题；只代表样例。人工检查公式/图形内字与线交叠、孤字、承诺兑现、错误原因和迁移。自评、人测、平台A/B要独立记录，未执行写NOT_RUN。失败 manifest 意味旧输出文件不可作为本次交付，建议每次使用新的输出目录。详见communication-eval。

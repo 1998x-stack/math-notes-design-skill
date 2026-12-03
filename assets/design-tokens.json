@@ -1,9 +1,93 @@
 {
-  "canvas": {"width": 1080, "height": 1440, "marginX": 84, "top": 64, "bottom": 56},
-  "grid": {"columns": 12, "gutter": 24, "columnWidth": 54, "spacingUnit": 8},
-  "type": {"cover": 104, "title": 64, "body": 40, "blockBody": 38, "blockTitle": 40, "formula": 60, "blockFormula": 46, "caption": 32, "metadata": 26, "bodyLineHeight": 1.5},
-  "shape": {"editorialRadius": 0, "journalRadius": 12, "hairline": 2, "accentRule": 4, "shadow": "none"},
-  "mobile": {"previewWidth": 360, "bodyMinPxAtPreview": 12, "captionMinPxAtPreview": 10, "metadataMinPxAtPreview": 8},
-  "contrast": {"textMin": 4.5, "essentialGraphicMin": 3},
-  "composition": {"maxMainFigures": 1, "maxMainFormulas": 1, "maxTitleLines": 2, "maxCoverTitleLines": 3, "maxCompareColumns": 2, "maxAccents": 2}
+  "canvas": {
+    "width": 1080,
+    "height": 1440,
+    "marginX": 84,
+    "top": 64,
+    "bottom": 56
+  },
+  "grid": {
+    "columns": 12,
+    "gutter": 24,
+    "columnWidth": 54,
+    "spacingUnit": 8
+  },
+  "type": {
+    "cover": 104,
+    "title": 64,
+    "body": 40,
+    "blockBody": 38,
+    "blockTitle": 40,
+    "formula": 60,
+    "blockFormula": 46,
+    "caption": 32,
+    "metadata": 26,
+    "bodyLineHeight": 1.5
+  },
+  "shape": {
+    "editorialRadius": 0,
+    "journalRadius": 12,
+    "hairline": 2,
+    "accentRule": 4,
+    "shadow": "none"
+  },
+  "mobile": {
+    "previewWidth": 360,
+    "bodyMinPxAtPreview": 12,
+    "captionMinPxAtPreview": 10,
+    "metadataMinPxAtPreview": 8
+  },
+  "contrast": {
+    "textMin": 4.5,
+    "essentialGraphicMin": 3
+  },
+  "composition": {
+    "maxMainFigures": 1,
+    "maxMainFormulas": 1,
+    "maxTitleLines": 2,
+    "maxCoverTitleLines": 3,
+    "maxCompareColumns": 2,
+    "maxAccents": 2
+  },
+  "profiles": {
+    "editorial": {
+      "legacy": true
+    },
+    "student-feed": {
+      "marginX": 72,
+      "coverTitle": 116,
+      "title": 76,
+      "body": 48,
+      "blockBody": 46,
+      "formula": 72,
+      "caption": 39
+    },
+    "parent-feed": {
+      "marginX": 72,
+      "coverTitle": 116,
+      "title": 76,
+      "body": 48,
+      "blockBody": 46,
+      "formula": 72,
+      "caption": 39
+    },
+    "classroom": {
+      "marginX": 72,
+      "coverTitle": 116,
+      "title": 84,
+      "body": 48,
+      "blockBody": 46,
+      "formula": 82,
+      "caption": 39
+    }
+  },
+  "attention": {
+    "thumbnailWidth": 180,
+    "phoneWidth": 360,
+    "coverTitleMinPxAtThumbnail": 18,
+    "bodyMinPxAtPhone": 15,
+    "coverMaxLines": 2,
+    "coverTitleMaxWeightedChars": 16,
+    "coverHeadlineSafeInset": 72
+  }
 }

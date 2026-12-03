@@ -1,3 +1,22 @@
+test_all_modes (test_communication.CommunicationTests.test_all_modes) ... ok
+test_clickbait (test_communication.CommunicationTests.test_clickbait) ... ok
+test_delayed_answer (test_communication.CommunicationTests.test_delayed_answer) ... ok
+test_focus (test_communication.CommunicationTests.test_focus) ... ok
+test_goal (test_communication.CommunicationTests.test_goal) ... ok
+test_inducement (test_communication.CommunicationTests.test_inducement) ... ok
+test_legacy (test_communication.CommunicationTests.test_legacy) ... ok
+test_missing_cover_promise (test_communication.CommunicationTests.test_missing_cover_promise) ... ok
+test_missing_cue (test_communication.CommunicationTests.test_missing_cue) ... ok
+test_negative_projection (test_communication.CommunicationTests.test_negative_projection) ... ok
+test_no_example (test_communication.CommunicationTests.test_no_example) ... ok
+test_parent_no_action (test_communication.CommunicationTests.test_parent_no_action) ... ok
+test_restricted_quadratic (test_communication.CommunicationTests.test_restricted_quadratic) ... ok
+test_text_budget (test_communication.CommunicationTests.test_text_budget) ... ok
+test_theme_consistency (test_communication.CommunicationTests.test_theme_consistency) ... ok
+test_title_budget (test_communication.CommunicationTests.test_title_budget) ... ok
+test_too_many_blocks (test_communication.CommunicationTests.test_too_many_blocks) ... ok
+test_unanswered (test_communication.CommunicationTests.test_unanswered) ... ok
+test_wrong_link (test_communication.CommunicationTests.test_wrong_link) ... ok
 test_contrast (test_skill.SkillTests.test_contrast) ... ok
 test_empty_cards (test_skill.SkillTests.test_empty_cards) ... ok
 test_escape_text (test_skill.SkillTests.test_escape_text) ... ok
@@ -20,6 +39,6 @@ test_unknown_theme (test_skill.SkillTests.test_unknown_theme) ... ok
 test_visual_order (test_skill.SkillTests.test_visual_order) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.011s
+Ran 39 tests in 0.023s
 
 OK

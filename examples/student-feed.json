@@ -1,0 +1,77 @@
+{
+  "title": "数量积：先看投影",
+  "mode": "student-feed",
+  "theme": "academic",
+  "series": "高中数学 · 平面向量",
+  "goal": "能用投影或标准直角坐标算数量积，识别负投影。",
+  "footer": "读懂 → 做一题 → 自查",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "数量积\n先看投影",
+      "lead": "为什么两个向量能乘出一个数？",
+      "eyebrow": "高中数学 · 5张图",
+      "figure": "projection",
+      "cue": "你将学会",
+      "takeaway": "看懂投影，并能独立算一道题。"
+    },
+    {
+      "layout": "visual",
+      "purpose": "explain",
+      "title": "先投影，再乘长度",
+      "lead": "把 a 投到非零向量 b 的方向上。",
+      "figure": "projection",
+      "formula": "<math display=\"block\"><mrow><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>12</mn></mrow></math>",
+      "caption": "a=(3,2)，b=(4,0)。投影为 3，b 长度为 4。",
+      "cue": "关键",
+      "takeaway": "有向投影可正、可零、可负。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "example",
+      "title": "坐标法怎么做？",
+      "lead": "在标准直角坐标系中，a=(3,2)，b=(4,0)。",
+      "formula": "<math display=\"block\"><mrow><msub><mi>a</mi><mn>1</mn></msub><msub><mi>b</mi><mn>1</mn></msub><mo>+</mo><msub><mi>a</mi><mn>2</mn></msub><msub><mi>b</mi><mn>2</mn></msub></mrow></math>",
+      "blocks": [
+        {
+          "title": "代入",
+          "math": "<math display=\"block\"><mrow><mn>3</mn><mo>×</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>0</mn><mo>=</mo><mn>12</mn></mrow></math>"
+        },
+        {
+          "title": "为什么一致？",
+          "text": "b 沿 x 轴，a 的有向投影为 3。"
+        }
+      ],
+      "cue": "记住条件",
+      "takeaway": "坐标公式用于标准正交归一基。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "换成负投影呢？",
+      "lead": "a=(−3,2)，b=(4,0)。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>?</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "先想一想",
+          "text": "有向投影为正还是负？"
+        }
+      ],
+      "question_id": "negative",
+      "cue": "独立试做",
+      "takeaway": "先算，再翻下一张核对。"
+    },
+    {
+      "layout": "visual",
+      "purpose": "answer",
+      "title": "答案是 −12",
+      "lead": "a 在 b 方向的投影为 −3。",
+      "formula": "<math display=\"block\"><mrow><mo>−</mo><mn>3</mn><mo>×</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>12</mn></mrow></math>",
+      "answer_to": "negative",
+      "cue": "纠错线索",
+      "takeaway": "若算成 +12，检查投影是否漏掉负号。",
+      "figure": "negative-projection"
+    }
+  ]
+}

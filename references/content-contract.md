@@ -30,3 +30,6 @@
 - `block.role`: 可选 `neutral` / `wrong` / `correct`，正误对照用语义字段；`tone` 仍只表示视觉强调（不推断正误）。标题必须直接说明错误/正确，确保灰度下可辨识。
 - 封面 `title` 可以使用 JSON 的 `\n` 表示有语义的断行；标题最大行数由导出检查。内页不要人为断词。
 - visual 布局按图→公式的 DOM 顺序输出，与视觉顺序一致。
+
+## V3 可选字段（向后兼容）
+`mode`: editorial/student-feed/parent-feed/classroom；省略即editorial。`goal`: 可观察学习目标，移动模式必需。`purpose`: hook/explain/example/practice/answer/recap/diagnosis/action；移动模式每页必需。`cue`: takeaway的标签（例如“独立试做”“纠错线索”“下一步”）；有cue须有takeaway。`question_id` 与 `answer_to` 是练习与下一页答案的非展示关联键。家长的diagnosis仅指观察，不是诊断。`negative-projection` 与 `restricted-quadratic` 是固定参数SVG预设（详见teaching-and-assessment）。`build.py` 对移动模式执行传播预检，JSON Schema只描述字段类型，不能代替跨卡语义检查。所有文字预算、标题长度和禁用措辞规则见 `scripts/communication.py`。

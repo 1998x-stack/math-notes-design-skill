@@ -17,8 +17,20 @@ AUDIT_JS = r'''() => [...document.querySelectorAll('.card')].map((c,i)=>{
  for(const e of c.querySelectorAll('.block')){const q=e.getBoundingClientRect();for(const ch of e.children){const z=ch.getBoundingClientRect();if(!bounds(z,q.left,q.right)||z.bottom>q.bottom+2)errors.push('block child overflow: '+ch.tagName)}}
  for(const e of c.querySelectorAll('svg text')){const q=e.getBBox(),v=e.ownerSVGElement.viewBox.baseVal;if(q.x<v.x-2||q.y<v.y-2||q.x+q.width>v.x+v.width+2||q.y+q.height>v.y+v.height+2)errors.push('SVG label clipped: '+e.textContent)}
  if(b.bottom>f.top+1)errors.push('content overlaps footer');
+ const mode=c.dataset.mode||'editorial', purpose=c.dataset.purpose, h=c.querySelector('h1'),hr=h.getBoundingClientRect(),hs=getComputedStyle(h);
+ const headlinePx180=+(parseFloat(hs.fontSize)/6).toFixed(1), headlineLines=+(hr.height/parseFloat(hs.lineHeight)).toFixed(1);
+ const primary=[...c.querySelectorAll('.lead,.block p,.takeaway')].map(e=>parseFloat(getComputedStyle(e).fontSize)/3);
+ const phoneBodyMin=primary.length?+Math.min(...primary).toFixed(1):null;
+ if(mode!=='editorial'){
+   if(phoneBodyMin!==null&&phoneBodyMin<15)errors.push('audience body below 15px at 360px');
+   if(c.dataset.layout==='cover'){
+    if(headlinePx180<18||headlineLines>2.12)errors.push('cover headline fails thumbnail size/line budget');
+    if(hr.top<r.top+180||hr.bottom>r.bottom-180)errors.push('headline outside simulated centered square crop');
+   }
+   for(const e of c.querySelectorAll('header span,footer span')){const q=e.getBoundingClientRect();if(!bounds(q,left,right))errors.push('metadata overflow')}
+ }
  const elems=[...c.querySelectorAll('.content > *')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect()).sort((a,b)=>a.top-b.top);
  for(let j=1;j<elems.length;j++)if(elems[j].top<elems[j-1].bottom-2)errors.push('overlapping content sections');
  const maxGap=Math.max(0,...elems.slice(1).map((q,j)=>q.top-elems[j].bottom));if(maxGap>190)warnings.push('large inter-section gap; inspect optical balance');
- return {page:i+1,layout:c.dataset.layout,theme:c.dataset.theme,errors:[...new Set(errors)],warnings:[...new Set(warnings)],maxGap:Math.round(maxGap)};
+ return {page:i+1,layout:c.dataset.layout,theme:c.dataset.theme,mode,purpose,headlinePx180,headlineLines,phoneBodyMin,errors:[...new Set(errors)],warnings:[...new Set(warnings)],maxGap:Math.round(maxGap)};
 })'''

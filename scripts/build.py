@@ -4,8 +4,11 @@ import argparse, json, re, xml.etree.ElementTree as ET
 from pathlib import Path
 from html import escape
 from figures import FIGURES
+from communication import review
 ROOT=Path(__file__).resolve().parents[1]
 THEMES=json.loads((ROOT/'assets/themes.json').read_text())
+MODES={'editorial','student-feed','parent-feed','classroom'}
+PURPOSES={'hook','explain','example','practice','answer','recap','diagnosis','action'}
 LAYOUTS={'cover','concept','derivation','comparison','methods','map','summary','visual'}
 MATH_TAGS=set('math mrow mi mn mo mtext mfrac msqrt mroot msup msub msubsup mover munder munderover mtable mtr mtd mfenced mspace'.split())
 MATH_ATTRS={'display':{'block','inline'},'mathvariant':{'normal','bold','italic','bold-italic','double-struck','script'},'stretchy':{'true','false'},'fence':{'true','false'},'separator':{'true','false'},'accent':{'true','false'},'accentunder':{'true','false'},'form':{'prefix','infix','postfix'}}
@@ -32,12 +35,14 @@ def block_html(b):
     require('text' in b or 'math' in b,'block requires text or math')
     return out+'</section>'
 def card_html(c,n,total,d):
-    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','caption','blocks','takeaway'},f'card {n}: unknown fields')
+    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
     layout=c.get('layout'); theme=c.get('theme',d.get('theme','academic'))
     require(layout in LAYOUTS,f'card {n}: invalid layout'); require(theme in THEMES,f'card {n}: invalid theme')
+    mode=d.get('mode','editorial'); purpose=c.get('purpose','explain')
+    require(purpose in PURPOSES,'invalid purpose')
     tokens=THEMES[theme]; styles=';'.join(f'--{k}:{v}' for k,v in tokens.items() if k!='label')
     series=string(d['series'],'series',70); title=string(c.get('title'),'title',55)
-    out=f'<article class="card layout-{layout}" style="{styles}" data-layout="{layout}" data-theme="{theme}"><header><span>{series}</span><span>{n:02d} · 数学笔记</span></header><div class="content">'
+    out=f'<article class="card layout-{layout}" style="{styles}" data-layout="{layout}" data-theme="{theme}" data-mode="{mode}" data-purpose="{purpose}"><header><span>{series}</span><span>{n:02d} · 数学笔记</span></header><div class="content">'
     if 'eyebrow' in c: out+=f'<div class="eyebrow">{string(c["eyebrow"],"eyebrow",60)}</div>'
     out+=f'<h1>{title}</h1>'
     if 'lead' in c: out+=f'<p class="lead">{string(c["lead"],"lead",160)}</p>'
@@ -52,14 +57,20 @@ def card_html(c,n,total,d):
     if layout=='visual': out+=formula
     blocks=c.get('blocks',[]); require(isinstance(blocks,list) and len(blocks)<=6,'blocks must be list (max 6)')
     if blocks: out+=f'<div class="blocks" data-count="{len(blocks)}">'+''.join(block_html(b) for b in blocks)+'</div>'
-    if 'takeaway' in c: out+=f'<div class="takeaway"><b>核心理解</b>{string(c["takeaway"],"takeaway",150)}</div>'
+    if 'takeaway' in c: out+=f'<div class="takeaway"><b>{string(c.get("cue","核心理解"),"cue",20)}</b>{string(c["takeaway"],"takeaway",150)}</div>'
+    else: require('cue' not in c,'cue requires takeaway')
+    for key in ('question_id','answer_to'):
+        if key in c: string(c[key],key,40)
     return out+f'</div><footer><span>{string(d.get("footer","理解数学，而不止于解题。"),"footer",80)}</span><span>{n:02d} / {total:02d}</span></footer></article>'
 def build(d):
-    require(isinstance(d,dict) and set(d)<= {'title','series','theme','footer','cards'},'unknown deck fields')
+    require(isinstance(d,dict) and set(d)<= {'title','series','theme','footer','cards','mode','goal'},'unknown deck fields')
+    require(d.get('mode','editorial') in MODES,'invalid mode')
+    if 'goal' in d: string(d['goal'],'goal',120)
     require('series' in d,'missing series'); string(d['series'],'series',70)
     require(d.get('theme','academic') in THEMES,'invalid deck theme')
     cards=d.get('cards'); require(isinstance(cards,list) and 1<=len(cards)<=30,'expected 1–30 cards')
     content='\n'.join(card_html(c,i,len(cards),d) for i,c in enumerate(cards,1))
+    result=review(d); require(result['status']!='FAIL','communication preflight: '+ '; '.join(result['errors']))
     template=(ROOT/'assets/template.html').read_text(); css=(ROOT/'assets/card.css').read_text()
     values={'TITLE':string(d.get('title'),'title',100),'CSS':css,'CARDS':content}
     return re.sub(r'@@(TITLE|CSS|CARDS)@@',lambda m:values[m.group(1)],template)

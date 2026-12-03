@@ -25,3 +25,16 @@ def derivative(uid):
     return _svg(body,'抛物线 y=x²，P=(1,1)，Q=(2,4)，割线斜率3，P点切线斜率2。',uid,"190 0 540 440")
 
 FIGURES={'projection':projection,'quadratic':quadratic,'derivative':derivative}
+
+def negative_projection(uid):
+    # O=(0,0), A=(-3,2), B=(4,0), H=(-3,0), 95 SVG units per coordinate.
+    body=f'''<path class="axis" d="M45 310 H845 M395 365 V38"/><path class="dash" d="M110 120 V310"/><path class="a" d="M395 310 L110 120" marker-end="url(#{uid}-a)"/><path class="b" d="M395 310 H775" marker-end="url(#{uid}-b)"/><path class="axis" d="M110 292 H128 V310"/><text x="90" y="91" class="math-label a-text">a = (−3, 2)</text><text x="780" y="291" class="math-label b-text">b</text><text x="407" y="352" class="small">O</text><text x="98" y="352" class="small">H</text><path class="a" d="M395 386 H110" marker-end="url(#{uid}-a)"/><text x="252" y="424" text-anchor="middle" class="small a-text">有向投影 = −3</text>'''
+    return _svg(body,'a=(-3,2)，b=(4,0)，有向投影为−3，沿 b 的反方向。',uid)
+
+def restricted_quadratic(uid):
+    # y=(x−2)^2+1, x in [3,5] solid, remainder dashed; independent axis scales.
+    X=lambda x:100+128*x; Y=lambda y:390-32*y
+    curve=lambda lo,hi: ' '.join(('M' if i==0 else 'L')+f'{X(lo+(hi-lo)*i/80):.2f} {Y((lo+(hi-lo)*i/80-2)**2+1):.2f}' for i in range(81))
+    return _svg(f'''<rect x="{X(3)}" y="50" width="{X(5)-X(3)}" height="340" fill="var(--surface)"/><path class="axis" d="M70 390 H830 M100 410 V30"/><path class="dash" d="{curve(0,3)}"/><path class="a" d="{curve(3,5)}"/><circle class="point" cx="{X(3)}" cy="{Y(2)}" r="8"/><circle class="point" cx="{X(5)}" cy="{Y(10)}" r="8"/><path class="dash" d="M{X(3)} {Y(2)} H100"/><text x="{X(3)+14}" y="{Y(2)+37}" class="small a-text">(3, 2)</text><path class="dash" d="M{X(2)} {Y(1)-62} V{Y(1)}"/><text x="{X(2)-115}" y="{Y(1)-70}" class="small">顶点 (2, 1)</text><text x="{X(3)+20}" y="85" class="small a-text">允许区间 [3,5]</text><text x="{X(2)-10}" y="429" class="small">2</text><text x="{X(3)-10}" y="429" class="small">3</text><text x="{X(5)-10}" y="429" class="small">5</text><text x="75" y="{Y(2)+10}" class="small">2</text><text x="62" y="{Y(10)+10}" class="small">10</text><text x="830" y="429" class="math-label">x</text><text x="65" y="44" class="math-label">y</text>''','y=(x−2)²+1，限制 x∈[3,5]，最小值 2 在 x=3 取得；虚线为区间外的函数。',uid)
+
+FIGURES.update({'negative-projection':negative_projection,'restricted-quadratic':restricted_quadratic})

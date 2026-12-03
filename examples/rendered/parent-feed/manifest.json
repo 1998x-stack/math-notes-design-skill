@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "source": "parent-feed.html",
+  "scale": 1,
+  "width": 1080,
+  "height": 1440,
+  "browser_version": "144.0.7559.96",
+  "pages": [
+    {
+      "page": 1,
+      "layout": "cover",
+      "theme": "morandi",
+      "mode": "parent-feed",
+      "purpose": "hook",
+      "headlinePx180": 19.3,
+      "headlineLines": 2,
+      "phoneBodyMin": 16,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 2,
+      "layout": "comparison",
+      "theme": "morandi",
+      "mode": "parent-feed",
+      "purpose": "diagnosis",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 15.3,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 3,
+      "layout": "concept",
+      "theme": "morandi",
+      "mode": "parent-feed",
+      "purpose": "action",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 15.3,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    },
+    {
+      "page": 4,
+      "layout": "summary",
+      "theme": "morandi",
+      "mode": "parent-feed",
+      "purpose": "recap",
+      "headlinePx180": 12.7,
+      "headlineLines": 1,
+      "phoneBodyMin": 15.3,
+      "errors": [],
+      "warnings": [],
+      "maxGap": 26
+    }
+  ],
+  "files": [
+    {
+      "name": "card-01.png",
+      "sha256": "c2562e7e5438231366a6ddb660b6b042ea5570776034f175c59befc7f9d2bca4"
+    },
+    {
+      "name": "card-02.png",
+      "sha256": "1212747953f252476b863e8921a3dd663a337cead7d90e7289607c83e2721816"
+    },
+    {
+      "name": "card-03.png",
+      "sha256": "77c23955d33d89b92cec7a5935fc0941f361c0755baf98e298995726ba917b69"
+    },
+    {
+      "name": "card-04.png",
+      "sha256": "edab7feafaf9b6a1a33a61f653ba9f2226bf8e67d360ef7c55d3ea6898f049ef"
+    }
+  ],
+  "limitations": "Layout checks are not proof of mathematical accuracy or visual quality. Inspect rendered cards."
+}

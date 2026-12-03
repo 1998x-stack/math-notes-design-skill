@@ -1,0 +1,75 @@
+{
+  "title": "二次函数：先找顶点",
+  "mode": "classroom",
+  "theme": "textbook",
+  "series": "高中数学 · 二次函数",
+  "goal": "学生能配方求二次函数最小值，并判断限制区间是否包含顶点。",
+  "footer": "先独立思考，再核对",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "最小值\n先找顶点",
+      "lead": "配方能解决什么？限制区间又改变什么？",
+      "eyebrow": "课堂微课 · 二次函数",
+      "figure": "quadratic",
+      "cue": "今天的目标",
+      "takeaway": "会找顶点，也会检查定义域。"
+    },
+    {
+      "layout": "visual",
+      "purpose": "explain",
+      "title": "平方项不会小于零",
+      "lead": "先看 y=(x−2)²+1 的图像。",
+      "figure": "quadratic",
+      "formula": "<math display=\"block\"><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn></mrow></math>",
+      "cue": "最低点",
+      "takeaway": "在全体实数上，x=2 时取最小值 1。"
+    },
+    {
+      "layout": "derivation",
+      "purpose": "example",
+      "title": "配方：把顶点写出来",
+      "lead": "求 x²−4x+5 在实数范围的最小值。",
+      "blocks": [
+        {
+          "title": "配成平方",
+          "math": "<math display=\"block\"><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>x</mi><mo>+</mo><mn>5</mn><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></math>"
+        },
+        {
+          "title": "确定等号",
+          "text": "x=2 时，平方项等于 0。"
+        }
+      ],
+      "cue": "答案",
+      "takeaway": "最小值 1，在 x=2 处取得。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "practice",
+      "title": "如果限制 x∈[3,5]？",
+      "lead": "同一个函数，定义域变了。",
+      "formula": "<math display=\"block\"><mrow><mi>y</mi><mo>=</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></math>",
+      "blocks": [
+        {
+          "title": "先判断",
+          "text": "x=2 在区间内吗？函数在 [3,5] 上如何变化？"
+        }
+      ],
+      "question_id": "interval",
+      "cue": "课堂停顿",
+      "takeaway": "独立写出最小值与取得位置，再翻页。"
+    },
+    {
+      "layout": "visual",
+      "purpose": "answer",
+      "title": "最小值变成 2",
+      "lead": "在 [3,5] 上，函数递增。",
+      "formula": "<math display=\"block\"><mrow><mi>y</mi><mo>(</mo><mn>3</mn><mo>)</mo><mo>=</mo><msup><mn>1</mn><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow></math>",
+      "answer_to": "interval",
+      "cue": "迁移方法",
+      "takeaway": "顶点在区间外；比较端点，选 x=3。",
+      "figure": "restricted-quadratic"
+    }
+  ]
+}

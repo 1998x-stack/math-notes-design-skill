@@ -1,6 +1,6 @@
 # Math Note Design · 数学笔记视觉设计 Skill
 
-**v2.0.0**｜70% 教材质感 + 20% 数学可视化 + 10% 轻手账。
+**v3.0.0**｜70% 教材质感 + 20% 数学可视化 + 10% 轻手账。
 
 面向数学教师、课程创作者及 Agent 的可复用设计与渲染工具。八套视觉主题 × 八种布局；MathML 数学公式、程序化 SVG、无 CDN 的 HTML、高清 PNG。
 
@@ -34,13 +34,27 @@ python evals/browser_matrix.py
 ## 文件结构
 
 - `SKILL.md`：触发条件、工作流、门禁与资源索引。
-- `references/`：10 份设计与工程规范。
+- `references/`：15 份设计与工程规范。
 - `assets/`：主题 token、CSS、HTML shell、JSON schema。
 - `scripts/`：内容渲染、SVG、截图与布局审计。
-- `examples/`：3 组源数据、离线 HTML、实际 PNG 和预览。
+- `examples/`：6 组源数据、离线 HTML、实际 PNG 和预览。
 - `evals/`：可运行回归测试、行为评测场景及测试报告。
 
-局限：固定的三个 SVG 示例不是通用数学绘图引擎，新增题目图形须扩展生成器。自动审计不证明数学正确性或小红书热度；不提供直接发布与平台数据抓取。未测试 PDF 自动导出、不同浏览器或所有 Agent 宿主。
+局限：固定的五个 SVG 示例不是通用数学绘图引擎，新增题目图形须扩展生成器。自动审计不证明数学正确性或小红书热度；不提供直接发布与平台数据抓取。未测试 PDF 自动导出、不同浏览器或所有 Agent 宿主。
 
 ## 2.0 变化
 出版式构图、12列概念网格、字体层级、色彩语义、直角/小圆角、精确SVG视窗与箭头端点、逐页艺术指导量表、64种主题×版式回归。详见 `references/master-critique.md`、`references/review-rubric.md` 和 `CHANGELOG.md`。测试基于本地 Chromium，不等于小红书热度或名师认证。
+
+## 3.0 传播与教学优化（推荐从这里开始）
+新增 `student-feed`、`parent-feed`、`classroom`，保留 V2 `editorial`。新样例分别为 `examples/student-feed.json`（向量5张）、`parent-feed.json`（家长4张）、`classroom.json`（二次函数5张）。`examples/rendered/feed-thumbnail-comparison.jpg` 为180px封面对照（不同目标/主题，不是控制变量A/B），三组 `*-preview.jpg` 为360px阅读预览。旧样例为深读兼容示例。
+
+```bash
+python scripts/communication.py examples/student-feed.json --out output/preflight.json
+python scripts/build.py examples/student-feed.json --out output/student.html
+python scripts/export.py output/student.html --out output/student-png
+python -m unittest discover -s evals -v
+python evals/browser_matrix.py
+python evals/audience_matrix.py
+```
+
+新增5份深入参考：communication-strategy、audience-playbook、mobile-art-direction、teaching-and-assessment、communication-eval。另有两种精确SVG预设（负投影、限制区间），共5种。新渲染审计不代表真实学习成效或点击收藏；真实人测和平台A/B均未运行。classroom仍是竖卡，不是16:9课件。`evals/self-review.md` 为生成后设计自评，`evals/human-test-template.md` 是未来真人研究模板。

@@ -26,3 +26,50 @@
 .card.layout-visual:not(.layout-cover) .figure{flex:none;margin-top:auto;justify-content:flex-start}.layout-visual .formula{margin-bottom:auto}.layout-visual .content:has(.blocks) .figure,.layout-visual .content:has(.blocks) .formula{margin-block:0}.card .block[data-role=wrong] h2{color:var(--error)}.card .block[data-role=correct] h2{color:var(--success)}
 /* Let MathML use its actual ink height, not a fixed line box. */
 .layout-visual .figure svg{max-height:496px}.layout-visual .formula{min-height:112px}.card .formula,.card .takeaway{flex-shrink:0}.card[data-theme=matcha] .takeaway,.card[data-theme=lavender] .takeaway{padding:16px 24px}
+/* v3: mobile-first attention and teaching modes; editorial remains compatible. */
+.card:not([data-mode=editorial]){padding:64px 72px 56px;--title-font:var(--sans);font-size:46px}
+.card:not([data-mode=editorial]) header,.card:not([data-mode=editorial]) footer{font-size:30px;gap:16px;line-height:1.4}
+.card:not([data-mode=editorial]) .content{gap:26px;padding:32px 0}
+.card:not([data-mode=editorial]) h1{font-size:76px;line-height:1.19;font-weight:700;letter-spacing:0;white-space:pre-line}
+.card:not([data-mode=editorial]) h2{font-size:48px;line-height:1.32}
+.card:not([data-mode=editorial]) p,.card:not([data-mode=editorial]) .takeaway{font-size:48px;line-height:1.45}
+.card:not([data-mode=editorial]) .block p{font-size:46px;line-height:1.42}
+.card:not([data-mode=editorial]) .eyebrow,.card:not([data-mode=editorial]) .takeaway b{font-size:36px;letter-spacing:0}
+.card:not([data-mode=editorial]) .formula{font-size:72px;min-height:110px;padding:18px 0}
+.card:not([data-mode=editorial]) .block math{font-size:52px}
+.card:not([data-mode=editorial]) .figure figcaption{font-size:39px;line-height:1.38}
+.card:not([data-mode=editorial]) .takeaway{font-weight:500;border-top:4px solid var(--accent);padding:18px 0 0;background:none;border-radius:0}
+.card:not([data-mode=editorial]) .layout-cover .takeaway{border:0}
+.card:not([data-mode=editorial]).layout-cover .content{justify-content:flex-start;gap:26px;padding-top:45px}
+.card:not([data-mode=editorial]).layout-cover h1{font-size:116px;line-height:1.14;max-width:100%;letter-spacing:-1px}
+.card:not([data-mode=editorial]).layout-cover .eyebrow{font-size:42px;font-weight:600}
+.card:not([data-mode=editorial]).layout-cover .lead{font-size:52px;line-height:1.4;max-width:100%}
+.card:not([data-mode=editorial]).layout-cover .figure{flex:1;justify-content:center}
+.card:not([data-mode=editorial]).layout-cover .figure svg{max-height:440px}
+.card:not([data-mode=editorial]).layout-cover .takeaway{margin-top:auto;border-top:4px solid var(--accent);padding:16px 0 0;font-size:44px}
+.card:not([data-mode=editorial]).layout-cover .takeaway b{display:block}
+/* Long rows beat narrow columns on a phone. For side-by-side only use short labels. */
+.card:not([data-mode=editorial]) .blocks{gap:20px}
+.card:not([data-mode=editorial]).layout-methods .blocks,.card:not([data-mode=editorial]).layout-comparison .blocks,.card:not([data-mode=editorial]).layout-map .blocks{grid-template-columns:1fr;align-content:space-evenly}
+.card:not([data-mode=editorial]) .blocks .block{display:flex;min-height:0;padding:20px 0;gap:10px;border-left:0}
+.card:not([data-mode=editorial]).layout-derivation .blocks .block{padding-left:90px}
+.card:not([data-mode=editorial]) .layout-summary .blocks .block{display:flex}
+.card:not([data-mode=editorial]).layout-summary .blocks .block{display:flex}
+.card:not([data-mode=editorial]).layout-visual .figure svg{max-height:470px}
+.card:not([data-mode=editorial]).layout-concept .figure svg{max-height:420px}
+.card:not([data-mode=editorial]).layout-visual .formula{font-size:76px}
+.card:not([data-mode=editorial])[data-purpose=practice] .takeaway{border-top-style:dashed}
+.card:not([data-mode=editorial])[data-purpose=answer] .takeaway{border-top-color:var(--success)}
+.card[data-mode=parent-feed]{--title-font:"Noto Sans CJK SC","PingFang SC",sans-serif}
+.card[data-mode=parent-feed] h1{font-weight:700}
+.card[data-mode=parent-feed] .takeaway{background:var(--surface);padding:20px 24px;border:0;border-left:5px solid var(--accent);border-radius:0 12px 12px 0}
+.card[data-mode=parent-feed].layout-cover .takeaway{border:0;border-left:5px solid var(--accent);padding:20px 24px}
+.card[data-mode=classroom] h1{font-size:84px}
+.card[data-mode=classroom] .formula{font-size:82px}
+.card[data-mode=classroom] .takeaway{font-size:50px}
+/* Enlarge graph labels in audience modes; decorative grid never carries meaning. */
+.card:not([data-mode=editorial]) svg .small{font-size:33px}
+.card:not([data-mode=editorial]) svg .math-label{font-size:37px}
+.card:not([data-mode=editorial]) svg .grid{opacity:.18}
+.card:not([data-mode=editorial]).layout-cover .takeaway{font-size:48px}
+.card[data-mode=classroom].layout-visual .figure svg{max-height:430px}

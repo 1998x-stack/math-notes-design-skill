@@ -1,0 +1,75 @@
+{
+  "title": "数量积：会算就算学懂了？",
+  "mode": "parent-feed",
+  "theme": "morandi",
+  "series": "家长陪学 · 高中向量",
+  "goal": "家长能通过一道题和一个追问观察孩子是否理解数量积，而非给孩子贴标签。",
+  "footer": "观察理解，不比较分数",
+  "cards": [
+    {
+      "layout": "cover",
+      "purpose": "hook",
+      "title": "会算数量积\n就学懂了吗？",
+      "lead": "用一道小题，看看孩子是否理解投影。",
+      "eyebrow": "高中家长 · 4张图",
+      "figure": "projection",
+      "cue": "陪学目标",
+      "takeaway": "关注孩子如何解释，而不只看答案。"
+    },
+    {
+      "layout": "comparison",
+      "purpose": "diagnosis",
+      "title": "答案相同，理解不同",
+      "lead": "请孩子解释 a=(3,2)，b=(4,0) 时为什么结果为 12。",
+      "blocks": [
+        {
+          "title": "回答 A｜描述算式",
+          "text": "说得出 3×4+2×0，却说不清 2 为什么不影响结果。"
+        },
+        {
+          "title": "回答 B｜解释关系",
+          "text": "指出 b 沿 x 轴，a 在 b 方向的投影是 3。"
+        }
+      ],
+      "cue": "观察线索",
+      "takeaway": "一次回答只能提示下一步，不代表能力定论。"
+    },
+    {
+      "layout": "concept",
+      "purpose": "action",
+      "title": "试试这个追问",
+      "lead": "把 a 改为 (−3,2)，b 不变。",
+      "formula": "<math display=\"block\"><mrow><mi mathvariant=\"bold\">a</mi><mo>·</mo><mi mathvariant=\"bold\">b</mi><mo>=</mo><mo>?</mo></mrow></math>",
+      "blocks": [
+        {
+          "title": "听孩子解释",
+          "text": "为什么答案是负数？"
+        },
+        {
+          "title": "参考答案",
+          "text": "有向投影为 −3，乘以 4 得 −12。"
+        }
+      ],
+      "cue": "如果卡住",
+      "takeaway": "一起回看投影图，不急着纠正或催促。"
+    },
+    {
+      "layout": "summary",
+      "purpose": "recap",
+      "title": "陪学只问这两句",
+      "lead": "让孩子用自己的话回答。",
+      "blocks": [
+        {
+          "title": "你为什么这样算？",
+          "text": "听到条件或图形关系，比背口诀更有信息。"
+        },
+        {
+          "title": "换个数还会吗？",
+          "text": "换成负投影，观察能否迁移。"
+        }
+      ],
+      "cue": "下一步",
+      "takeaway": "不会就补一个同类例题；会了再换题，不用比较分数。"
+    }
+  ]
+}
