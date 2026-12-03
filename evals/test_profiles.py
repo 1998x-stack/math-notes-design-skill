@@ -14,6 +14,12 @@ class ProfileTests(unittest.TestCase):
   h=build(self.d);self.assertEqual(h.count('ID: 575281238'),len(self.d['cards']));self.assertNotIn('emptyandbetter',h)
  def test_douyin(self):
   self.d['platform']='douyin';h=build(self.d);self.assertEqual(h.count('@emptyandbetter'),len(self.d['cards']));self.assertNotIn('575281238',h)
+ def test_wechat(self):
+  self.d['platform']='wechat';h=build(self.d);self.assertEqual(h.count('ID: emptyandbetter'),len(self.d['cards']));self.assertEqual(h.count('class="brand-platform">微信</span>'),len(self.d['cards']));self.assertNotIn('@emptyandbetter',h);self.assertNotIn('575281238',h)
+ def test_platform_locale_matrix(self):
+  for lang in ('zh-CN','en','en-GB'):
+   for key,brand in PROFILES['platforms'].items():
+    d=load('student-feed' if lang=='zh-CN' else 'a-level-differentiation-en');d.update(platform=key,language=lang);h=build(d);label=brand['label_zh' if lang=='zh-CN' else 'label_en'];n=len(d['cards']);self.assertEqual(h.count(f'class="brand-platform">{label}</span>'),n);self.assertEqual(h.count(f'class="brand-id" dir="ltr">{brand["id_prefix"]}{brand["id"]}</span>'),n);self.assertEqual(h.count(f'class="brand-name" lang="zh-CN">{brand["name"]}</span>'),n)
  def test_exact_brand(self):
   self.d['footer']='custom';h=build(self.d);self.assertIn('title="custom"',h);self.assertIn('初高中数学</span>',h)
  def test_invalid_routes(self):
