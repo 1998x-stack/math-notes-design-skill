@@ -16,7 +16,7 @@
 
 </div>
 
-> An agent skill and local rendering toolkit for mathematically accurate, visually polished teaching notes, worked examples and mobile-first learning carousels. Supports primary, lower secondary, upper secondary and A-Level mathematics, Chinese and English, with separate Xiaohongshu and Douyin branding presets.
+> An agent skill and local rendering toolkit for mathematically accurate, visually polished teaching notes, worked examples and mobile-first learning carousels. Supports primary, lower secondary, upper secondary and A-Level mathematics, Chinese and English, with separate Xiaohongshu, Douyin and WeChat branding presets.
 
 ![V4 四学段中英文实际渲染封面总览](examples/rendered/v4-stage-language-preview.jpg)
 
@@ -33,7 +33,7 @@ Math Note Design 面向数学教师、教育内容创作者和具备文件读写
 - **出版级排版**：八套视觉主题、八类内容版式、语义色彩、字体层级、网格和留白。
 - **教学场景适配**：学生自主学习、家长陪学、课堂教学、深度教材四种模式。
 - **可复现**：源 JSON、离线 HTML、逐页 PNG、导出 manifest 和浏览器审计。
-- **国际化与品牌**：小红书默认注脚、抖音独立注脚；中文、英文、英式英文独立排版。
+- **国际化与品牌**：小红书默认注脚、抖音和微信独立注脚；中文、英文、英式英文独立排版。
 
 本项目是内容设计和本地渲染工具，不是自动解题器、通用数学绘图引擎、自动发帖工具或完整课程题库。
 
@@ -137,7 +137,7 @@ git clone --branch main --single-branch https://github.com/1998x-stack/math-note
 | 视觉系统 | 八套配色 | [JSON](examples/palette-gallery.json) | [8 张](examples/rendered/palette-gallery/) |
 | 视觉系统 | 八种版式 | [JSON](examples/layout-gallery.json) | [8 张](examples/rendered/layout-gallery/) |
 
-合计 13 套示例、69 张 PNG；同名 HTML 也位于 [examples/rendered/](examples/rendered/)，可下载离线查看。样张使用特定数学内容，不保证任意新题均无溢出。
+原版合计 13 套已渲染示例、69 张 PNG；本次增加 [微信习题源 JSON](examples/wechat-angles.json)，可用下方命令单独导出 3 张微信版图片，仓库中的原始 PNG 不变。同名 HTML 也位于 [examples/rendered/](examples/rendered/)，可下载离线查看。样张使用特定数学内容，不保证任意新题均无溢出。
 
 ![学生自主学习案例实际样张](examples/rendered/student-feed-preview.jpg)
 
@@ -149,7 +149,7 @@ git clone --branch main --single-branch https://github.com/1998x-stack/math-note
 
 | 字段 | 可选值 | 默认 / 建议 |
 | --- | --- | --- |
-| `platform` | `xiaohongshu`, `douyin` | 小红书 |
+| `platform` | `xiaohongshu`, `douyin`, `wechat` | 小红书 |
 | `stage` | `primary`, `middle-school`, `high-school`, `a-level` | 高中；新内容建议显式设置 |
 | `language` | `zh-CN`, `en`, `en-GB` | 简体中文 |
 | `content_type` | `notes`, `exercise` | 知识专题 |
@@ -164,8 +164,9 @@ git clone --branch main --single-branch https://github.com/1998x-stack/math-note
 | --- | --- | --- |
 | 小红书（默认） | 小红书 · 初高中数学 · ID: 575281238 | 3:4 |
 | 抖音（显式指定） | 抖音 · 上海初高中数学直通车 · @emptyandbetter | 3:4 |
+| 微信（显式指定） | 微信 · 上海初高中数学直通车 · ID: emptyandbetter | 3:4 |
 
-每页保留准确账号名称、ID 和页码；英文版本仅本地化平台名称，原账号名与 ID 不变。旧 `footer` 文案仅保留为 HTML tooltip，不覆盖品牌。双平台分别构建，不叠加双品牌，不手工修改截图。其他创作者复用时，应按实际授权账号调整 profiles 并验证相关品牌测试。
+每页保留准确账号名称、ID 和页码；英文版本仅本地化平台名称，原账号名与 ID 不变。旧 `footer` 文案仅保留为 HTML tooltip，不覆盖品牌。多平台分别构建，不叠加多个品牌，不手工修改截图。其他创作者复用时，应按实际授权账号调整 profiles 并验证相关品牌测试。微信适用于明确要求在微信聊天、群聊或朋友圈分享的静态卡片；此处仅为用户提供的微信号与名称，不代表公众号或视频号已验证，也不自动发帖或生成二维码。
 
 ### 学段与教学策略
 
@@ -212,6 +213,8 @@ git clone --branch main --single-branch https://github.com/1998x-stack/math-note
 
 ~~~bash
 python scripts/build.py examples/middle-school-angles.json --out output/douyin.html
+python scripts/build.py examples/wechat-angles.json --out output/wechat.html
+python scripts/export.py output/wechat.html --out output/wechat-png
 python scripts/build.py examples/a-level-differentiation-en.json --out output/alevel.html
 python scripts/export.py output/alevel.html --out output/alevel-png
 ~~~
@@ -310,7 +313,7 @@ math-notes-design-skill/
 │   ├── figures.py              # SVG 生成
 │   ├── audit.py                # 浏览器布局审计
 │   └── export.py               # PNG 导出及 manifest
-├── examples/                   # 13 套 JSON 示例
+├── examples/                   # 14 套 JSON 示例（含微信源文件）
 │   └── rendered/               # HTML、69 张 PNG、预览、manifest
 └── evals/                      # 单元测试、矩阵、自评与真人测试方案
 ~~~
@@ -344,18 +347,20 @@ math-notes-design-skill/
 
 ## 质量评估
 
-以下是 V4 随附报告记录的发布时测试结果，并非实时 CI 状态，也不代表独立教育实验。
+以下分别记录 V4 原始发布结果和微信增强回归结果，并非实时 CI 状态，也不代表独立教育实验。
 
 | 检查 | 记录结果 | 证据 |
 | --- | --- | --- |
-| 单元测试 | 54 / 54 | [test-report.txt](evals/test-report.txt) |
+| 单元测试（原版） | 54 / 54 | [test-report.txt](evals/test-report.txt) |
+| 单元测试（微信增强） | 56 / 56 | [微信回归报告](evals/wechat-regression.md) |
 | 原有主题 × 布局 | 64 / 64 | [browser-matrix.json](evals/browser-matrix.json) |
 | 原有受众模式 | 112 / 112 | [audience-matrix.json](evals/audience-matrix.json) |
-| 跨平台、学段、语言矩阵 | 576 / 576 | [platform-matrix.json](evals/platform-matrix.json) |
+| 原版双平台矩阵 | 576 / 576 | [platform-matrix.json](evals/platform-matrix.json) |
+| 三平台增强矩阵 | 864 / 864 | [微信回归报告](evals/wechat-regression.md) |
 | 实际 PNG 导出 | 69 张 | [examples/rendered](examples/rendered/) |
 | 反思与修正 | 已记录 | [V4 self-review](evals/v4-self-review.md) |
 
-576 个组合来自八套学段/语言样例的 36 页 × 2 个平台 × 8 套主题，不是 576 个独立课程，也不是 576 次真人评审。
+原版 576 个组合来自 36 页 × 2 个平台 × 8 套主题；微信增强后为 36 页 × 3 个平台 × 8 套主题 = 864 个组合（各平台 288 个）。它们不是独立课程或真人评审。矩阵脚本复跑会生成 `evals/platform-matrix-current.json`，保留原始报告。
 
 复现测试（浏览器矩阵需要 Chromium）：
 
@@ -379,7 +384,7 @@ python evals/platform_matrix.py
 
 ## 版本演进
 
-每个版本使用独立 Git 分支；`main` 跟随最新 Skill，同时允许更新项目首页文档，历史快照保留原样。
+每个版本使用独立 Git 分支；`main` 与 `v4.0.0` 同步最新 V4 微信增强版本，原版 V4 提交和历史分支保留在 Git 历史中。
 
 | 分支 | 定位 | 原始文件数 | References |
 | --- | --- | ---: | ---: |
@@ -387,7 +392,7 @@ python evals/platform_matrix.py
 | [v2.0.0](https://github.com/1998x-stack/math-notes-design-skill/tree/v2.0.0) | 出版级美学、网格、字体与视觉评审 | 65 | 10 |
 | [v3.0.0](https://github.com/1998x-stack/math-notes-design-skill/tree/v3.0.0) | 传播、认知与学生/家长/课堂模式 | 103 | 15 |
 | [v4.0.0](https://github.com/1998x-stack/math-notes-design-skill/tree/v4.0.0) | 多平台品牌、四学段、英文适配 | 165 | 18 |
-| [main](https://github.com/1998x-stack/math-notes-design-skill/tree/main) | 最新 Skill 与持续维护文档 | — | 18 |
+| [main](https://github.com/1998x-stack/math-notes-design-skill/tree/main) | V4 微信增强与持续维护文档 | — | 18 |
 
 ~~~bash
 git fetch origin
@@ -434,6 +439,7 @@ V4 中 footer 是兼容旧格式的 tooltip；实际品牌由平台 profiles 控
 | GitHub | [1998x-stack](https://github.com/1998x-stack) | [math-notes-design-skill](https://github.com/1998x-stack/math-notes-design-skill) |
 | 小红书 | 初高中数学 | 575281238 |
 | 抖音 | 上海初高中数学直通车 | emptyandbetter |
+| 微信 | 上海初高中数学直通车 | emptyandbetter |
 
 <div align="center">
 
