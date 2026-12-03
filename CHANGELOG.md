@@ -1,3 +1,10 @@
+# 4.0.0 — WeChat branding enhancement
+
+- Add `wechat` routing, exact owner name and ID on every page, and WeChat label for English decks. Default Xiaohongshu unchanged.
+- Validate exact platform/name/ID fields, including distinct Douyin and WeChat prefixes. Add standalone WeChat worked-exercise JSON and 2 profile tests.
+- Expand browser matrix to 3 platforms; preserve original 576-case JSON and write future runs to `platform-matrix-current.json`. See `evals/wechat-regression.md` for the executed regression summary.
+- Sync main and v4.0.0; no change to the version identifier, no automatic posting or Official Account/Channels claim.
+
 # 4.0.0
 
 - Exact platform branding on every card; default Xiaohongshu, explicit Douyin, English account name retained as registered.
