@@ -122,3 +122,7 @@ Six-version parity additionally requires identical same-language source content 
 
 ## Composite scenes (L5)
 Use exactly one of figure, figure_spec, figure_scene. Read [figure-scene](references/figure-scene.md) for bounded composite geometry, constraints, analytic curves, proof marks, statistics, solid schematics and step/solution visibility. Prefer explicit mathematical constraints over visual guessing. Do not claim a general symbolic solver. Run unit tests plus browser audit; preserve identical scene specifications across all language/platform variants.
+
+
+## Production assistance
+Read [production assistance](references/production-assistance.md). Use topic_router.py for candidate mapping (not proof of coverage), optional math_checks for supported numeric domain checks, storyboard for stable scene sequences, and teaching_template for opt-in difficulty/teaching purpose sequence. No arbitrary mathematical semantics are certified.

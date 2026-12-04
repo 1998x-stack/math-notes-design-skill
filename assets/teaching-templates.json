@@ -1,0 +1,51 @@
+{
+  "foundation": {
+    "sequence": [
+      "hook",
+      "explain",
+      "example",
+      "practice",
+      "answer"
+    ],
+    "min_cards": 5,
+    "max_cards": 8
+  },
+  "standard": {
+    "sequence": [
+      "hook",
+      "explain",
+      "example",
+      "practice",
+      "answer",
+      "recap"
+    ],
+    "min_cards": 6,
+    "max_cards": 9
+  },
+  "advanced": {
+    "sequence": [
+      "hook",
+      "explain",
+      "example",
+      "practice",
+      "answer",
+      "example",
+      "recap"
+    ],
+    "min_cards": 7,
+    "max_cards": 12
+  },
+  "misconception": {
+    "sequence": [
+      "hook",
+      "diagnosis",
+      "explain",
+      "example",
+      "practice",
+      "answer",
+      "recap"
+    ],
+    "min_cards": 7,
+    "max_cards": 10
+  }
+}

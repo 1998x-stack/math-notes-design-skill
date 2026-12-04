@@ -9,6 +9,8 @@ from profiles import resolve, footer_html, english_leaks
 from figures import render_figure
 from parameterized_figures import render as render_parameterized
 from figure_scene import render as render_scene
+from math_checks import verify as verify_math
+from teaching import verify_storyboards,verify_template
 ROOT=Path(__file__).resolve().parents[1]
 THEMES=json.loads((ROOT/'assets/themes.json').read_text())
 MODES={'editorial','student-feed','parent-feed','classroom'}
@@ -39,7 +41,8 @@ def block_html(b):
     require('text' in b or 'math' in b,'block requires text or math')
     return out+'</section>'
 def card_html(c,n,total,d):
-    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','figure_spec','figure_scene','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
+    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','figure_spec','figure_scene','math_checks','storyboard','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
+    if 'math_checks' in c:verify_math(c['math_checks'])
     layout=c.get('layout'); theme=c.get('theme',d.get('theme',resolve(d)['level']['theme'] if 'stage' in d else 'academic'))
     require(layout in LAYOUTS,f'card {n}: invalid layout'); require(theme in THEMES,f'card {n}: invalid theme')
     mode=d.get('mode','editorial'); purpose=c.get('purpose','explain')
@@ -79,7 +82,7 @@ def card_html(c,n,total,d):
         if key in c: string(c[key],key,40)
     return out+'</div>'+footer_html(p,n,total,d.get("footer"))+'</article>'
 def build(d):
-    require(isinstance(d,dict) and set(d)<= {'title','series','theme','footer','cards','mode','goal','platform','stage','language','content_type','curriculum','source'},'unknown deck fields')
+    require(isinstance(d,dict) and set(d)<= {'title','series','theme','footer','cards','mode','goal','platform','stage','language','content_type','curriculum','source','teaching_template'},'unknown deck fields')
     p=resolve(d)
     for key,maxlen in [('footer',80),('curriculum',100),('source',200)]:
         if key in d:string(d[key],key,maxlen)
@@ -89,6 +92,7 @@ def build(d):
     require('series' in d,'missing series'); string(d['series'],'series',70)
     require(d.get('theme','academic') in THEMES,'invalid deck theme')
     cards=d.get('cards'); require(isinstance(cards,list) and 1<=len(cards)<=30,'expected 1–30 cards')
+    verify_storyboards(cards);verify_template(d)
     content='\n'.join(card_html(c,i,len(cards),d) for i,c in enumerate(cards,1))
     result=review(d); require(result['status']!='FAIL','communication preflight: '+ '; '.join(result['errors']))
     template=(ROOT/'assets/template.html').read_text(); css=(ROOT/'assets/card.css').read_text()

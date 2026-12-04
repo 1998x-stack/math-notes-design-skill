@@ -35,3 +35,6 @@ For parameterized diagrams, inspect browser label overlap warnings and run the b
 
 
 For composite scenes, validate mathematical constraints, check the visible dependency graph and answer-role masking, inspect label collisions, and run the actual browser export audit. Scene checks are numerical, not proof or general semantics verification.
+
+
+Use numeric applicability witnesses only for supported rules; independently verify universal conditions and prose/MathML. Verify storyboards and template sequence when selected. Topic routing is advisory.

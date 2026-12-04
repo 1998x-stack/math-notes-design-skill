@@ -6,6 +6,8 @@ from pathlib import Path
 from profiles import resolve
 from parameterized_figures import validate
 from figure_scene import prepare
+from math_checks import verify as verify_math
+from teaching import verify_storyboards,verify_template
 from figures import FIGURES
 
 PLATFORMS={'xiaohongshu','douyin','wechat'}
@@ -21,19 +23,21 @@ def math_structure(source):
 
 def signature(deck):
     p=resolve(deck)
+    verify_storyboards(deck['cards']);verify_template(deck)
     cards=[]
     for c in deck['cards']:
+        if 'math_checks' in c:verify_math(c['math_checks'])
         if 'figure_spec' in c:
             validate(c['figure_spec'])
         if 'figure_scene' in c:prepare(c['figure_scene'],practice=c.get('purpose')=='practice')
         if 'figure' in c and c['figure'] not in FIGURES:raise ValueError('unknown figure')
-        page={k:c.get(k) for k in ('layout','purpose','figure','figure_spec','figure_scene','question_id','answer_to')}
+        page={k:c.get(k) for k in ('layout','purpose','figure','figure_spec','figure_scene','math_checks','storyboard','question_id','answer_to')}
         page['theme']=c.get('theme',deck.get('theme',p['level']['theme']))
         page['formula']=math_structure(c.get('formula'))
         page['block_math']=[math_structure(b['math']) for b in c.get('blocks',[]) if 'math' in b]
         cards.append(page)
     return {'stage':p['stage'],'content_type':p['content_type'],'mode':deck.get('mode','editorial'),
-            'theme':deck.get('theme',p['level']['theme']),'cards':cards}
+            'theme':deck.get('theme',p['level']['theme']),'teaching_template':deck.get('teaching_template'),'cards':cards}
 
 def check(decks):
     if len(decks)!=6:raise ValueError('expected exactly six variants')

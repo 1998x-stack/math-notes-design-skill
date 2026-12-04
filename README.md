@@ -478,3 +478,6 @@ Legacy string presets are fixed examples; parameterized models use figure_spec. 
 ## L5 组合数学图元
 
 新增 `figure_scene`，支持共享坐标系、几何构造、约束、函数与切线、统计图、基础立体示意及分步展示。参阅 [组合数学 DSL](references/figure-scene.md)。原有 36 个固定预设和 32 类参数模型保持兼容。
+
+
+新增知识点图元路由、8 类数值适用条件检查、分镜一致性及四类教学模板；详见 [生产辅助](references/production-assistance.md)。

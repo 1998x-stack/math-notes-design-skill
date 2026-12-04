@@ -1,3 +1,7 @@
+# 4.0.0 — Production assistance gates
+
+- Add topic routing, bounded numeric applicability checks, stable storyboard verification and opt-in teaching templates; integrate six-variant parity and build.
+
 # 4.0.0 — Composite scene DSL foundation
 
 - Add a bounded composite figure_scene input, geometry construction and checks, sampled functions/tangents, statistics, schematic solids, step/solution visibility, label placement and regression tests.

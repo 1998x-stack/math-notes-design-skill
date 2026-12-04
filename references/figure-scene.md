@@ -40,3 +40,6 @@ Required: `bounds: [xmin,xmax,ymin,ymax]` and `objects` (1–48). Optional `axes
 - Automatic label placement scores estimated label boxes, nearby point obstacles and line distances, uses leader lines for longer displacement and rejects congested labels. Browser audit separately warns about actual text overlap/size. Circle and filled-area obstacle detection and perfect label placement are not guaranteed.
 
 Example: [scene-construction.json](../examples/scene-construction.json). Run build and the existing export/browser gates. See W3C [SVG coordinate systems](https://www.w3.org/TR/SVG/coords.html) and [SVG text](https://www.w3.org/TR/SVG/text.html) for the coordinate/clipping/text rationale.
+
+
+For cross-card verification set the same `storyboard` ID on consecutive cards, retain the complete scene definition and increment `step`. See [production assistance](production-assistance.md).
