@@ -75,3 +75,6 @@ New examples (see `evals/parameterized-cases.json` for exact fixture parameters)
 `python scripts/check_sync.py PATH_A PATH_B [PATH_C ...]` compares SHA-256 of all portable skill files, not just SKILL.md. It excludes repository CI metadata and generated caches/output directories. Keep README and CHANGELOG identical too.
 
 `python scripts/check_variants.py FILE1 FILE2 FILE3 FILE4 FILE5 FILE6` checks two language groups × three platforms, page order/layout/purpose, figure kind/parameters, question/answer IDs and deck routing. It does not prove that prose and MathML translations are semantically equivalent; independent math review remains required.
+
+
+Quality refinement: number-line question mode omits the target tick's numeric label unless it is the given start or origin. Reciprocal/parabola coefficients with magnitude below .001 are rejected as a display limit. Signed-integral titles include bounds. Variant checking additionally compares symbolic MathML trees (ignoring translated mtext) and all same-language source content except routing/legacy footer. Equivalent but differently written symbolic formulas may require aligning the source deck before validation; cross-language prose still requires human or independent math review.

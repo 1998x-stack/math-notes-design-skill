@@ -64,6 +64,10 @@ class ParameterizedFigures(unittest.TestCase):
                 self.assertNotRegex(ET.tostring(root,encoding='unicode'),r'(?i)(?:="| )[-+]?(?:nan|inf)(?:[ "])')
             self.assertGreaterEqual(accepted,1,spec)
         self.assertEqual(ticks(-2,2),[-2,-1,0,1,2])
+        root=ET.fromstring(render({'kind':'number-line','start':3,'delta':4,'question':True},'test','en'))
+        self.assertNotIn('7',[e.text for e in root.findall('.//s:text',NS)])
+        for spec in [{'kind':'reciprocal-function','k':1e-12},{'kind':'parabola','a':1e-12}]:
+            with self.assertRaises(ValueError):validate(spec)
         for spec,answer in [
             ({'kind':'number-line','start':3,'delta':4},'= 7'),
             ({'kind':'rmb','yuan':20,'count':3},'= ¥60'),

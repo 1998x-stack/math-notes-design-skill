@@ -32,11 +32,11 @@ def validate(spec):
     conditions = {
         'ruler': lambda: spec['start'] + spec['length'] <= 20,
         'fraction-circle': lambda: spec['numerator'] <= spec['denominator'],
-        'reciprocal-function': lambda: spec['k'] != 0,
+        'reciprocal-function': lambda: abs(spec['k']) >= .001,
         'exponential-function': lambda: abs(spec['base'] - 1) >= .001,
         'logarithmic-function': lambda: abs(spec['base'] - 1) >= .001,
         'ellipse': lambda: spec['a'] > spec['b'],
-        'parabola': lambda: spec['a'] != 0,
+        'parabola': lambda: abs(spec['a']) >= .001,
         'space-vector': lambda: any(spec[k] for k in ('x','y','z')),
         'normal-interval': lambda: spec['z_high'] - spec['z_low'] >= .001,
         'integral-area': lambda: spec['b'] - spec['a'] >= .001,
@@ -96,7 +96,7 @@ def ticks(lo, hi, target=5):
 
 
 def plot(curves, title, shade=None, extra_points=(), equal=False, guides=(),
-         open_points=(), fills=(), xlabel='x', ylabel='y', xzero=True):
+         open_points=(), fills=(), xlabel='x', ylabel='y'):
     """Bounded finite curve segments, real axes/ticks and separate asymptotes.
     Equal-scale geometry expands the viewport, rather than stretching figures.
     """
@@ -140,7 +140,7 @@ def plot(curves, title, shade=None, extra_points=(), equal=False, guides=(),
         body+=dot(X(x),Y(y))
     for x,y in open_points:
         body+=f'<circle cx="{X(x):.3f}" cy="{Y(y):.3f}" r="7" fill="var(--paper)" stroke="var(--accent)" stroke-width="3"/>'
-    body+=txt(380,410,f'x: [{approx(xmin)}, {approx(xmax)}]   y: [{approx(ymin)}, {approx(ymax)}]',size=19)
+    body+=txt(380,410,f'{xlabel}: [{approx(xmin)}, {approx(xmax)}]   {ylabel}: [{approx(ymin)}, {approx(ymax)}]',size=19)
     return body
 
 
@@ -164,7 +164,9 @@ def render(spec, uid, language='zh-CN'):
         body=line(50,235,710,235)
         step=max(1,math.ceil((hi-lo)/12))
         for v in sorted(set(range(lo,hi+1,step))|{0,start,end}):
-            body+=line(X(v),225,X(v),245)+txt(X(v),278,v,size=20)
+            body+=line(X(v),225,X(v),245)
+            if not (question and v==end and end!=start and end!=0):
+                body+=txt(X(v),278,v,size=20)
         body+=dot(X(start),235)+dot(X(end),235)
         if delta:
             body+=line(X(start),175,X(end),175,'a',f'marker-end="url(#{uid}-a)"')
@@ -288,8 +290,7 @@ def render(spec, uid, language='zh-CN'):
         mass=(math.erf(hi/math.sqrt(2))-math.erf(lo/math.sqrt(2)))/2
         # Plot in centered coordinates to avoid a distant zero distorting the density.
         shift=lambda pts:[(x-mu,y) for x,y in pts]
-        body=plot([shift(curve)],f'μ={fmt(mu)}, σ={fmt(s)}; P ≈ {mass:.4f}',shade=shift(shaded))
-        body=body.replace('>x</text>','>x−μ</text>').replace('x: [','x−μ: [')
+        body=plot([shift(curve)],f'μ={fmt(mu)}, σ={fmt(s)}; P ≈ {mass:.4f}',shade=shift(shaded),xlabel='x−μ',ylabel='f(x)')
         body+=txt(380,438,f'{fmt(mu+s*lo)} ≤ X ≤ {fmt(mu+s*hi)}',size=21)
     elif k=='integral-area':
         a,b=p['a'],p['b'];curve=sample(a,b,lambda x:x*x)
@@ -342,7 +343,7 @@ def render(spec, uid, language='zh-CN'):
         for u,v in zip(cut,cut[1:]):
             fills.append(([(u,0),(u,fn(u)),(v,fn(v)),(v,0)],'accent' if fn((u+v)/2)>=0 else 'secondary'))
         value=(c-a)*(fn(a)+fn(c))/2
-        body=plot([sample(a,c,fn)],f'∫ y dx ≈ {approx(value)}',fills=fills)
+        body=plot([sample(a,c,fn)],f'∫[{fmt(a)}, {fmt(c)}] y dx ≈ {approx(value)}',fills=fills)
         body+=txt(380,438,tr('正区减负区；非几何总面积','Positive area minus negative area; not total area'),size=20)
     elif k=='piecewise-linear':
         a,b,s,u,v=(p[z] for z in ('left_slope','right_slope','split','left_value','right_value'))

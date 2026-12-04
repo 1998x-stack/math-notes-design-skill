@@ -1,3 +1,5 @@
+- Follow-up quality refinement: mask number-line target tick, correct axis labels and integral bounds, and strengthen same-language and symbolic MathML variant checks.
+
 # 4.0.0 — Parameterized quality and consistency extension
 
 - Add six models (32 parameterized total), axis ticks, equal-scale conic viewport, asymptote guides, seven question-mode diagrams and boundary tests.

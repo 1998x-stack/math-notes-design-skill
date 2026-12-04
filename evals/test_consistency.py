@@ -19,3 +19,13 @@ class ConsistencyTests(unittest.TestCase):
         self.assertEqual(check(decks)['status'],'PASS')
         decks[-1]['cards'][0]['figure_spec']['minute']=16
         with self.assertRaises(ValueError):check(decks)
+
+    def test_content_and_math_drift(self):
+        base={'title':'Math','series':'Math','stage':'primary','cards':[{'layout':'visual','title':'Math','formula':'<math><mn>2</mn><mo>+</mo><mn>3</mn></math>'}]}
+        decks=[dict(copy.deepcopy(base),language=l,platform=p) for l in ('zh-CN','en') for p in ('xiaohongshu','douyin','wechat')]
+        self.assertEqual(check(decks)['status'],'PASS')
+        decks[-1]['cards'][0]['title']='Different'
+        with self.assertRaises(ValueError):check(decks)
+        decks[-1]['cards'][0]['title']='Math'
+        for d in decks[3:]:d['cards'][0]['formula']='<math><mn>2</mn><mo>+</mo><mn>4</mn></math>'
+        with self.assertRaises(ValueError):check(decks)
