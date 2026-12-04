@@ -8,7 +8,7 @@ from html import escape
 OPS={'add':(2,8),'mul':(2,8),'sub':(2,2),'div':(2,2),'neg':(1,1),'pow':(2,2),
      'sqrt':(1,1),'abs':(1,1),'sin':(1,1),'cos':(1,1),'tan':(1,1),
      'exp':(1,1),'log':(1,1),'asin':(1,1),'acos':(1,1),'atan':(1,1)}
-KINDS={'identity','derivative','antiderivative','definite-integral','equation-solutions'}
+KINDS={'identity','derivative','antiderivative','definite-integral','equation-solutions','inequality','counterexample'}
 MAX_BYTES=16000
 MAX_NODES=96
 MAX_DEPTH=12
@@ -24,10 +24,13 @@ def validate(c):
     require(isinstance(c,dict),'claim must be object')
     k=c.get('kind');require(isinstance(k,str) and k in KINDS,'unknown claim kind')
     expected={'kind','variables','domain','lhs','rhs'} if k!='equation-solutions' else {'kind','variables','domain','lhs','rhs','solutions'}
+    if k in ('identity','inequality','counterexample') and 'assumptions' in c:expected.add('assumptions')
+    if k in ('inequality','counterexample'):expected.add('relation')
+    if k=='counterexample':expected.add('witness')
     require(set(c)==expected,'unknown or missing claim fields')
     vs=c['variables'];require(isinstance(vs,list) and 1<=len(vs)<=3 and all(isinstance(x,str) and re.fullmatch('[a-z]',x) and x!='e' for x in vs),'one to three variable letters, excluding e')
     require(len(set(vs))==len(vs),'duplicate variable')
-    if k!='identity':require(len(vs)==1,'calculus/equations require one variable')
+    if k not in ('identity','inequality','counterexample'):require(len(vs)==1,'calculus/equations require one variable')
     d=c['domain'];require(isinstance(d,dict),'domain object required')
     require(d.get('kind') in ('real','interval'),'unknown domain')
     expected={'kind','exclude'} if d['kind']=='real' else {'kind','lower','upper','left_open','right_open','exclude'}
@@ -52,6 +55,21 @@ def validate(c):
         if op=='pow':require(type(a[1]) is int and -8<=a[1]<=8,'power must be integer -8..8')
         for x in a:walk(x,depth+1,constant)
     walk(c['lhs'],0);walk(c['rhs'],0,constant=k=='definite-integral')
+    if k in ('inequality','counterexample'):
+        require(c['relation'] in (('lt','le','gt','ge','ne') if k=='inequality' else ('eq','ne','lt','le','gt','ge')),'invalid relation')
+    if 'assumptions' in c:
+        assumptions=c['assumptions']
+        require(isinstance(assumptions,list) and 1<=len(assumptions)<=12,'assumptions list')
+        for a in assumptions:
+            require(isinstance(a,dict),'assumption object')
+            if a.get('kind')=='integer':
+                require(set(a)=={'kind','variable'} and a['variable'] in vs,'integer assumption')
+            else:
+                require(set(a)=={'kind','lhs','rhs'} and a['kind'] in ('eq','ne','lt','le','gt','ge'),'relation assumption')
+                walk(a['lhs'],0);walk(a['rhs'],0)
+    if k=='counterexample':
+        w=c['witness'];require(isinstance(w,dict) and set(w)==set(vs),'complete witness required')
+        for value in w.values():rational(value)
     if k=='equation-solutions':
         require(isinstance(c['solutions'],list) and len(c['solutions'])<=12,'finite solutions list')
         for x in c['solutions']:walk(x,0,True)
@@ -86,22 +104,35 @@ def mathml(c):
         return atom(x)
     d=c['domain'];vs=c['variables'];x=mi(vs[0]);k=c['kind'];a,b=atom(c['lhs']),atom(c['rhs'])
     diff=lambda z:row(tag('mfrac',mi('d')+row(mi('d'),x)),par(z))
+    glyph={'eq':'=','ne':'≠','lt':'<','le':'≤','gt':'>','ge':'≥'}
     if k=='identity':claim=row(a,mo('='),b)
+    elif k=='inequality':claim=row(a,mo(glyph[c['relation']]),b)
+    elif k=='counterexample':
+        inverse={'eq':'ne','ne':'eq','lt':'ge','le':'gt','gt':'le','ge':'lt'}
+        claim=row(a,mo(glyph[inverse[c['relation']]]),b)
     elif k=='derivative':claim=row(diff(a),mo('='),b)
     elif k=='antiderivative':claim=row(diff(b),mo('='),a)
     elif k=='definite-integral':claim=row(tag('msubsup',mo('∫')+rat(d['lower'])+rat(d['upper'])),a,mi('d'),x,mo('='),b)
     else:
         vals=mo(',').join(atom(v) for v in c['solutions'])
-        claim=row(a,mo('='),b,mo('⇒'),x,mo('∈'),row(mo('{'),vals,mo('}')) if vals else mo('∅'))
+        claim=row(a,mo('='),b,mo('⇔'),x,mo('∈'),row(mo('{'),vals,mo('}')) if vals else row(a,mo('='),b,mo('⇔'),x,mo('∈'),mo('∅')))
     names=mo(',').join(mi(v) for v in vs)
     if d['kind']=='real':region=mi('ℝ') if len(vs)==1 else tag('msup',mi('ℝ')+mn(len(vs)))
     else:region=row(mo('(' if d['left_open'] else '['),rat(d['lower']),mo(','),rat(d['upper']),mo(')' if d['right_open'] else ']'))
     if d['exclude']:region=row(region,mo('∖'),mo('{'),mo(',').join(rat(v) for v in d['exclude']),mo('}'))
     condition=row(names,mo('∈'),region) if len(vs)==1 else row(mo('('),names,mo(')'),mo('∈'),region)
-    return tag('math',tag('mtable',tag('mtr',tag('mtd',claim))+tag('mtr',tag('mtd',condition))))
+    rows=[claim,condition]
+    for assumption in c.get('assumptions',[]):
+        rows.append(row(mi(assumption['variable']),mo('∈'),mi('ℤ')) if assumption['kind']=='integer' else row(atom(assumption['lhs']),mo(glyph[assumption['kind']]),atom(assumption['rhs'])))
+    if k=='counterexample':
+        rows.append(row(*[v for i,(name,value) in enumerate(sorted(c['witness'].items())) for v in ([mo(',')] if i else [])+[mi(name),mo('='),rat(value)]]))
+    return tag('math',tag('mtable',''.join(tag('mtr',tag('mtd',r)) for r in rows)))
 
 def _prove(c):
     validate(c)
+    if c['kind'] in ('inequality','counterexample') or 'assumptions' in c or c['kind']=='identity' and len(c['variables'])>1:
+        from assumption_checks import prove
+        return prove(c)
     import sympy as s
     from sympy.calculus.util import continuous_domain
     vs={v:s.Symbol(v,real=True) for v in c['variables']};x=next(iter(vs.values()))

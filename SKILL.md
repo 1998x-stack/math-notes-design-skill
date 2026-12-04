@@ -137,3 +137,6 @@ Use optional `symbolic_claim` instead of `formula` when the bounded real AST sup
 For full inventory, run `python scripts/coverage_report.py /path/to/math-notes --out output/coverage`; review candidate routes and missing assets independently. The report uses committed canonical topic files and Git tree file presence; never equate route or file presence with verified math or visual coverage.
 
 Historical formula inventory includes a narrow exact numeric relation screen. Never automatically convert a legacy equation such as a+b=c into a universal identity; infer intended claim/variables/domain through editorial review first.
+
+
+P0: use explicit `assumptions` for supported identities/inequalities/counterexamples; do not omit original denominator conditions. See symbolic-claims.md. Semantic triage is advisory, not theorem certification. UNKNOWN blocks the opt-in claim.

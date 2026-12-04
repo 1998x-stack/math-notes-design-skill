@@ -489,3 +489,5 @@ Legacy string presets are fixed examples; parameterized models use figure_spec. 
 
 
 全量知识点覆盖分析：`scripts/coverage_report.py`，输出逐知识点 JSONL、汇总 JSON、Markdown 报告；GitHub Actions 可生成完整报告附件。候选图元和文件存在不等于发布质量通过。
+
+新增 P0 数学假设、符号不等式、精确反例、多变量有理式及三角恒等式，以及仅供审核的语义分类器。详见 references/symbolic-claims.md。

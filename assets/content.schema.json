@@ -3106,7 +3106,9 @@
             "derivative",
             "antiderivative",
             "definite-integral",
-            "equation-solutions"
+            "equation-solutions",
+            "inequality",
+            "counterexample"
           ]
         },
         "variables": {
@@ -3231,6 +3233,90 @@
           "items": {
             "$ref": "#/$defs/symbolic_expr"
           }
+        },
+        "assumptions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "variable"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "integer"
+                  },
+                  "variable": {
+                    "type": "string",
+                    "pattern": "^[a-df-z]$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "lhs",
+                  "rhs"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "eq",
+                      "ne",
+                      "lt",
+                      "le",
+                      "gt",
+                      "ge"
+                    ]
+                  },
+                  "lhs": {
+                    "$ref": "#/$defs/symbolic_expr"
+                  },
+                  "rhs": {
+                    "$ref": "#/$defs/symbolic_expr"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "relation": {
+          "enum": [
+            "eq",
+            "ne",
+            "lt",
+            "le",
+            "gt",
+            "ge"
+          ]
+        },
+        "witness": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 3,
+          "propertyNames": {
+            "pattern": "^[a-df-z]$"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": -1000000,
+                "maximum": 1000000
+              },
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]{1,6}/[1-9][0-9]{0,5}$"
+              }
+            ]
+          }
         }
       },
       "allOf": [
@@ -3252,6 +3338,93 @@
               "required": [
                 "solutions"
               ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "inequality",
+                  "counterexample"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "relation"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "relation"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "counterexample"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "witness"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "witness"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "identity",
+                  "inequality",
+                  "counterexample"
+                ]
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "assumptions"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "inequality"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "relation": {
+                "enum": [
+                  "ne",
+                  "lt",
+                  "le",
+                  "gt",
+                  "ge"
+                ]
+              }
             }
           }
         }

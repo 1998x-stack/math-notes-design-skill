@@ -1,3 +1,7 @@
+# 4.0.0 — Assumption-aware relations
+
+- Add bounded hypothesis-aware identities, inequalities, exact counterexamples, multivariable rational/trig checks, same-source MathML and conservative semantic triage.
+
 - Refine mixed-division triage to respect explicit parenthesis scopes; regression-test grouped fractions.
 
 # 4.0.0 — Legacy fraction notation triage

@@ -30,7 +30,7 @@ class SymbolicTests(unittest.TestCase):
         self.assertStatus(claim(['pow','x',2],4,'equation-solutions',solutions=[2]),'DISPROVED')
         self.assertStatus(claim(['div',['sub',['pow','x',2],1],['sub','x',1]],2,'equation-solutions',{'kind':'real','exclude':[1]},solutions=[]),'PROVED')
     def test_unknown_and_invalid(self):
-        self.assertStatus(claim(['div','x','y'],['div','x','y'],variables=['x','y']),'UNKNOWN')
+        self.assertStatus(claim(['div','x','y'],['div','x','y'],variables=['x','y']),'DISPROVED')
         for c in [claim(['exec','x'],1),claim(['pow','x',999],1),claim(True,1),claim('__import__',1)]:
             self.assertEqual(verify(c)['status'],'INVALID')
     def test_generated_formula_build_and_fail_closed(self):
