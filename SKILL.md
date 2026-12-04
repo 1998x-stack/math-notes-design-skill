@@ -88,3 +88,21 @@ Browser export requires `pip install -r requirements.txt` and `python -m playwri
 - Avoid text over dense graphics, illegible pale body text, random icons, fake handwriting and decorative grids behind long formulas.
 - Distinguish an exact graph from a schematic; never use a misleading diagram as a proof.
 - No upload/publication or account operations by default. Do not include proprietary font files.
+
+## Production readiness
+
+
+
+All presets are fixed examples, not a generic diagram editor. Match the exact parameters or choose an accurate MathML/text alternative; never substitute a mathematically unrelated picture. Never paste raw SVG. Use the same figure name in both languages. The default carousel target is 4–9 cards; audience-mode decks may use 2–30 cards, with a warning above 9. Keep each page's stage-specific text and block budgets and preserve assumptions.
+
+| Preset | Exact content |
+| --- | --- |
+| clock-3-00, clock-3-30, clock-8-15, clock-6-45, clock-12-00 | Analog hour/minute hands; hour angle = 30(h mod 12)+m/2, minute angle = 6m. No AM/PM claim or printed digital answer. |
+| sticks-23, sticks-45, sticks-100 | Ten distinct sticks per bundle, separate ones; 100 is ten bundles. |
+| place-value-23, place-value-32, place-value-45, place-value-100 | Hundreds/tens/ones, including zero columns; bead counts equal digits. Answer is visible; not a hidden-answer practice diagram. |
+| unit-circle-30 | Unit circle at 30°, exact coordinate (√3/2, 1/2). |
+| interval-closed-open | [1,4), filled endpoint at 1, open endpoint at 4. |
+| normal-symmetric | Schematic normal density with μ and μ±σ; no probability shading or numerical area claim. |
+
+
+Read the stage-specific mathematical checks in references/math-accuracy.md. In automated batch runs, an explicit skip of visual Agent review is allowed; retain deterministic browser audit/export integrity, independent mathematics review, and record NOT_RUN rather than visual pass. Formal publication remains separate.

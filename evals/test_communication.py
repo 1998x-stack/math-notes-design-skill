@@ -13,6 +13,16 @@ class CommunicationTests(unittest.TestCase):
     def test_all_modes(self):
         for name in ['student-feed','parent-feed','classroom']:
             d=load(name);self.assertEqual(review(d)['status'],'PASS');self.assertIn(f'data-mode="{name}"',build(d))
+    def test_page_limit_matches_schema(self):
+        d=copy.deepcopy(self.d)
+        explain=copy.deepcopy(d['cards'][1])
+        explain.pop('question_id',None);explain.pop('answer_to',None);explain['purpose']='explain'
+        while len(d['cards'])<30:d['cards'].insert(1,copy.deepcopy(explain))
+        result=review(d)
+        self.assertEqual(result['status'],'PASS',result)
+        self.assertTrue(any('more than 9' in w for w in result['warnings']))
+        d['cards'].insert(1,copy.deepcopy(explain))
+        self.assertEqual(review(d)['status'],'FAIL')
     def test_legacy(self):self.assertEqual(review(load('dot-product'))['status'],'SKIP')
     def test_goal(self):self.d.pop('goal');self.rejects('observable goal')
     def test_clickbait(self):self.d['cards'][0]['lead']='保证提分';self.rejects('manipulative')

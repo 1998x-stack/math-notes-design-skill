@@ -30,3 +30,9 @@
 - New negative projection and restricted quadratic deterministic SVGs and 14 original demonstration cards.
 - Five professional references, self-review, human-test protocol, 112-case browser regression and 19 new unit tests.
 - Backward compatible editorial samples. No claim of real engagement or independent teaching evaluation.
+
+## v4.0.0 production compatibility extension
+
+- Integrate seven primary counting presets, six solid geometry presets and fifteen production presets.
+- Align audience page ceiling to schema (30), warning above 9.
+- Add geometry, localization and page-limit regression tests. Preserve branding.
