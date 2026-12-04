@@ -94,7 +94,16 @@
             ]
           }
         ]
-      }
+      },
+      "lead": "Start with triangle ABC. Construct the perpendicular from C to line AB.",
+      "blocks": [
+        {
+          "title": "Construction goal",
+          "text": "Find H on AB such that CH is perpendicular to AB."
+        }
+      ],
+      "takeaway": "The foot must lie on the line AB.",
+      "storyboard": "altitude"
     },
     {
       "layout": "visual",
@@ -184,7 +193,16 @@
             ]
           }
         ]
-      }
+      },
+      "lead": "Project C orthogonally onto AB to obtain H.",
+      "blocks": [
+        {
+          "title": "Check",
+          "text": "The dot product of CH and AB is zero, so the right-angle mark is valid."
+        }
+      ],
+      "takeaway": "The projection determines H uniquely.",
+      "storyboard": "altitude"
     }
   ]
 }

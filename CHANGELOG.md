@@ -1,3 +1,7 @@
+# 4.0.0 — Solid/statistics and layout planning refinement
+
+- Add triangular prism, cylinder, horizontal sections and cumulative frequency. Refine cone generators, localize browser sample, add density/split advisory and regression tests.
+
 # 4.0.0 — Production assistance gates
 
 - Add topic routing, bounded numeric applicability checks, stable storyboard verification and opt-in teaching templates; integrate six-variant parity and build.

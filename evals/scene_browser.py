@@ -13,9 +13,17 @@ def main():
         p=b.new_page(viewport={'width':1150,'height':1500});p.route('**/*',lambda r:r.abort())
         rows=[]
         for lang in ('zh-CN','en'):
+            deck=json.loads(json.dumps(d))
+            if lang=='zh-CN':
+                deck['title']='三角形作高';deck['series']='平面几何'
+                for card,values in zip(deck['cards'],[
+                    ('作垂线','从三角形 ABC 的点 C 向直线 AB 作垂线。','作图目标','求 AB 上的垂足 H，使 CH 垂直于 AB。','垂足在直线 AB 上。'),
+                    ('高与直角','将 C 正交投影到 AB，得到 H。','验证','CH 与 AB 的点积为零，直角标记成立。','正交投影唯一确定 H。')]):
+                    card['title'],card['lead'],bt,bp,card['takeaway']=values
+                    card['blocks']=[{'title':bt,'text':bp}]
             for platform in ('xiaohongshu','douyin','wechat'):
-                d['language']=lang;d['platform']=platform
-                p.set_content(build(d));p.evaluate('document.fonts.ready')
+                deck['language']=lang;deck['platform']=platform
+                p.set_content(build(deck));p.evaluate('document.fonts.ready')
                 rows.extend(dict(r,language=lang,platform=platform) for r in p.evaluate(AUDIT_JS))
         b.close()
     print(json.dumps({'cases':len(rows),'passed':sum(not r['errors'] for r in rows),'rows':rows},ensure_ascii=False))

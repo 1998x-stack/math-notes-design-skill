@@ -18,3 +18,6 @@ Optional deck `teaching_template` selects foundation, standard, advanced or misc
 
 ## Synchronization
 The canonical main branch is the only authoring source; v4.0.0 plus Claude/Pi copies are mirrors. The dispatch-only repository workflow opens review PRs, not automatic merges. It needs a repository secret SKILL_SYNC_TOKEN with contents and pull-request write access to both repositories. It is intentionally not provisioned by the Skill. Run manual direct synchronization only against current refs with no forced main updates. Compare portable file hashes after merge.
+
+
+`python scripts/layout_planner.py content.json` emits advisory text/block/formula-density split recommendations, without rewriting math, silently shrinking text or changing page order. Browser geometry still determines actual overflow. The mirror workflow is `.github/workflows/skill-mirror.yml` and remains dispatch-only with an explicitly configured secret. `evals/scene_browser.py` is a representative two-page six-variant Chromium smoke, not full visual coverage.

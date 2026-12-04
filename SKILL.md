@@ -126,3 +126,5 @@ Use exactly one of figure, figure_spec, figure_scene. Read [figure-scene](refere
 
 ## Production assistance
 Read [production assistance](references/production-assistance.md). Use topic_router.py for candidate mapping (not proof of coverage), optional math_checks for supported numeric domain checks, storyboard for stable scene sequences, and teaching_template for opt-in difficulty/teaching purpose sequence. No arbitrary mathematical semantics are certified.
+
+Use layout_planner.py before rendering dense decks; treat its report as advisory, preserve mathematical conditions and practice/answer adjacency if splitting pages. For statistics, use validated cumulative frequencies rather than arbitrary visually guessed points. For 3D, use supported schematic horizontal sections only; projected lengths are not actual lengths.

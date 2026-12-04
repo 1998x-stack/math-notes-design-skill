@@ -43,3 +43,6 @@ Example: [scene-construction.json](../examples/scene-construction.json). Run bui
 
 
 For cross-card verification set the same `storyboard` ID on consecutive cards, retain the complete scene definition and increment `step`. See [production assistance](production-assistance.md).
+
+
+Further bounded models: triangular-prism (right-triangular base), cylinder, horizontal-section (at height fraction .01–.99 on supported solids), cumulative-frequency (grouped bin totals, straight interpolation between boundaries). Section scaling follows similarity for cone/pyramid; projection remains schematic. Cone generators are tangent to the projected ellipse when the projected apex is outside it. General oblique sections and exact solid occlusion remain out of scope.

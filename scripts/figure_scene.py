@@ -101,7 +101,7 @@ def prepare(scene,practice=False):
         deps=[]
         for field in ('points','line'):
             if field in o and k!='scatter':deps+=o[field]
-        for field in ('point','curve','center'):
+        for field in ('point','curve','center','solid'):
             if field in o:deps.append(o[field])
         for field in ('pairs','lines'):
             for pair in o.get(field,[]):deps+=pair
@@ -149,16 +149,22 @@ def prepare(scene,practice=False):
             require(all(near(norm(v),norm(vs[0])) for v in vs) if k=='equal-mark' else all(near(cross(unit(v),unit(vs[0]))) for v in vs),'false geometry mark')
         elif k=='scatter':
             require(all(inside(p,b) for p in o['points']),'scatter outside bounds')
-        elif k=='histogram':
+        elif k in ('histogram','cumulative-frequency'):
             e,c=o['edges'],o['counts'];require(len(e)==len(c)+1 and all(v-u>=.01 for u,v in zip(e,e[1:])),'invalid bins')
-            require(all(inside((u,0),b) and inside((v,n/(v-u)),b) for u,v,n in zip(e,e[1:],c)),'histogram density outside bounds')
+            require(sum(c)>0,'empty frequency distribution')
+            if k=='histogram':
+                require(all(inside((u,0),b) and inside((v,n/(v-u)),b) for u,v,n in zip(e,e[1:],c)),'histogram density outside bounds')
+            else:require(inside((e[0],0),b) and inside((e[-1],sum(c)),b),'cumulative frequency outside bounds')
         elif k=='boxplot':
             q=o['five'];require(q==sorted(q) and q[0]<q[-1],'invalid five-number summary')
             require(inside((q[0],o['y']),b) and inside((q[-1],o['y']),b),'boxplot outside bounds')
-        elif k in ('cuboid','pyramid','cone'):
+        elif k in ('cuboid','pyramid','cone','triangular-prism','cylinder'):
             require(not scene.get('axes',False),'oblique solid is not a Cartesian 2D graph')
             pts=solid_points(o)
             require(all(inside(p,b) for p in pts),'solid projection outside viewport')
+        elif k=='horizontal-section':
+            solid=ref(o['solid']);require(solid['kind'] in ('cuboid','pyramid','cone','triangular-prism','cylinder'),'section requires supported solid')
+            require(all(inside(p,b) for p in section_points(solid,o['fraction'])),'section exceeds viewport')
         if name in coords:
             require(inside(coords[name],b),'point outside viewport '+name)
         objects[name]=o;visible[name]=show
@@ -178,14 +184,34 @@ def prepare(scene,practice=False):
         require(ok,'false constraint '+k)
     return objects,coords,visible
 
+def projection(o,a,b,c):
+    x,y,z=o['origin']
+    return (x+a+.55*b,y+c+.35*b+z)
+
+def section_points(o,t):
+    P=lambda a,b,c:projection(o,a,b,c)
+    h=o['height'];k=o['kind']
+    if k in ('cone','cylinder'):
+        r=o['radius']*(1-t if k=='cone' else 1)
+        return [P(r*math.cos(i*math.pi/60),r*math.sin(i*math.pi/60),t*h) for i in range(121)]
+    l,w=o['length'],o['width']
+    base=[(0,0),(l,0),(0,w)] if k=='triangular-prism' else [(0,0),(l,0),(l,w),(0,w)]
+    if k=='pyramid':base=[(a*(1-t)+l*t/2,b*(1-t)+w*t/2) for a,b in base]
+    return [P(a,b,t*h) for a,b in base]
+
 def solid_points(o):
-    x,y,z=o['origin'];P=lambda a,b,c:(x+a+.55*b,y+c+.35*b+z)
-    if o['kind']=='cone':
-        r,h=o['radius'],o['height']
-        return [P(r*math.cos(t*math.pi/60),r*math.sin(t*math.pi/60),0) for t in range(121)]+[P(0,0,h)]
-    l,w,h=(o[k] for k in ('length','width','height'))
-    base=[P(0,0,0),P(l,0,0),P(l,w,0),P(0,w,0)]
-    return base+([P(l/2,w/2,h)] if o['kind']=='pyramid' else [P(0,0,h),P(l,0,h),P(l,w,h),P(0,w,h)])
+    base=section_points(o,0)
+    if o['kind']=='cone':return base+[projection(o,0,0,o['height'])]
+    if o['kind']=='pyramid':return base+[projection(o,o['length']/2,o['width']/2,o['height'])]
+    return base+section_points(o,1)
+
+def cone_generators(o):
+    # Projected cone apex mapped into base-plane coordinates. Tangent points
+    # of the circular base exist iff the projected apex lies outside the ellipse.
+    r,h=o['radius'],o['height'];u=(-.55*h/.35,h/.35);d=norm(u)
+    if d<=r:return []
+    center=math.atan2(u[1],u[0]);offset=math.acos(r/d)
+    return [projection(o,r*math.cos(t),r*math.sin(t),0) for t in (center-offset,center+offset)]
 
 def point_segment_distance(p,a,b):
     u=sub(b,a);n=dotp(u,u)
@@ -250,22 +276,34 @@ def render(scene,uid,language='zh-CN',practice=False):
         elif k=='histogram':
             for a,b,n in zip(o['edges'],o['edges'][1:],o['counts']):
                 x,y=P((a,n/(b-a)));u,v=P((b,0));shapes+=rect(x,y,u-x,v-y,'var(--surface)')
+        elif k=='cumulative-frequency':
+            total=0;pts=[(o['edges'][0],0)]
+            for x,n in zip(o['edges'][1:],o['counts']):
+                total+=n;pts.append((x,total))
+            shapes+=poly(pts,cls)+''.join(dot(*P(p)) for p in pts)
         elif k=='boxplot':
             a,q,m,u,b=o['five'];y=o['y'];h=min(15,s*(ymax-ymin)/12);x,py=P((q,y));right=P((u,y))[0]
             shapes+=seg((a,y),(q,y))+seg((u,y),(b,y))+rect(x,py-h,right-x,2*h,'var(--surface)')
             for t in (a,m,b):
                 v=P((t,y))[0];shapes+=line(v,py-h,v,py+h,cls)
-        elif k in ('cuboid','pyramid','cone'):
+        elif k in ('cuboid','pyramid','cone','triangular-prism','cylinder'):
             pts=solid_points(o)
             if k=='cone':
                 base=pts[:-1];apex=pts[-1];shapes+=poly(base,'dash')
-                # Oblique silhouette: use min/max x base samples (schematic generators).
-                left=min(base,key=lambda p:p[0]);right=max(base,key=lambda p:p[0])
-                shapes+=seg(apex,left,cls)+seg(apex,right,cls)
+                for v in cone_generators(o):shapes+=seg(apex,v,cls)
+            elif k=='cylinder':
+                base,top=pts[:121],pts[121:];shapes+=poly(base,'dash')+poly(top,cls)
+                left=min(range(120),key=lambda j:base[j][0]);right=max(range(120),key=lambda j:base[j][0])
+                shapes+=seg(base[left],top[left],cls)+seg(base[right],top[right],cls)
             elif k=='pyramid':
                 for i,j in ((0,1),(1,2),(2,3),(3,0),(0,4),(1,4),(2,4),(3,4)):shapes+=seg(pts[i],pts[j],'dash' if 3 in (i,j) else cls)
             else:
-                for i,j in ((0,1),(1,2),(2,3),(3,0),(4,5),(5,6),(6,7),(7,4),(0,4),(1,5),(2,6),(3,7)):shapes+=seg(pts[i],pts[j],'dash' if 3 in (i,j) else cls)
+                n=len(pts)//2
+                for j in range(n):
+                    shapes+=seg(pts[j],pts[(j+1)%n],'dash')+seg(pts[n+j],pts[n+(j+1)%n],cls)+seg(pts[j],pts[n+j],cls)
+        elif k=='horizontal-section':
+            pts=section_points(objects[o['solid']],o['fraction'])
+            shapes+=path(list(map(P,pts)),'',True,'fill="var(--secondary)" fill-opacity=".28" stroke="var(--secondary)" stroke-width="3"')
     for name,p in coords.items():
         if visible[name]:shapes+=dot(*P(p))
     defs=f'<clipPath id="{uid}-sceneclip"><rect x="{L:.3f}" y="{T:.3f}" width="{R-L:.3f}" height="{B-T:.3f}"/></clipPath>'
@@ -292,7 +330,9 @@ def render(scene,uid,language='zh-CN',practice=False):
         body+=txt(x,y+7,name,size=24)
     if any(visible[n] and o['kind']=='histogram' for n,o in objects.items()):
         body+=txt(380,425,'Frequency density' if language!='zh-CN' else '频数密度',size=20)
-    if any(visible[n] and o['kind'] in ('cuboid','pyramid','cone') for n,o in objects.items()):
+    if any(visible[n] and o['kind']=='cumulative-frequency' for n,o in objects.items()):
+        body+=txt(380,425,'Grouped cumulative frequency (linear interpolation)' if language!='zh-CN' else '分组累计频数（线性插值）',size=20)
+    if any(visible[n] and o['kind'] in ('cuboid','pyramid','cone','triangular-prism','cylinder') for n,o in objects.items()):
         body+=txt(380,425,'Oblique schematic; not true projected lengths' if language!='zh-CN' else '斜投影示意，投影长度不等于实际长度',size=20)
     title='数学组合图形' if language=='zh-CN' else 'Composite mathematical diagram'
     return _svg(f'<g data-figure-kind="scene">{body}</g>',title,uid,'0 0 760 455',defs)

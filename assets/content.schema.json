@@ -2643,6 +2643,231 @@
                     ]
                   }
                 }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "origin",
+                  "length",
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "triangular-prism"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "origin": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "length": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "origin",
+                  "radius",
+                  "height"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "cylinder"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "origin": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "radius": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "edges",
+                  "counts"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "cumulative-frequency"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "edges": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "counts": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 15,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "solid",
+                  "fraction"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "horizontal-section"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "solid": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "fraction": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 0.99
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
               }
             ]
           }

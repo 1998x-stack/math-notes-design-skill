@@ -1,7 +1,7 @@
 import copy,json,math,sys,unittest,xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
-from figure_scene import prepare,render,evaluate,derivative
+from figure_scene import prepare,render,evaluate,derivative,section_points,cone_generators
 from build import build
 NS={'s':'http://www.w3.org/2000/svg'}
 EXAMPLE=json.loads((ROOT/'examples/scene-construction.json').read_text(encoding='utf-8'))
@@ -58,3 +58,15 @@ class SceneTests(unittest.TestCase):
         except ImportError:self.skipTest('jsonschema optional')
         schema=json.loads((ROOT/'assets/content.schema.json').read_text())
         jsonschema.Draft202012Validator(schema).validate(EXAMPLE)
+
+    def test_solids_sections_and_cumulative_frequency(self):
+        for k in ('cuboid','triangular-prism','pyramid','cylinder','cone'):
+            args={'radius':2,'height':3} if k in ('cylinder','cone') else {'length':3,'width':2,'height':3}
+            o=obj(k,'S',origin=[0,0,0],**args)
+            s=scene(o,obj('horizontal-section','H',solid='S',fraction=.5))
+            ET.fromstring(render(s,'section','en'))
+            self.assertTrue(all(math.isfinite(x) for p in section_points(o,.5) for x in p))
+        o=obj('cone','S',origin=[0,0,0],radius=2,height=3)
+        self.assertEqual(len(cone_generators(o)),2)
+        s=scene(obj('cumulative-frequency','F',edges=[0,1,3],counts=[2,3]),axes=True)
+        self.assertIn('Grouped cumulative frequency',render(s,'c','en'))
