@@ -447,3 +447,7 @@ V4 中 footer 是兼容旧格式的 tooltip；实际品牌由平台 profiles 控
 *Design for understanding, not decoration.*
 
 </div>
+
+## Production compatibility extension (v4)
+
+36 fixed diagram presets include primary pairing/number bonds, solid geometry/nets, analog clocks, base-ten sticks, place value, interval endpoints, unit circle and normal density. See `references/math-accuracy.md` for exact contracts and `evals/` for regression tests. Audience mode accepts 2–30 cards, with advisory warning above 9. Batch visual review may be explicitly skipped, never reported as a visual pass. Historical version branches remain versioned.

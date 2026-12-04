@@ -36,4 +36,28 @@
 - visual 布局按图→公式的 DOM 顺序输出，与视觉顺序一致。
 
 ## V3 可选字段（向后兼容）
-`mode`: editorial/student-feed/parent-feed/classroom；省略即editorial。`goal`: 可观察学习目标，移动模式必需。`purpose`: hook/explain/example/practice/answer/recap/diagnosis/action；移动模式每页必需。`cue`: takeaway的标签（例如“独立试做”“纠错线索”“下一步”）；有cue须有takeaway。`question_id` 与 `answer_to` 是练习与下一页答案的非展示关联键。家长的diagnosis仅指观察，不是诊断。`negative-projection` 与 `restricted-quadratic` 是固定参数SVG预设（详见teaching-and-assessment）。`build.py` 对移动模式执行传播预检，JSON Schema只描述字段类型，不能代替跨卡语义检查。所有文字预算、标题长度和禁用措辞规则见 `scripts/communication.py`。
+`mode`: editorial/student-feed/parent-feed/classroom；省略即editorial。`goal`: 可观察学习目标，移动模式必需。`purpose`: hook/explain/example/practice/answer/recap/diagnosis/action；移动模式每页必需。`cue`: takeaway的标签（例如“独立试做”“纠错线索”“下一步”）；有cue须有takeaway。`question_id` 与 `answer_to` 是练习与下一页答案的非展示关联键。家长的diagnosis仅指观察，不是诊断。`negative-projection` 与 `restricted-quadratic` 是固定参数SVG预设（详见teaching-and-assessment）。本地兼容扩展（同一 4.0.0 标识，非上游新版本）另增七个小学预设：`object-pairing-3-2`（3 苹果 vs 2 梨，2 条一一连线，1 个未配对）、`object-pairing-2-5`（2 正方形 vs 5 圆形，2 条连线，3 个未配对）、`number-bond-5`（整体 5=2+3）、`number-bond-6`（6=2+4）、`number-bond-7`（7=3+4）、`number-bond-6-question`（整体 6、已知部分 2、未知部分 `?`，实际 4 根可数）与 `number-bond-7-question`（整体 7、已知部分 3、未知部分 `?`，实际 4 根可数）。question 变体不得在可见标签/标题/aria 中打印数值答案；精确契约与限制见 [math-accuracy](math-accuracy.md)。`build.py` 对移动模式执行传播预检，JSON Schema只描述字段类型，不能代替跨卡语义检查。所有文字预算、标题长度和禁用措辞规则见 `scripts/communication.py`。
+
+## 本地兼容立体图形预设（同一 4.0.0 标识）
+
+在同一版本标识下新增六个固定立体图形预设：`cube`（正面/右面/上面可见的立方体）、`cuboid`（同一投影下的长方体，尺寸 2×1.5×1）、`cube-net` 与 `cuboid-net`（平面展开图，六面均标注且相对面全等）、`cylinder`（等大椭圆底面、平行母线、虚线后侧底面弧）、`sphere`（圆形轮廓内局部渐变，轮廓与辅助线不是棱）。立方体/长方体由显式仿射投影和真实 12 条棱生成，隐藏棱虚线；展开图明确不是立体中同时可见的面。精确投影、可见性约定、展开图折叠边和标签限制见 [math-accuracy](math-accuracy.md)。`title`/`aria-label` 不打印数量答案；英文字典封闭，英文模式仍保留原始账号名与 ID。
+
+## Production readiness presets
+
+All presets are fixed examples, not a generic diagram editor. Match the exact parameters or choose an accurate MathML/text alternative; never substitute a mathematically unrelated picture. Never paste raw SVG. Use the same figure name in both languages. The default carousel target is 4–9 cards; audience-mode decks may use 2–30 cards, with a warning above 9. Keep each page's stage-specific text and block budgets and preserve assumptions.
+
+| Preset | Exact content |
+| --- | --- |
+| clock-3-00, clock-3-30, clock-8-15, clock-6-45, clock-12-00 | Analog hour/minute hands; hour angle = 30(h mod 12)+m/2, minute angle = 6m. No AM/PM claim or printed digital answer. |
+| sticks-23, sticks-45, sticks-100 | Ten distinct sticks per bundle, separate ones; 100 is ten bundles. |
+| place-value-23, place-value-32, place-value-45, place-value-100 | Hundreds/tens/ones, including zero columns; bead counts equal digits. Answer is visible; not a hidden-answer practice diagram. |
+| unit-circle-30 | Unit circle at 30°, exact coordinate (√3/2, 1/2). |
+| interval-closed-open | [1,4), filled endpoint at 1, open endpoint at 4. |
+| normal-symmetric | Schematic normal density with μ and μ±σ; no probability shading or numerical area claim. |
+
+### Stage-specific mathematical checks
+- Primary: tangible objects, exact counts, place-value zeros, clock hand length and motion, equal parts, explicit units; distinguish solid vs projected shapes and nets.
+- Middle school: oriented number lines, interval endpoints, exact geometry incidence/angle constraints, equation transformations and excluded values, scale/axis labels.
+- High school: domain/range, equality cases, graph asymptotes and discontinuities, radians/degrees, vector direction and projected vs true lengths; use counterexamples when needed.
+- A-Level: exact vs approximate values, domain and branch restrictions, differentiation/integration assumptions and constants, random variable support, density vs probability, distribution parameters and units. Never turn a schematic into a numerical proof.
+- Further reusable diagram candidates: fraction circles and bar models, ruler and measurement, number-line operations, transformations/congruence, circle theorems, inequalities, trigonometric graphs, exponential/log graphs, conics, probability trees, binomial distributions and integration regions. Implement and test geometry before registering new presets.

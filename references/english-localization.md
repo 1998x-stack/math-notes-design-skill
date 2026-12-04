@@ -37,5 +37,5 @@ A-Level common command words: find, calculate, show that, prove, sketch, hence, 
 1. Establish original problem/solution and independently verify it.
 2. Map mathematical objects, labels, variables, units, quantifiers and domain constraints. Keep diagram colours stable across versions.
 3. Translate for target reader and school stage, not word-for-word. Never translate the official brand or account ID.
-4. Render all pages; check headline wraps, math width, SVG labels and footer. Figure localisation uses a closed dictionary for the eight built-in generators; adding a generator requires both languages and geometry tests. English fallback is fail-closed, not Chinese silently left in SVG.
+4. Render all pages; check headline wraps, math width, SVG labels and footer. Figure localisation uses a closed dictionary for the fifteen built-in generators, including the local primary object-pairing and number-bond presets; adding a generator requires both languages and geometry tests. Question variants keep `?` as the unknown numeric part label in both languages and never print the answer value in SVG text/title/aria; the sticks remain countable. English fallback is fail-closed, not Chinese silently left in SVG.
 5. Compare original and translated question, method, answer and conditions line by line. An English layout pass is not a proof of translation quality.

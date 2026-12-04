@@ -19,7 +19,8 @@ def review(d):
     cards=d['cards'];pending={};seen=set();answered=set();
     def err(i,msg):issues.append(f'{i}: {msg}')
     if not d.get('goal','').strip():err('deck','missing observable goal')
-    if not 2<=len(cards)<=9:err('deck','audience deck must have 2–9 cards; split larger lessons')
+    if not 2<=len(cards)<=30:err('deck','audience deck must have 2–30 cards (schema maximum)')
+    elif len(cards)>9:warnings.append('deck: more than 9 cards; consider a shorter carousel without omitting mathematical conditions')
     if cards[0].get('layout')!='cover' or cards[0].get('purpose')!='hook':err(1,'first page must be an explicit cover/hook')
     if len({c.get('theme',d.get('theme',profile['level']['theme'] if 'stage' in d else 'academic')) for c in cards})>1:err('deck','single theme required in a lesson')
     if RISK.search(d.get('title','')+' '+d.get('goal','')):err('deck','potential misleading or manipulative claim')
