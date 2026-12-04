@@ -1,3 +1,7 @@
+# 4.0.0 — Legacy fraction notation triage
+
+- Separate mixed slash/division notation from mathematically false numerical assertions; retain explicit fraction-grouping review.
+
 # 4.0.0 — Domain-scoped calculus and legacy numeric screening
 
 - Preserve original smooth-domain guards for derivatives, use exact zero-set containment for domain-restricted identities, and add exact numeric legacy relation triage (no automatic edits).

@@ -93,7 +93,7 @@ def formula_inventory(topics):
             rows.append({'topic_id':t['id'],'index':i,'stage':stage(t),'domain':t['domain'],'source_formula':formula,**classify(formula)})
     summary={'statuses':dict(sorted(Counter(r['status'] for r in rows).items())),
              'manual_hints':dict(sorted(Counter(r.get('hint','unknown') for r in rows if r['status']=='MANUAL_REQUIRED').items())),
-             'review_flags':[{'topic_id':r['topic_id'],'index':r['index'],'source_formula':r['source_formula'],'status':r['status']} for r in rows if r['status'] in ('EXACT_NUMERIC_FALSE_REVIEW','UNDEFINED_NUMERIC_REVIEW')]}
+             'review_flags':[{'topic_id':r['topic_id'],'index':r['index'],'source_formula':r['source_formula'],'status':r['status']} for r in rows if r['status'] in ('EXACT_NUMERIC_FALSE_REVIEW','UNDEFINED_NUMERIC_REVIEW','AMBIGUOUS_NOTATION_REVIEW')]}
     return rows,summary
 def markdown(s):
     lines=['# Skill coverage inventory','',f"Source commit: \`{s['source_commit']}\`",'',s['scope'],'',
@@ -112,7 +112,7 @@ def markdown(s):
         lines+=['','## Exact numeric screening (not symbolic certification)','',
                 '| Status | Entries |','|---|---:|']
         for k,v in s['legacy_formula_screen']['statuses'].items():lines.append(f'| {k} | {v} |')
-        lines+=['','Numeric false/undefined flags require context review; they may be deliberate counterexamples. Other text remains manual.']
+        lines+=['','Numeric false/undefined and ambiguous-notation flags require context review; they may be deliberate counterexamples or require explicit grouping. Other text remains manual.']
     return '\n'.join(lines)+'\n'
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('repo',type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args()

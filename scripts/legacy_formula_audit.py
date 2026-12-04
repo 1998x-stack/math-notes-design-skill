@@ -7,6 +7,10 @@ OPS={ast.Add:operator.add,ast.Sub:operator.sub,ast.Mult:operator.mul,ast.Div:ope
 REL={'=':operator.eq,'==':operator.eq,'!=':operator.ne,'<':operator.lt,'>':operator.gt,'<=':operator.le,'>=':operator.ge}
 def exact(text):
     if not isinstance(text,str) or len(text)>180 or not CHARS.fullmatch(text.strip()):return None
+    # A slash may denote a grouped fraction in school notation, not just division.
+    # Do not assign a precedence convention when slash and explicit division mix.
+    if any('/' in term and '÷' in term for term in re.split(r'[<>=!≤≥≠]+',text)):
+        return {'status':'AMBIGUOUS_NOTATION_REVIEW','reason':'slash and division sign mixed; author must specify fraction grouping'}
     # Normalize unambiguous arithmetic glyphs only. No implicit multiplication, units, percentages or variable names.
     clean=text.translate(str.maketrans({'−':'-','×':'*','÷':'/','·':'*','≤':'≤','≥':'≥','≠':'≠','^':'^'}))
     clean=clean.replace('≤','<=').replace('≥','>=').replace('≠','!=').replace('^','**')
