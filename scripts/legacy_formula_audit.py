@@ -5,11 +5,26 @@ from fractions import Fraction
 CHARS=re.compile(r'^[0-9 .()+*/^<>=!−×÷·≤≥≠-]+$')
 OPS={ast.Add:operator.add,ast.Sub:operator.sub,ast.Mult:operator.mul,ast.Div:operator.truediv}
 REL={'=':operator.eq,'==':operator.eq,'!=':operator.ne,'<':operator.lt,'>':operator.gt,'<=':operator.le,'>=':operator.ge}
+def mixed_division_scope(text):
+    """Flag slash/÷ at the same grouping level, not explicitly grouped fractions."""
+    scopes=[set()]
+    for ch in text:
+        if ch=='(':
+            scopes.append(set())
+        elif ch==')':
+            if len(scopes)>1:scopes.pop()
+        elif ch in '<>=!≤≥≠':
+            scopes=[set()]
+        elif ch in '/÷':
+            scopes[-1].add(ch)
+            if len(scopes[-1])==2:return True
+    return False
+
 def exact(text):
     if not isinstance(text,str) or len(text)>180 or not CHARS.fullmatch(text.strip()):return None
     # A slash may denote a grouped fraction in school notation, not just division.
     # Do not assign a precedence convention when slash and explicit division mix.
-    if any('/' in term and '÷' in term for term in re.split(r'[<>=!≤≥≠]+',text)):
+    if mixed_division_scope(text):
         return {'status':'AMBIGUOUS_NOTATION_REVIEW','reason':'slash and division sign mixed; author must specify fraction grouping'}
     # Normalize unambiguous arithmetic glyphs only. No implicit multiplication, units, percentages or variable names.
     clean=text.translate(str.maketrans({'−':'-','×':'*','÷':'/','·':'*','≤':'≤','≥':'≥','≠':'≠','^':'^'}))

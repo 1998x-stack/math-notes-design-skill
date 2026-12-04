@@ -1,3 +1,5 @@
+- Refine mixed-division triage to respect explicit parenthesis scopes; regression-test grouped fractions.
+
 # 4.0.0 — Legacy fraction notation triage
 
 - Separate mixed slash/division notation from mathematically false numerical assertions; retain explicit fraction-grouping review.

@@ -12,6 +12,8 @@ class LegacyFormulaTests(unittest.TestCase):
         self.assertEqual(classify('2/3 ÷ 3/4 = 8/9')['status'],'AMBIGUOUS_NOTATION_REVIEW')
         self.assertEqual(classify('12/18 = 12÷6/18÷6 = 2/3')['status'],'AMBIGUOUS_NOTATION_REVIEW')
         self.assertEqual(classify('(2/3) / (3/4) = 8/9')['status'],'EXACT_NUMERIC_PASS')
+        self.assertEqual(classify('12/18 = (12÷6)/(18÷6) = 2/3')['status'],'EXACT_NUMERIC_PASS')
+        self.assertEqual(classify('(2/3)÷(3/4)=8/9')['status'],'EXACT_NUMERIC_PASS')
         for t in ('a+b=c','1,2,3','2(x+1)=4','__import__("os")','3 cm = 3 cm','2^1000=3'):
             self.assertEqual(classify(t)['status'],'MANUAL_REQUIRED',t)
     def test_formula_inventory(self):
