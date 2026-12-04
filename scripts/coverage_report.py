@@ -8,6 +8,7 @@ from parameterized_figures import SPECS
 from figures import FIGURES
 from figure_scene import OBJECTS
 from legacy_formula_audit import classify
+from semantic_triage import classify_semantics
 
 VARIANTS={(l,p) for l in ('zh-CN','en') for p in ('xiaohongshu','douyin','wechat')}
 STRATEGIES={
@@ -90,15 +91,16 @@ def formula_inventory(topics):
     rows=[]
     for t in topics:
         for i,formula in enumerate(t.get('formulas') or [],1):
-            rows.append({'topic_id':t['id'],'index':i,'stage':stage(t),'domain':t['domain'],'source_formula':formula,**classify(formula)})
+            rows.append({'topic_id':t['id'],'index':i,'stage':stage(t),'domain':t['domain'],'source_formula':formula,'semantic_triage':classify_semantics(formula),**classify(formula)})
     summary={'statuses':dict(sorted(Counter(r['status'] for r in rows).items())),
+             'semantic_candidates':dict(sorted(Counter(r['semantic_triage']['candidate'] for r in rows).items())),
              'manual_hints':dict(sorted(Counter(r.get('hint','unknown') for r in rows if r['status']=='MANUAL_REQUIRED').items())),
              'review_flags':[{'topic_id':r['topic_id'],'index':r['index'],'source_formula':r['source_formula'],'status':r['status']} for r in rows if r['status'] in ('EXACT_NUMERIC_FALSE_REVIEW','UNDEFINED_NUMERIC_REVIEW','AMBIGUOUS_NOTATION_REVIEW')]}
     return rows,summary
 def markdown(s):
     lines=['# Skill coverage inventory','',f"Source commit: \`{s['source_commit']}\`",'',s['scope'],'',
            f"Canonical topics: **{s['topics']}**; expected version slots: **{s['expected_slots']}**; complete file slots: **{s['complete_file_slots']}**.",
-           f"Legacy formula entries: **{s['formula_entries']}** in **{s['formula_topics']}** topics. These have not been converted or symbolically verified.",'',
+           f"Legacy formula entries: **{s['formula_entries']}** in **{s['formula_topics']}** topics. This scan does not perform or certify legacy symbolic conversion.",'',
            '| Stage | Topics | Specific candidate | Domain hint | Text/MathML | Complete file slots | All six files |',
            '|---|---:|---:|---:|---:|---:|---:|']
     for k,v in s['by_stage'].items():
@@ -112,6 +114,8 @@ def markdown(s):
         lines+=['','## Exact numeric screening (not symbolic certification)','',
                 '| Status | Entries |','|---|---:|']
         for k,v in s['legacy_formula_screen']['statuses'].items():lines.append(f'| {k} | {v} |')
+        lines+=['','## Semantic candidates (editorial review required)','','| Candidate | Entries |','|---|---:|']
+        for k,v in s['legacy_formula_screen']['semantic_candidates'].items():lines.append(f'| {k} | {v} |')
         lines+=['','Numeric false/undefined and ambiguous-notation flags require context review; they may be deliberate counterexamples or require explicit grouping. Other text remains manual.']
     return '\n'.join(lines)+'\n'
 def main():

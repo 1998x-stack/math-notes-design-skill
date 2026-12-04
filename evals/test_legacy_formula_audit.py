@@ -19,3 +19,6 @@ class LegacyFormulaTests(unittest.TestCase):
     def test_formula_inventory(self):
         rows,summary=formula_inventory([{'id':'T','domain':'arithmetic','stage':'primary','formulas':['1+1=2','a+b=c','1+1=3']}])
         self.assertEqual(len(rows),3);self.assertEqual(len(summary['review_flags']),1)
+
+        self.assertEqual(summary['semantic_candidates']['equation-definition-or-identity'],3)
+        self.assertTrue(all(r['semantic_triage']['review_required'] for r in rows))

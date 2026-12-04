@@ -34,3 +34,17 @@ class AssumptionTests(unittest.TestCase):
         c['witness']={'a':1};self.status(c,'DISPROVED')
         c['assumptions']=[rel('gt','a')];c['witness']={'a':-2};self.status(c,'DISPROVED')
         c['lhs']=['div','a',0];c['witness']={'a':2};self.status(c,'DISPROVED')
+
+    def test_schema_and_build(self):
+        import json
+        from jsonschema import Draft202012Validator
+        from build import build
+        schema=json.loads((ROOT/'assets/content.schema.json').read_text())
+        c=claim(['div',['mul','a','b'],'b'],'a',assumptions=[rel('ne','b')])
+        deck={'title':'Cancellation','series':'Algebra','cards':[{'layout':'visual','title':'Cancellation','symbolic_claim':c}]}
+        Draft202012Validator(schema).validate(deck)
+        self.assertIn('≠',build(deck))
+        c=claim(['pow',['sub','a','b'],2],0,kind='inequality',relation='ge')
+        deck['cards'][0]['symbolic_claim']=c
+        Draft202012Validator(schema).validate(deck)
+        self.assertIn('≥',build(deck))

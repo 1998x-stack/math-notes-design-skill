@@ -30,3 +30,5 @@ The inventory also writes `formula-audit.jsonl`: conservative exact rational ari
 Slash notation mixed with explicit division (÷) is classified as AMBIGUOUS_NOTATION_REVIEW instead of assuming a fraction grouping. Author review must determine the intended expression; use parentheses or structured fraction AST when converting.
 
 Explicitly parenthesized numerator/denominator groups are evaluated normally; mixed slash and ÷ in the same scope remain ambiguous.
+
+The full formula inventory now reports semantic candidate counts (definition, theorem, equation, inequality, identity, calculus and ambiguous entries). Each remains review-required; candidates are not converted claims or proofs.

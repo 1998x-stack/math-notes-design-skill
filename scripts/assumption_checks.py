@@ -5,7 +5,6 @@ from symbolic_checks import Invalid,Unknown,require
 def prove(c):
     import sympy as s
     names=c['variables'];k=c['kind'];d=c['domain']
-    base={v:s.Symbol(v,real=True) for v in names}
     def rat(x):return s.Rational(x)
     domain=s.S.Reals if d['kind']=='real' else s.Interval(rat(d['lower']),rat(d['upper']),left_open=d['left_open'],right_open=d['right_open'])
     if d['kind']=='interval':require(rat(d['lower'])<rat(d['upper']),'empty/reversed interval')
@@ -56,7 +55,11 @@ def prove(c):
         vals={v:rat(c['witness'][v]) for v in names}
         if not allowed(vals):return out('DISPROVED','witness violates domain or assumptions')
         q=sample(vals)
-        if q is None:return out('DISPROVED','witness does not define both sides or cannot certify relation')
+        if q is None:
+            g=[];expr(c['lhs'],vals,g);expr(c['rhs'],vals,g)
+            if any(prop(op,e) is False for op,e in g):
+                return out('DISPROVED','witness does not define both sides')
+            raise Unknown('witness relation cannot be certified')
         return out('PROVED' if q is False else 'DISPROVED','exact counterexample' if q is False else 'witness does not refute relation',witness=witness(vals))
     candidates=list(map(s.Rational,[0,1,-1,2,-2,3,-3,'1/2','-1/2',4]))
     if d['kind']=='interval':
