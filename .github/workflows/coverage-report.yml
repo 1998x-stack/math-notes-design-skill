@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/coverage_report.py','scripts/topic_router.py','assets/content.schema.json','.github/workflows/coverage-report.yml']
+    paths: ['scripts/**','assets/**','.github/workflows/coverage-report.yml']
 permissions:
   contents: read
 jobs:
