@@ -1,0 +1,63 @@
+name: Prepare Skill mirror PRs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: skill-mirror-prs
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require explicitly provisioned sync credential
+        env:
+          GH_TOKEN: ${{ secrets.SKILL_SYNC_TOKEN }}
+        run: test -n "$GH_TOKEN" || { echo "Configure SKILL_SYNC_TOKEN for both repositories first"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: v4.0.0
+          path: version
+          token: ${{ secrets.SKILL_SYNC_TOKEN }}
+      - uses: actions/checkout@v4
+        with:
+          repository: 1998x-stack/math-notes
+          ref: main
+          path: notes
+          token: ${{ secrets.SKILL_SYNC_TOKEN }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare and verify portable mirrors
+        run: |
+          python source/scripts/sync_skill.py source version notes/.claude/skills/math-note-design notes/.pi/skills/math-note-design
+          python source/scripts/check_sync.py source version notes/.claude/skills/math-note-design notes/.pi/skills/math-note-design
+          python -m unittest discover -s source/evals -v
+      - name: Open review PRs (never force push or merge)
+        env:
+          GH_TOKEN: ${{ secrets.SKILL_SYNC_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha=$(git -C source rev-parse --short=12 HEAD)
+          sync_repo() {
+            local folder="$1" repo="$2" base="$3"
+            git -C "$folder" add -A
+            if git -C "$folder" diff --cached --quiet; then echo "$repo/$base already in sync"; return; fi
+            local branch="skill-sync/$sha-$base"
+            if git -C "$folder" ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+              echo "Existing sync branch $branch; inspect its PR rather than overwrite"; return
+            fi
+            git -C "$folder" switch -c "$branch"
+            git -C "$folder" -c user.name=skill-sync -c user.email=skill-sync@users.noreply.github.com commit -m "chore(skill): sync canonical $sha"
+            git -C "$folder" push origin "$branch"
+            gh pr create --repo "$repo" --base "$base" --head "$branch" --title "Sync math-note-design $sha" --body "Portable Skill mirror from canonical main $sha. Review and merge after CI; no automated merge."
+          }
+          sync_repo version 1998x-stack/math-notes-design-skill v4.0.0
+          sync_repo notes 1998x-stack/math-notes main
