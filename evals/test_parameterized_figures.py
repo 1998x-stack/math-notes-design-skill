@@ -44,6 +44,39 @@ class ParameterizedFigures(unittest.TestCase):
         d={'title':'Diagram','series':'Math','cards':[{'layout':'visual','title':'Diagram','figure':'projection','figure_spec':CASES[0]}]}
         with self.assertRaises(ValueError):build(d)
 
+    def test_boundaries_and_questions(self):
+        import itertools
+        from parameterized_figures import ticks
+        for spec in CASES:
+            rule=SPECS[spec['kind']]
+            choices=[]
+            for key,c in rule['properties'].items():
+                if key=='kind' or key not in spec:continue
+                vals=c.get('enum', [False,True] if c.get('type')=='boolean' else [c.get('minimum'),c.get('maximum')])
+                choices.append((key,vals))
+            accepted=0
+            for values in itertools.product(*(v for _,v in choices)):
+                candidate=dict(spec,**dict(zip((k for k,_ in choices),values)))
+                try:validate(candidate)
+                except ValueError:continue
+                accepted+=1
+                root=ET.fromstring(render(candidate,'edge','en'))
+                self.assertNotRegex(ET.tostring(root,encoding='unicode'),r'(?i)(?:="| )[-+]?(?:nan|inf)(?:[ "])')
+            self.assertGreaterEqual(accepted,1,spec)
+        self.assertEqual(ticks(-2,2),[-2,-1,0,1,2])
+        for spec,answer in [
+            ({'kind':'number-line','start':3,'delta':4},'= 7'),
+            ({'kind':'rmb','yuan':20,'count':3},'= ¥60'),
+            ({'kind':'ruler','start':3,'length':7},'= 7 cm'),
+            ({'kind':'fraction-circle','numerator':3,'denominator':8},'3/8'),
+            ({'kind':'area-grid','rows':3,'columns':4},'= 12'),
+            ({'kind':'planting','intervals':5,'spacing':2,'ends':'both'},'Trees: 6'),
+            ({'kind':'inscribed-angle','central_degrees':80},'40°'),
+        ]:
+            shown=render(spec,'test','en'); hidden=render(dict(spec,question=True),'test','en')
+            self.assertIn(answer,shown); self.assertNotIn(answer,hidden); self.assertIn('?',hidden)
+            with self.assertRaises(ValueError):validate(dict(spec,question=1))
+
     def test_geometry_and_probability(self):
         root=ET.fromstring(render({'kind':'clock','hour':10,'minute':37},'test'))
         hands={e.get('data-hand'):float(e.get('data-angle')) for e in root.findall('.//s:line',NS) if e.get('data-hand')}

@@ -52,3 +52,26 @@ Use the same `figure_spec` across all six language/platform variants, and transl
 ## Verification
 
 Run `python -m unittest discover -s evals -v` and the browser/export audit. The fixture `evals/parameterized-cases.json` covers every kind; tests cover XML, determinism, locale and HTML integration, invalid inputs and selected mathematical invariants. Browser and visual review remain separate gates. When visual Agent review is explicitly skipped, record NOT_RUN, not PASS. Do not claim the model has validated all possible inputs visually.
+
+## Second parameterized extension: mathematical quality and consistency
+
+Six new models: interval (open/closed endpoints), quadratic-function (vertex form), unit-circle (integer angle), tangent-function (separate branches and asymptotes), signed-integral (linear integrand, sign-separated shading), piecewise-linear (two affine branches and open/closed boundary). The tangent plot shows only |y| ≤ 4; discontinuities are never joined. A finite window is not the function's full domain.
+
+Seven existing models support optional `question: true`: number-line, rmb, ruler, fraction-circle, area-grid, planting, inscribed-angle. The computed result is replaced by '?' in the generated diagram. Explicit practice cards using these models must opt in. The visible given data are still present so learners can solve the problem; this is not protection against inspecting source JSON or deriving the answer. For other models independently review whether the requested answer is visible.
+
+Graphs use bounded 1/2/5 ticks, viewport padding, equal axes for conics, and separate guides; labels may be rounded. Near-degenerate plot intervals and exponential/logarithmic bases within 0.001 of 1 are rejected for legibility (not a mathematical domain restriction). Hyperbola asymptotes are dashed; normal plots use centered coordinates x−μ. Browser audit warns about overlapping parameterized labels, not a guarantee of aesthetic quality. Sources for design principles: [Desmos restrictions](https://help.desmos.com/hc/en-us/articles/4407885334285-Inequalities-and-Restrictions), [W3C SVG text alternatives](https://www.w3.org/TR/SVG/struct.html).
+
+New examples (see `evals/parameterized-cases.json` for exact fixture parameters):
+
+- `{"kind":"interval","lo":-2,"hi":3,"left_closed":false,"right_closed":true}`
+- `{"kind":"quadratic-function","a":-2,"h":1,"k":3}`
+- `{"kind":"unit-circle","degrees":135}`
+- `{"kind":"tangent-function","frequency":2}`
+- `{"kind":"signed-integral","m":2,"b":-1,"lo":-1,"hi":2}`
+- `{"kind":"piecewise-linear","left_slope":1,"right_slope":-2,"split":0,"left_value":2,"right_value":-1,"left_closed":true}`
+
+## Consistency gates
+
+`python scripts/check_sync.py PATH_A PATH_B [PATH_C ...]` compares SHA-256 of all portable skill files, not just SKILL.md. It excludes repository CI metadata and generated caches/output directories. Keep README and CHANGELOG identical too.
+
+`python scripts/check_variants.py FILE1 FILE2 FILE3 FILE4 FILE5 FILE6` checks two language groups × three platforms, page order/layout/purpose, figure kind/parameters, question/answer IDs and deck routing. It does not prove that prose and MathML translations are semantically equivalent; independent math review remains required.

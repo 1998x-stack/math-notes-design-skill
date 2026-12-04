@@ -55,7 +55,10 @@ def card_html(c,n,total,d):
     require(not ('figure' in c and 'figure_spec' in c),'choose figure or figure_spec, not both')
     if 'figure' in c or 'figure_spec' in c:
         if 'figure_spec' in c:
-            svg=render_parameterized(c['figure_spec'],f"fig{n}",p["language"])
+            spec=c['figure_spec']
+            svg=render_parameterized(spec,f"fig{n}",p["language"])
+            if purpose=='practice' and spec['kind'] in {'number-line','rmb','ruler','fraction-circle','area-grid','planting','inscribed-angle'}:
+                require(spec.get('question') is True,'practice figure_spec requires question=true')
         else:
             require(isinstance(c['figure'],str) and c['figure'] in FIGURES,f'unknown diagram {c["figure"]}')
             svg=render_figure(c['figure'],f"fig{n}",p["language"])

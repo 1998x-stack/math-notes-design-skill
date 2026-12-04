@@ -270,7 +270,7 @@ python scripts/export.py output/alevel.html --out output/alevel-png
 
 以 180px 信息流缩略图检查主题识别，以 360px 手机预览检查正文与公式，以原始尺寸检查几何和裁切。避免阴影堆叠、无意义容器和为了塞满文字而缩小字体。上述为项目设计参数，不是平台强制规范。
 
-公式采用受限、无命名空间的原生 MathML 子集；图形由 [scripts/figures.py](scripts/figures.py) 生成确定性 SVG。当前八种预设：`projection`、`negative-projection`、`quadratic`、`restricted-quadratic`、`derivative`、`fraction-bar`、`triangle-angles`、`triangle-question`。预设含特定几何参数，不能替代任意题目图形；应扩展生成器而非通过视觉猜测改变数学关系。
+公式采用受限、无命名空间的原生 MathML 子集；图形由 [scripts/figures.py](scripts/figures.py) 生成确定性 SVG。早期二十一种预设：`projection`、`negative-projection`、`quadratic`、`restricted-quadratic`、`derivative`、`fraction-bar`、`triangle-angles`、`triangle-question`，以及本地兼容扩展（同一 4.0.0 标识，非上游新版本）的 `object-pairing-3-2`、`object-pairing-2-5`、`number-bond-5`、`number-bond-6`、`number-bond-7`、`number-bond-6-question`、`number-bond-7-question`，以及同一 4.0.0 标识下的立体图形扩展 `cube`、`cuboid`、`cube-net`、`cuboid-net`、`cylinder`、`sphere`。预设含特定几何参数，不能替代任意题目图形；应扩展生成器而非通过视觉猜测改变数学关系。小学计数/分合图的精确对象数、连线数、整体与部分和、问号标签及答案泄漏限制，以及立体图形的投影、可见/隐藏棱、展开图折叠与标签契约见 [math-accuracy](references/math-accuracy.md) 与 [content-contract](references/content-contract.md)。
 
 ## 工作流
 
@@ -448,11 +448,28 @@ V4 中 footer 是兼容旧格式的 tooltip；实际品牌由平台 profiles 控
 
 </div>
 
-## Production compatibility extension (v4)
+### Production-ready fixed diagrams
 
-36 fixed diagram presets include primary pairing/number bonds, solid geometry/nets, analog clocks, base-ten sticks, place value, interval endpoints, unit circle and normal density. See `references/math-accuracy.md` for exact contracts and `evals/` for regression tests. Audience mode accepts 2–30 cards, with advisory warning above 9. Batch visual review may be explicitly skipped, never reported as a visual pass. Historical version branches remain versioned.
+
+
+Legacy string presets are fixed examples; parameterized models use figure_spec. Match the exact parameters or choose an accurate MathML/text alternative; never substitute a mathematically unrelated picture. Never paste raw SVG. Use the same figure name in both languages. The default carousel target is 4–9 cards; audience-mode decks may use 2–30 cards, with a warning above 9. Keep each page's stage-specific text and block budgets and preserve assumptions.
+
+| Preset | Exact content |
+| --- | --- |
+| clock-3-00, clock-3-30, clock-8-15, clock-6-45, clock-12-00 | Analog hour/minute hands; hour angle = 30(h mod 12)+m/2, minute angle = 6m. No AM/PM claim or printed digital answer. |
+| sticks-23, sticks-45, sticks-100 | Ten distinct sticks per bundle, separate ones; 100 is ten bundles. |
+| place-value-23, place-value-32, place-value-45, place-value-100 | Hundreds/tens/ones, including zero columns; bead counts equal digits. Answer is visible; not a hidden-answer practice diagram. |
+| unit-circle-30 | Unit circle at 30°, exact coordinate (√3/2, 1/2). |
+| interval-closed-open | [1,4), filled endpoint at 1, open endpoint at 4. |
+| normal-symmetric | Schematic normal density with μ and μ±σ; no probability shading or numerical area claim. |
+
 
 
 ## 参数化数学图元（V4 兼容扩展）
 
-保留全部固定预设，新增 26 类有界参数模型。使用 `figure_spec` 代替固定 `figure` 字符串；详见 [参数化图元契约](references/parameterized-figures.md)。旧 JSON 无需迁移。原始 V4 版本标识保持不变；main 与 v4.0.0 同步维护。
+保留全部固定预设，新增 32 类有界参数模型。使用 `figure_spec` 代替固定 `figure` 字符串；详见 [参数化图元契约](references/parameterized-figures.md)。旧 JSON 无需迁移。原始 V4 版本标识保持不变；main 与 v4.0.0 同步维护。
+
+
+## 统一 Skill 与第二轮质量扩展
+
+现有 36 个固定图元和 32 个参数化模型。四处 Skill 采用同一便携文件树（仓库级 `.github` 除外），包括 README 与 CHANGELOG。新增 `scripts/check_sync.py`、`scripts/check_variants.py`；使用方式见 [参数化图元](references/parameterized-figures.md)。

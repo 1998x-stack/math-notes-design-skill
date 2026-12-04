@@ -130,5 +130,42 @@
     "kind": "differential-equation",
     "y0": 2,
     "k": -0.5
+  },
+  {
+    "kind": "interval",
+    "lo": -2,
+    "hi": 3,
+    "left_closed": false,
+    "right_closed": true
+  },
+  {
+    "kind": "quadratic-function",
+    "a": -2,
+    "h": 1,
+    "k": 3
+  },
+  {
+    "kind": "unit-circle",
+    "degrees": 135
+  },
+  {
+    "kind": "tangent-function",
+    "frequency": 2
+  },
+  {
+    "kind": "signed-integral",
+    "m": 2,
+    "b": -1,
+    "lo": -1,
+    "hi": 2
+  },
+  {
+    "kind": "piecewise-linear",
+    "left_slope": 1,
+    "right_slope": -2,
+    "split": 0,
+    "left_value": 2,
+    "right_value": -1,
+    "left_closed": true
   }
 ]

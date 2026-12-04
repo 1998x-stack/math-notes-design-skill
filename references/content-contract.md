@@ -64,3 +64,6 @@ Legacy string presets are fixed examples; parameterized models use the separate 
 
 
 `figure_spec` is an alternative to `figure`, never both; `caption` requires either. See [parameterized figures](parameterized-figures.md) for bounds and mathematical conditions. Existing `figure` enum is unchanged.
+
+
+Seven supported parameterized models accept optional boolean `question`; explicit practice cards using them must set it true. See [parameterized figures](parameterized-figures.md) for six new model contracts and cross-version checks.

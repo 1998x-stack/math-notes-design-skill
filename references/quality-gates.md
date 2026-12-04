@@ -29,3 +29,6 @@ Verify exact channel identity on every page and no cross-platform leakage. Valid
 
 ## V3 增量门禁
 传播静态检查由 `scripts/communication.py` 执行；移动版浏览器检查增加180px封面名义字号、2行、模拟中心裁切、360px正文名义字号≥15px。`evals/audience_matrix.py` 检查三组真实样例 × 八套主题；只代表样例。人工检查公式/图形内字与线交叠、孤字、承诺兑现、错误原因和迁移。自评、人测、平台A/B要独立记录，未执行写NOT_RUN。失败 manifest 意味旧输出文件不可作为本次交付，建议每次使用新的输出目录。详见communication-eval。
+
+
+For parameterized diagrams, inspect browser label overlap warnings and run the boundary regression suite. Run check_variants.py for six-variant decks; it verifies structural/figure parity only. Use check_sync.py to verify portable Skill directories byte-for-byte.

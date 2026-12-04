@@ -110,4 +110,9 @@ Read the stage-specific mathematical checks in references/math-accuracy.md. In a
 
 ## Parameterized figures (4.0.0 compatible extension)
 
-Use `figure_spec` for bounded mathematical parameters, or the existing `figure` string for a fixed preset, never both. Read [parameterized figures](references/parameterized-figures.md) before selecting a model. Keep the same specification across all language/platform variants. Validate mathematical constraints and answer leakage; never use arbitrary SVG or a mismatched diagram. The extension has 26 model families; it is not a generic equation plotter. Run `python -m unittest discover -s evals -v` plus the existing browser/export checks. Explicit batch visual-review skips remain NOT_RUN.
+Use `figure_spec` for bounded mathematical parameters, or the existing `figure` string for a fixed preset, never both. Read [parameterized figures](references/parameterized-figures.md) before selecting a model. Keep the same specification across all language/platform variants. Validate mathematical constraints and answer leakage; never use arbitrary SVG or a mismatched diagram. The extension has 32 model families; it is not a generic equation plotter. Run `python -m unittest discover -s evals -v` plus the existing browser/export checks. Explicit batch visual-review skips remain NOT_RUN.
+
+
+## Second quality extension (required for new parameterized decks)
+
+Read [parameterized figures](references/parameterized-figures.md) for the 32 model families, graph windows, answer masking and consistency checks. Use question=true on supported independent practice diagrams. For six-version production, run `python scripts/check_variants.py` with all six JSON files; a structural pass does not prove translated mathematical prose. Use `scripts/check_sync.py` to verify portable Skill copies (including README and CHANGELOG). Never report an unrun browser or visual check as PASS.

@@ -1,7 +1,19 @@
+# 4.0.0 — Parameterized quality and consistency extension
+
+- Add six models (32 parameterized total), axis ticks, equal-scale conic viewport, asymptote guides, seven question-mode diagrams and boundary tests.
+- Add portable file parity and six-variant structural checks; parameterized SVG label-overlap warnings.
+- Keep the legacy fixed registry, platform branding and version unchanged; no publication claim.
+
 # 4.0.0 — Parameterized figure extension
 
 - Preserve fixed presets; add 26 bounded parameterized models across all four stages, schema/runtime checks, bilingual SVG, fixtures and regression tests.
 - Keep version identifier unchanged; browser/visual verification is separate.
+
+# 4.0.0 — local solid-figure compatibility extension (same version identifier; not a new upstream release)
+
+- Add six deterministic solid-figure presets to the existing `figures.py` registry: `cube`, `cuboid`, `cube-net`, `cuboid-net`, `cylinder`, `sphere`.
+- Cube/cuboid use an explicit affine oblique projection of eight 3D vertices and the twelve true box edges; three visible faces may be shaded, the three edges at the hidden vertex are dashed. Nets are flat six-face layouts with congruent opposite pairs, fold-consistent shared edges and all six face names. Cylinder bases are congruent projected ellipses with parallel generators and a dashed hidden rear arc. The sphere uses a circular silhouette with a local radial gradient; silhouette and helper lines are not edges.
+- Extend the existing `figure` schema enum, closed English localisation, card CSS classes and generated-SVG geometry tests. Aria/title labels do not print numeric count answers. Preserve owner profiles, typography contracts, MathML allowlist, previous figure outputs and publication state. This is a local documented compatibility extension, not an upstream release or publication claim.
 
 # 4.0.0 — WeChat branding enhancement
 
@@ -9,6 +21,12 @@
 - Validate exact platform/name/ID fields, including distinct Douyin and WeChat prefixes. Add standalone WeChat worked-exercise JSON and 2 profile tests.
 - Expand browser matrix to 3 platforms; preserve original 576-case JSON and write future runs to `platform-matrix-current.json`. See `evals/wechat-regression.md` for the executed regression summary.
 - Sync main and v4.0.0; no change to the version identifier, no automatic posting or Official Account/Channels claim.
+
+# 4.0.0 — local compatibility extension (same version identifier; not a new upstream release)
+
+- Add seven deterministic primary figure presets to the existing `figures.py` registry: `object-pairing-3-2`, `object-pairing-2-5`, `number-bond-5`, `number-bond-6`, `number-bond-7`, `number-bond-6-question`, `number-bond-7-question`.
+- Extend the existing `figure` schema enum, closed English localisation and geometry/count tests. Question variants keep `?` as the unknown part label and do not print the numeric answer in SVG text/title/aria; the counting sticks remain countable.
+- Preserve owner profiles, typography contracts, MathML allowlist, existing figure outputs and publication state. This is a local documented compatibility extension, not an upstream release or publication claim.
 
 # 4.0.0
 
@@ -38,6 +56,5 @@
 
 ## v4.0.0 production compatibility extension
 
-- Integrate seven primary counting presets, six solid geometry presets and fifteen production presets.
-- Align audience page ceiling to schema (30), warning above 9.
-- Add geometry, localization and page-limit regression tests. Preserve branding.
+- Integrate primary pairing/bonds and six solid/net presets; add 15 clock, base-ten, place-value, interval, trigonometry and normal-density presets.
+- Align audience hard page ceiling to schema 30; above 9 warn rather than reject. Add deterministic geometry tests.

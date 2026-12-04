@@ -36,6 +36,11 @@ def review(d):
         if i==1 and c.get('formula') and (c.get('figure') or c.get('figure_spec')):err(i,'cover has two competing mathematical focal points')
         if RISK.search(text):err(i,'potential misleading or manipulative claim')
         if purpose=='practice':
+            spec=c.get('figure_spec')
+            if isinstance(spec,dict) and spec.get('kind') in {'number-line','rmb','ruler','fraction-circle','area-grid','planting','inscribed-angle'} and not spec.get('question'):
+                err(i,'parameterized practice diagram must use question=true to withhold computed answer')
+            elif isinstance(spec,dict) and spec.get('kind')!='clock' and not spec.get('question'):
+                warnings.append(f'{i}: verify parameterized practice figure does not reveal the requested answer')
             q=c.get('question_id');
             if not q or q in seen:err(i,'practice requires unique question_id')
             else:pending[q]=i;seen.add(q)

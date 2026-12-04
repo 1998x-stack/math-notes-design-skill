@@ -372,6 +372,10 @@
               "type": "integer",
               "minimum": -10,
               "maximum": 10
+            },
+            "question": {
+              "type": "boolean",
+              "description": "Withhold the computed numeric result; the given visual quantities remain countable."
             }
           }
         },
@@ -401,6 +405,10 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 8
+            },
+            "question": {
+              "type": "boolean",
+              "description": "Withhold the computed numeric result; the given visual quantities remain countable."
             }
           }
         },
@@ -425,6 +433,10 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 15
+            },
+            "question": {
+              "type": "boolean",
+              "description": "Withhold the computed numeric result; the given visual quantities remain countable."
             }
           }
         },
@@ -449,6 +461,10 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 12
+            },
+            "question": {
+              "type": "boolean",
+              "description": "Withhold the computed numeric result; the given visual quantities remain countable."
             }
           }
         },
@@ -473,6 +489,10 @@
               "type": "integer",
               "minimum": 1,
               "maximum": 10
+            },
+            "question": {
+              "type": "boolean",
+              "description": "Withhold the computed numeric result; the given visual quantities remain countable."
             }
           }
         },
@@ -505,6 +525,10 @@
                 "neither",
                 "one"
               ]
+            },
+            "question": {
+              "type": "boolean",
+              "description": "Withhold the computed numeric result; the given visual quantities remain countable."
             }
           }
         },
@@ -577,6 +601,10 @@
               "type": "integer",
               "minimum": 20,
               "maximum": 160
+            },
+            "question": {
+              "type": "boolean",
+              "description": "Withhold the computed numeric result; the given visual quantities remain countable."
             }
           }
         },
@@ -970,6 +998,186 @@
               "type": "number",
               "minimum": -1,
               "maximum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "lo",
+            "hi",
+            "left_closed",
+            "right_closed"
+          ],
+          "properties": {
+            "kind": {
+              "const": "interval"
+            },
+            "lo": {
+              "type": "number",
+              "minimum": -20,
+              "maximum": 20
+            },
+            "hi": {
+              "type": "number",
+              "minimum": -20,
+              "maximum": 20
+            },
+            "left_closed": {
+              "type": "boolean"
+            },
+            "right_closed": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "a",
+            "h",
+            "k"
+          ],
+          "properties": {
+            "kind": {
+              "const": "quadratic-function"
+            },
+            "a": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "h": {
+              "type": "number",
+              "minimum": -5,
+              "maximum": 5
+            },
+            "k": {
+              "type": "number",
+              "minimum": -5,
+              "maximum": 5
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "degrees"
+          ],
+          "properties": {
+            "kind": {
+              "const": "unit-circle"
+            },
+            "degrees": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 359
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "frequency"
+          ],
+          "properties": {
+            "kind": {
+              "const": "tangent-function"
+            },
+            "frequency": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "m",
+            "b",
+            "lo",
+            "hi"
+          ],
+          "properties": {
+            "kind": {
+              "const": "signed-integral"
+            },
+            "m": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "b": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "lo": {
+              "type": "number",
+              "minimum": -5,
+              "maximum": 5
+            },
+            "hi": {
+              "type": "number",
+              "minimum": -5,
+              "maximum": 5
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "left_slope",
+            "right_slope",
+            "split",
+            "left_value",
+            "right_value",
+            "left_closed"
+          ],
+          "properties": {
+            "kind": {
+              "const": "piecewise-linear"
+            },
+            "left_slope": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "right_slope": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "split": {
+              "type": "number",
+              "minimum": -2,
+              "maximum": 2
+            },
+            "left_value": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "right_value": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "left_closed": {
+              "type": "boolean"
             }
           }
         }
