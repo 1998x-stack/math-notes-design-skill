@@ -176,8 +176,9 @@ def _prove(c):
     if k in ('derivative','antiderivative'):
         if domain.is_open is not True:raise Unknown('derivative claim requires an open domain')
         diff=s.diff(lhs,x) if k=='derivative' else s.diff(rhs,x)
-        q=subset(domain,continuous_domain(diff,x,s.S.Reals))
-        if q is not True:raise Unknown('derivative domain not established')
+        # Smooth AST guards above establish differentiability by composition on
+        # the open declared domain. CAS may introduce sign/Piecewise forms that
+        # continuous_domain cannot handle; retain the original smooth domain.
         delta=diff-rhs if k=='derivative' else diff-lhs
     elif k=='definite-integral':
         value=s.integrate(lhs,(x,lo,hi))
@@ -195,6 +196,13 @@ def _prove(c):
     else:delta=lhs-rhs
     z=s.simplify(delta)
     if z==0:return result('PROVED','symbolic difference reduces to exact zero')
+    if len(vs)==1 and z.free_symbols:
+        # Domain-scoped identity: e.g. sign(x)/Abs(x)=1/x on R\\{0}.
+        try:
+            zeros=s.solveset(delta,x,domain=domain)
+            if not zeros.has(s.ConditionSet) and subset(domain,zeros) is True:
+                return result('PROVED','zero set contains the full declared domain')
+        except (NotImplementedError,ValueError,TypeError,AttributeError):pass
     if not z.free_symbols and z.is_zero is False:return result('DISPROVED','nonzero exact difference',difference=str(z))
     # Exact rational witnesses only disprove. Never promote sampled agreement to proof.
     from itertools import product

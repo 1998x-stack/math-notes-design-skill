@@ -15,3 +15,5 @@ AST: bounded integers, declared lowercase variable names except e, constants pi/
 CLI: `python scripts/symbolic_checks.py claim.json`. A successful CAS result is evidence for this bounded assertion only, not a formal proof certificate or a guarantee of all prose/diagrams. In particular, manually review translations, assumptions, context, endpoint conventions, complex numbers, piecewise identities, proof steps and any formula not generated from a symbolic claim.
 
 Design references: [SymPy gotchas](https://docs.sympy.org/latest/explanation/gotchas.html) and [solveset/domain_check](https://docs.sympy.org/latest/modules/solvers/solveset.html). Original AST domain guards are evaluated before simplification can remove singularities.
+
+For differentiable expressions, original AST smoothness guards prove the function is smooth on the declared open domain. The symbolic derivative may introduce sign/Piecewise; equivalence may be established by an exact zero-set containment check on that domain. No sampling is accepted as proof.

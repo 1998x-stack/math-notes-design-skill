@@ -7,6 +7,7 @@ from topic_router import recommend
 from parameterized_figures import SPECS
 from figures import FIGURES
 from figure_scene import OBJECTS
+from legacy_formula_audit import classify
 
 VARIANTS={(l,p) for l in ('zh-CN','en') for p in ('xiaohongshu','douyin','wechat')}
 STRATEGIES={
@@ -85,6 +86,15 @@ def coverage(topics,asset_paths,source=None):
              'candidate_model_counts':dict(Counter(x['model'] for x in rows if x['model']).most_common()),
              'ambiguous_candidate_topics':sum(bool(x['alternatives']) for x in rows)}
     return rows,summary
+def formula_inventory(topics):
+    rows=[]
+    for t in topics:
+        for i,formula in enumerate(t.get('formulas') or [],1):
+            rows.append({'topic_id':t['id'],'index':i,'stage':stage(t),'domain':t['domain'],'source_formula':formula,**classify(formula)})
+    summary={'statuses':dict(sorted(Counter(r['status'] for r in rows).items())),
+             'manual_hints':dict(sorted(Counter(r.get('hint','unknown') for r in rows if r['status']=='MANUAL_REQUIRED').items())),
+             'review_flags':[{'topic_id':r['topic_id'],'index':r['index'],'source_formula':r['source_formula'],'status':r['status']} for r in rows if r['status'] in ('EXACT_NUMERIC_FALSE_REVIEW','UNDEFINED_NUMERIC_REVIEW')]}
+    return rows,summary
 def markdown(s):
     lines=['# Skill coverage inventory','',f"Source commit: \`{s['source_commit']}\`",'',s['scope'],'',
            f"Canonical topics: **{s['topics']}**; expected version slots: **{s['expected_slots']}**; complete file slots: **{s['complete_file_slots']}**.",
@@ -98,15 +108,24 @@ def markdown(s):
     for k,v in sorted(s['by_domain'].items(),key=lambda z:-(z[1]['topics']-z[1]['routes'].get('REVIEW_CANDIDATE',0))):
         lines.append(f"| {k} | {v['topics']-v['routes'].get('REVIEW_CANDIDATE',0)} | {v['topics']} |")
     lines+=['','No title match does not imply a new diagram is needed. Review topic objectives, formulas and existing assets before building a model.']
+    if 'legacy_formula_screen' in s:
+        lines+=['','## Exact numeric screening (not symbolic certification)','',
+                '| Status | Entries |','|---|---:|']
+        for k,v in s['legacy_formula_screen']['statuses'].items():lines.append(f'| {k} | {v} |')
+        lines+=['','Numeric false/undefined flags require context review; they may be deliberate counterexamples. Other text remains manual.']
     return '\n'.join(lines)+'\n'
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('repo',type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args()
+    if subprocess.check_output(['git','-C',str(a.repo),'status','--porcelain','--untracked-files=all','--','data/topics'],text=True).strip():
+        raise ValueError('canonical topic checkout is dirty; commit or use a clean snapshot')
     topics,counts=read_topics(a.repo/'data/topics')
     source=subprocess.check_output(['git','-C',str(a.repo),'rev-parse','HEAD'],text=True).strip()
     paths=subprocess.check_output(['git','-C',str(a.repo),'ls-tree','-r','--name-only','-z','HEAD','notes']).decode('utf-8').split('\0')
     rows,s=coverage(topics,paths,source);s['source_files']=counts
+    formulas,s['legacy_formula_screen']=formula_inventory(topics)
     a.out.mkdir(parents=True,exist_ok=True)
     (a.out/'coverage.jsonl').write_text(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in rows),encoding='utf-8')
+    (a.out/'formula-audit.jsonl').write_text(''.join(json.dumps(x,ensure_ascii=False)+'\n' for x in formulas),encoding='utf-8')
     (a.out/'summary.json').write_text(json.dumps(s,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (a.out/'report.md').write_text(markdown(s),encoding='utf-8')
     print(json.dumps(s,ensure_ascii=False,separators=(',',':')))

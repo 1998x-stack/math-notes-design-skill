@@ -19,12 +19,16 @@ class SymbolicTests(unittest.TestCase):
         self.assertStatus(claim(['sqrt',['pow','x',2]],'x'),'DISPROVED')
         self.assertStatus(claim(['sqrt',['pow','x',2]],['abs','x']),'PROVED')
         self.assertStatus(claim(['mul',0,['div',1,'x']],0),'DISPROVED')
+        self.assertStatus(claim(['sqrt',['pow','x',2]],'x',domain={'kind':'interval','lower':0,'upper':5,'left_open':False,'right_open':False,'exclude':[]}),'PROVED')
+        self.assertStatus(claim(['log','x'],['div',1,'x'],'derivative'),'DISPROVED')
+        self.assertStatus(claim(['abs','x'],1,'derivative'),'DISPROVED')
     def test_calculus_and_solutions(self):
         self.assertStatus(claim(['pow','x',3],['mul',3,['pow','x',2]],'derivative'),'PROVED')
         self.assertStatus(claim(['div',1,'x'],['log',['abs','x']],'antiderivative',{'kind':'real','exclude':[0]}),'PROVED')
         self.assertStatus(claim(['pow','x',2],['div',1,3],'definite-integral',{'kind':'interval','lower':0,'upper':1,'left_open':False,'right_open':False,'exclude':[]}),'PROVED')
         self.assertStatus(claim(['pow','x',2],4,'equation-solutions',solutions=[-2,2]),'PROVED')
         self.assertStatus(claim(['pow','x',2],4,'equation-solutions',solutions=[2]),'DISPROVED')
+        self.assertStatus(claim(['div',['sub',['pow','x',2],1],['sub','x',1]],2,'equation-solutions',{'kind':'real','exclude':[1]},solutions=[]),'PROVED')
     def test_unknown_and_invalid(self):
         self.assertStatus(claim(['div','x','y'],['div','x','y'],variables=['x','y']),'UNKNOWN')
         for c in [claim(['exec','x'],1),claim(['pow','x',999],1),claim(True,1),claim('__import__',1)]:

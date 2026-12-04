@@ -1,3 +1,7 @@
+# 4.0.0 — Domain-scoped calculus and legacy numeric screening
+
+- Preserve original smooth-domain guards for derivatives, use exact zero-set containment for domain-restricted identities, and add exact numeric legacy relation triage (no automatic edits).
+
 # 4.0.0 — Full canonical topic inventory
 
 - Add reproducible stage/domain topic routing, formula inventory, six-slot file presence, coverage reports and a read-only GitHub Actions artifact. No blanket coverage claims.
