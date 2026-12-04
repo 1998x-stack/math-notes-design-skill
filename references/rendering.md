@@ -18,3 +18,6 @@ HTML 固定画布用于精准截图；在较窄的浏览器窗口会出现横向
 ## 扩展
 
 增加主题：编辑 themes.json、schema 枚举、palette guide；跑对比度和样张。增加图形：编写确定性 SVG 函数、注册、添加 schema 和数学测试。增加布局：LAYOUTS、CSS、schema、layout gallery 同步。每次改动后重建所有三个样例并逐页检查。无浏览器时可生成 HTML，不声称 PNG 已生成。
+
+
+Parameterized diagrams are generated locally by `scripts/parameterized_figures.py` using the schema's bounded `figure_spec` contract. See [parameterized figures](parameterized-figures.md); no arbitrary SVG or eval is permitted.

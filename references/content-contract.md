@@ -44,7 +44,7 @@
 
 ## Production readiness presets
 
-All presets are fixed examples, not a generic diagram editor. Match the exact parameters or choose an accurate MathML/text alternative; never substitute a mathematically unrelated picture. Never paste raw SVG. Use the same figure name in both languages. The default carousel target is 4–9 cards; audience-mode decks may use 2–30 cards, with a warning above 9. Keep each page's stage-specific text and block budgets and preserve assumptions.
+Legacy string presets are fixed examples; parameterized models use the separate figure_spec contract. Match the exact parameters or choose an accurate MathML/text alternative; never substitute a mathematically unrelated picture. Never paste raw SVG. Use the same figure name in both languages. The default carousel target is 4–9 cards; audience-mode decks may use 2–30 cards, with a warning above 9. Keep each page's stage-specific text and block budgets and preserve assumptions.
 
 | Preset | Exact content |
 | --- | --- |
@@ -61,3 +61,6 @@ All presets are fixed examples, not a generic diagram editor. Match the exact pa
 - High school: domain/range, equality cases, graph asymptotes and discontinuities, radians/degrees, vector direction and projected vs true lengths; use counterexamples when needed.
 - A-Level: exact vs approximate values, domain and branch restrictions, differentiation/integration assumptions and constants, random variable support, density vs probability, distribution parameters and units. Never turn a schematic into a numerical proof.
 - Further reusable diagram candidates: fraction circles and bar models, ruler and measurement, number-line operations, transformations/congruence, circle theorems, inequalities, trigonometric graphs, exponential/log graphs, conics, probability trees, binomial distributions and integration regions. Implement and test geometry before registering new presets.
+
+
+`figure_spec` is an alternative to `figure`, never both; `caption` requires either. See [parameterized figures](parameterized-figures.md) for bounds and mathematical conditions. Existing `figure` enum is unchanged.

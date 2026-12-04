@@ -7,6 +7,7 @@ from figures import FIGURES
 from communication import review
 from profiles import resolve, footer_html, english_leaks
 from figures import render_figure
+from parameterized_figures import render as render_parameterized
 ROOT=Path(__file__).resolve().parents[1]
 THEMES=json.loads((ROOT/'assets/themes.json').read_text())
 MODES={'editorial','student-feed','parent-feed','classroom'}
@@ -37,7 +38,7 @@ def block_html(b):
     require('text' in b or 'math' in b,'block requires text or math')
     return out+'</section>'
 def card_html(c,n,total,d):
-    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
+    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','figure_spec','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
     layout=c.get('layout'); theme=c.get('theme',d.get('theme',resolve(d)['level']['theme'] if 'stage' in d else 'academic'))
     require(layout in LAYOUTS,f'card {n}: invalid layout'); require(theme in THEMES,f'card {n}: invalid theme')
     mode=d.get('mode','editorial'); purpose=c.get('purpose','explain')
@@ -51,9 +52,14 @@ def card_html(c,n,total,d):
     if 'lead' in c: out+=f'<p class="lead">{string(c["lead"],"lead",160)}</p>'
     formula=f'<div class="formula">{mathml(c["formula"])}</div>' if 'formula' in c else ''
     if layout!='visual': out+=formula
-    if 'figure' in c:
-        require(c['figure'] in FIGURES,f'unknown diagram {c["figure"]}')
-        out+=f'<figure class="figure">{render_figure(c["figure"],f"fig{n}",p["language"])}'
+    require(not ('figure' in c and 'figure_spec' in c),'choose figure or figure_spec, not both')
+    if 'figure' in c or 'figure_spec' in c:
+        if 'figure_spec' in c:
+            svg=render_parameterized(c['figure_spec'],f"fig{n}",p["language"])
+        else:
+            require(isinstance(c['figure'],str) and c['figure'] in FIGURES,f'unknown diagram {c["figure"]}')
+            svg=render_figure(c['figure'],f"fig{n}",p["language"])
+        out+=f'<figure class="figure">{svg}'
         if 'caption' in c: out+=f'<figcaption>{string(c["caption"],"caption",120)}</figcaption>'
         out+='</figure>'
     else: require('caption' not in c,'caption requires figure')

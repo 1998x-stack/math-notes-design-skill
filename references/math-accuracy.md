@@ -98,3 +98,6 @@ All presets are fixed examples, not a generic diagram editor. Match the exact pa
 - High school: domain/range, equality cases, graph asymptotes and discontinuities, radians/degrees, vector direction and projected vs true lengths; use counterexamples when needed.
 - A-Level: exact vs approximate values, domain and branch restrictions, differentiation/integration assumptions and constants, random variable support, density vs probability, distribution parameters and units. Never turn a schematic into a numerical proof.
 - Further reusable diagram candidates: fraction circles and bar models, ruler and measurement, number-line operations, transformations/congruence, circle theorems, inequalities, trigonometric graphs, exponential/log graphs, conics, probability trees, binomial distributions and integration regions. Implement and test geometry before registering new presets.
+
+
+For parameterized figures, independently recompute all quantities and check the model's domain and limitations in [parameterized figures](parameterized-figures.md). Sampling and rounding do not prove mathematical claims. Check answer leakage in practice cards.

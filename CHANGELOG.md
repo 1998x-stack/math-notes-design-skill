@@ -1,3 +1,8 @@
+# 4.0.0 — Parameterized figure extension
+
+- Preserve fixed presets; add 26 bounded parameterized models across all four stages, schema/runtime checks, bilingual SVG, fixtures and regression tests.
+- Keep version identifier unchanged; browser/visual verification is separate.
+
 # 4.0.0 — WeChat branding enhancement
 
 - Add `wechat` routing, exact owner name and ID on every page, and WeChat label for English decks. Default Xiaohongshu unchanged.

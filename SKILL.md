@@ -93,7 +93,7 @@ Browser export requires `pip install -r requirements.txt` and `python -m playwri
 
 
 
-All presets are fixed examples, not a generic diagram editor. Match the exact parameters or choose an accurate MathML/text alternative; never substitute a mathematically unrelated picture. Never paste raw SVG. Use the same figure name in both languages. The default carousel target is 4–9 cards; audience-mode decks may use 2–30 cards, with a warning above 9. Keep each page's stage-specific text and block budgets and preserve assumptions.
+Legacy string presets are fixed examples; parameterized models use the separate figure_spec contract. Match the exact parameters or choose an accurate MathML/text alternative; never substitute a mathematically unrelated picture. Never paste raw SVG. Use the same figure name in both languages. The default carousel target is 4–9 cards; audience-mode decks may use 2–30 cards, with a warning above 9. Keep each page's stage-specific text and block budgets and preserve assumptions.
 
 | Preset | Exact content |
 | --- | --- |
@@ -106,3 +106,8 @@ All presets are fixed examples, not a generic diagram editor. Match the exact pa
 
 
 Read the stage-specific mathematical checks in references/math-accuracy.md. In automated batch runs, an explicit skip of visual Agent review is allowed; retain deterministic browser audit/export integrity, independent mathematics review, and record NOT_RUN rather than visual pass. Formal publication remains separate.
+
+
+## Parameterized figures (4.0.0 compatible extension)
+
+Use `figure_spec` for bounded mathematical parameters, or the existing `figure` string for a fixed preset, never both. Read [parameterized figures](references/parameterized-figures.md) before selecting a model. Keep the same specification across all language/platform variants. Validate mathematical constraints and answer leakage; never use arbitrary SVG or a mismatched diagram. The extension has 26 model families; it is not a generic equation plotter. Run `python -m unittest discover -s evals -v` plus the existing browser/export checks. Explicit batch visual-review skips remain NOT_RUN.

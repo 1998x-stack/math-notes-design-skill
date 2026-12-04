@@ -167,9 +167,6 @@
         "layout"
       ],
       "dependentRequired": {
-        "caption": [
-          "figure"
-        ],
         "cue": [
           "takeaway"
         ]
@@ -291,8 +288,692 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 40
+        },
+        "figure_spec": {
+          "$ref": "#/$defs/figure_spec"
         }
-      }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "figure",
+              "figure_spec"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "caption"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "figure"
+                ]
+              },
+              {
+                "required": [
+                  "figure_spec"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "figure_spec": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "hour",
+            "minute"
+          ],
+          "properties": {
+            "kind": {
+              "const": "clock"
+            },
+            "hour": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 23
+            },
+            "minute": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 59
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "start",
+            "delta"
+          ],
+          "properties": {
+            "kind": {
+              "const": "number-line"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": -10,
+              "maximum": 10
+            },
+            "delta": {
+              "type": "integer",
+              "minimum": -10,
+              "maximum": 10
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "yuan",
+            "count"
+          ],
+          "properties": {
+            "kind": {
+              "const": "rmb"
+            },
+            "yuan": {
+              "enum": [
+                1,
+                5,
+                10,
+                20,
+                50,
+                100
+              ]
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "start",
+            "length"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ruler"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15
+            },
+            "length": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 15
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "numerator",
+            "denominator"
+          ],
+          "properties": {
+            "kind": {
+              "const": "fraction-circle"
+            },
+            "numerator": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            },
+            "denominator": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "rows",
+            "columns"
+          ],
+          "properties": {
+            "kind": {
+              "const": "area-grid"
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "intervals",
+            "spacing",
+            "ends"
+          ],
+          "properties": {
+            "kind": {
+              "const": "planting"
+            },
+            "intervals": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10
+            },
+            "spacing": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            },
+            "ends": {
+              "enum": [
+                "both",
+                "neither",
+                "one"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "base",
+            "height",
+            "scale"
+          ],
+          "properties": {
+            "kind": {
+              "const": "similar-triangles"
+            },
+            "base": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 1.2,
+              "maximum": 3
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "base",
+            "height"
+          ],
+          "properties": {
+            "kind": {
+              "const": "congruent-triangles"
+            },
+            "base": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 8
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "central_degrees"
+          ],
+          "properties": {
+            "kind": {
+              "const": "inscribed-angle"
+            },
+            "central_degrees": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 160
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "operation"
+          ],
+          "properties": {
+            "kind": {
+              "const": "geometry-transform"
+            },
+            "operation": {
+              "enum": [
+                "reflection",
+                "translation",
+                "rotation"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "m",
+            "b"
+          ],
+          "properties": {
+            "kind": {
+              "const": "linear-function"
+            },
+            "m": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "b": {
+              "type": "number",
+              "minimum": -5,
+              "maximum": 5
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "k"
+          ],
+          "properties": {
+            "kind": {
+              "const": "reciprocal-function"
+            },
+            "k": {
+              "type": "number",
+              "minimum": -6,
+              "maximum": 6
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "base"
+          ],
+          "properties": {
+            "kind": {
+              "const": "exponential-function"
+            },
+            "base": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 5
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "base"
+          ],
+          "properties": {
+            "kind": {
+              "const": "logarithmic-function"
+            },
+            "base": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 5
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "function",
+            "amplitude",
+            "frequency"
+          ],
+          "properties": {
+            "kind": {
+              "const": "trigonometric-function"
+            },
+            "function": {
+              "enum": [
+                "sin",
+                "cos"
+              ]
+            },
+            "amplitude": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3
+            },
+            "frequency": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "a",
+            "b"
+          ],
+          "properties": {
+            "kind": {
+              "const": "ellipse"
+            },
+            "a": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "b": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 5
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "a",
+            "b"
+          ],
+          "properties": {
+            "kind": {
+              "const": "hyperbola"
+            },
+            "a": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3
+            },
+            "b": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 3
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "a"
+          ],
+          "properties": {
+            "kind": {
+              "const": "parabola"
+            },
+            "a": {
+              "type": "number",
+              "minimum": -3,
+              "maximum": 3
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "x",
+            "y",
+            "z"
+          ],
+          "properties": {
+            "kind": {
+              "const": "space-vector"
+            },
+            "x": {
+              "type": "integer",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "y": {
+              "type": "integer",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "z": {
+              "type": "integer",
+              "minimum": -4,
+              "maximum": 4
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "p",
+            "q_given_a",
+            "q_given_not_a"
+          ],
+          "properties": {
+            "kind": {
+              "const": "probability-tree"
+            },
+            "p": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "q_given_a": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "q_given_not_a": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "n",
+            "p"
+          ],
+          "properties": {
+            "kind": {
+              "const": "binomial-distribution"
+            },
+            "n": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 12
+            },
+            "p": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "mu",
+            "sigma",
+            "z_low",
+            "z_high"
+          ],
+          "properties": {
+            "kind": {
+              "const": "normal-interval"
+            },
+            "mu": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "sigma": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 20
+            },
+            "z_low": {
+              "type": "number",
+              "minimum": -3,
+              "maximum": 3
+            },
+            "z_high": {
+              "type": "number",
+              "minimum": -3,
+              "maximum": 3
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "a",
+            "b"
+          ],
+          "properties": {
+            "kind": {
+              "const": "integral-area"
+            },
+            "a": {
+              "type": "number",
+              "minimum": -3,
+              "maximum": 3
+            },
+            "b": {
+              "type": "number",
+              "minimum": -3,
+              "maximum": 3
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "a",
+            "b",
+            "x0"
+          ],
+          "properties": {
+            "kind": {
+              "const": "numerical-iteration"
+            },
+            "a": {
+              "type": "number",
+              "minimum": -0.8,
+              "maximum": 0.8
+            },
+            "b": {
+              "type": "number",
+              "minimum": -4,
+              "maximum": 4
+            },
+            "x0": {
+              "type": "number",
+              "minimum": -5,
+              "maximum": 5
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "y0",
+            "k"
+          ],
+          "properties": {
+            "kind": {
+              "const": "differential-equation"
+            },
+            "y0": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 5
+            },
+            "k": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        }
+      ]
     }
   }
 }

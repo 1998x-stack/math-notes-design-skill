@@ -451,3 +451,8 @@ V4 中 footer 是兼容旧格式的 tooltip；实际品牌由平台 profiles 控
 ## Production compatibility extension (v4)
 
 36 fixed diagram presets include primary pairing/number bonds, solid geometry/nets, analog clocks, base-ten sticks, place value, interval endpoints, unit circle and normal density. See `references/math-accuracy.md` for exact contracts and `evals/` for regression tests. Audience mode accepts 2–30 cards, with advisory warning above 9. Batch visual review may be explicitly skipped, never reported as a visual pass. Historical version branches remain versioned.
+
+
+## 参数化数学图元（V4 兼容扩展）
+
+保留全部固定预设，新增 26 类有界参数模型。使用 `figure_spec` 代替固定 `figure` 字符串；详见 [参数化图元契约](references/parameterized-figures.md)。旧 JSON 无需迁移。原始 V4 版本标识保持不变；main 与 v4.0.0 同步维护。

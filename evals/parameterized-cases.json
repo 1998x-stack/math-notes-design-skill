@@ -1,0 +1,134 @@
+[
+  {
+    "kind": "clock",
+    "hour": 23,
+    "minute": 59
+  },
+  {
+    "kind": "number-line",
+    "start": 3,
+    "delta": -5
+  },
+  {
+    "kind": "rmb",
+    "yuan": 20,
+    "count": 3
+  },
+  {
+    "kind": "ruler",
+    "start": 3,
+    "length": 7
+  },
+  {
+    "kind": "fraction-circle",
+    "numerator": 3,
+    "denominator": 8
+  },
+  {
+    "kind": "area-grid",
+    "rows": 4,
+    "columns": 6
+  },
+  {
+    "kind": "planting",
+    "intervals": 5,
+    "spacing": 3,
+    "ends": "both"
+  },
+  {
+    "kind": "similar-triangles",
+    "base": 3,
+    "height": 4,
+    "scale": 1.5
+  },
+  {
+    "kind": "congruent-triangles",
+    "base": 3,
+    "height": 4
+  },
+  {
+    "kind": "inscribed-angle",
+    "central_degrees": 80
+  },
+  {
+    "kind": "geometry-transform",
+    "operation": "rotation"
+  },
+  {
+    "kind": "linear-function",
+    "m": 2,
+    "b": -1
+  },
+  {
+    "kind": "reciprocal-function",
+    "k": -3
+  },
+  {
+    "kind": "exponential-function",
+    "base": 2
+  },
+  {
+    "kind": "logarithmic-function",
+    "base": 0.5
+  },
+  {
+    "kind": "trigonometric-function",
+    "function": "sin",
+    "amplitude": 2,
+    "frequency": 2
+  },
+  {
+    "kind": "ellipse",
+    "a": 4,
+    "b": 2
+  },
+  {
+    "kind": "hyperbola",
+    "a": 2,
+    "b": 1
+  },
+  {
+    "kind": "parabola",
+    "a": -1
+  },
+  {
+    "kind": "space-vector",
+    "x": 2,
+    "y": -1,
+    "z": 3
+  },
+  {
+    "kind": "probability-tree",
+    "p": 0.4,
+    "q_given_a": 0.7,
+    "q_given_not_a": 0.2
+  },
+  {
+    "kind": "binomial-distribution",
+    "n": 8,
+    "p": 0.4
+  },
+  {
+    "kind": "normal-interval",
+    "mu": 10,
+    "sigma": 2,
+    "z_low": -1,
+    "z_high": 1
+  },
+  {
+    "kind": "integral-area",
+    "a": -1,
+    "b": 2
+  },
+  {
+    "kind": "numerical-iteration",
+    "a": 0.5,
+    "b": 1,
+    "x0": 0
+  },
+  {
+    "kind": "differential-equation",
+    "y0": 2,
+    "k": -0.5
+  }
+]
