@@ -1,3 +1,7 @@
+# 4.0.0 — Full canonical topic inventory
+
+- Add reproducible stage/domain topic routing, formula inventory, six-slot file presence, coverage reports and a read-only GitHub Actions artifact. No blanket coverage claims.
+
 # 4.0.0 — Domain-aware symbolic claims
 
 - Add bounded real AST and isolated SymPy proof/refutation/unknown statuses, original-domain guards, same-source MathML and symbolic integration in build and variant gates.

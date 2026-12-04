@@ -132,3 +132,6 @@ Use layout_planner.py before rendering dense decks; treat its report as advisory
 
 ## Symbolic verification
 Use optional `symbolic_claim` instead of `formula` when the bounded real AST supports the claim. It verifies and renders the same original expression and declared domain. Read [symbolic claims](references/symbolic-claims.md). Never treat UNKNOWN as PASS, or generalize a numeric witness or CAS assertion to arbitrary prose. Install requirements-symbolic.txt for this feature.
+
+
+For full inventory, run `python scripts/coverage_report.py /path/to/math-notes --out output/coverage`; review candidate routes and missing assets independently. The report uses committed canonical topic files and Git tree file presence; never equate route or file presence with verified math or visual coverage.

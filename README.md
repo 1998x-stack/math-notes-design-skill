@@ -486,3 +486,6 @@ Legacy string presets are fixed examples; parameterized models use figure_spec. 
 
 
 新增符号数学验证：封闭 AST、原式定义域、CAS 隔离验证、同源 MathML 生成。详见 [symbolic claims](references/symbolic-claims.md)。旧内容无需迁移。
+
+
+全量知识点覆盖分析：`scripts/coverage_report.py`，输出逐知识点 JSONL、汇总 JSON、Markdown 报告；GitHub Actions 可生成完整报告附件。候选图元和文件存在不等于发布质量通过。

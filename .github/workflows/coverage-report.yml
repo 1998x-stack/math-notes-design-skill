@@ -1,0 +1,32 @@
+name: Full topic coverage inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/coverage_report.py','scripts/topic_router.py','assets/content.schema.json','.github/workflows/coverage-report.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: skill
+      - uses: actions/checkout@v4
+        with:
+          repository: 1998x-stack/math-notes
+          ref: main
+          path: math-notes-source
+          sparse-checkout: data/topics
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python skill/scripts/coverage_report.py math-notes-source --out coverage-output
+      - run: cat coverage-output/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: math-notes-coverage-inventory
+          path: coverage-output/
+          retention-days: 90

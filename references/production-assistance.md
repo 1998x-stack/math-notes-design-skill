@@ -21,3 +21,6 @@ The canonical main branch is the only authoring source; v4.0.0 plus Claude/Pi co
 
 
 `python scripts/layout_planner.py content.json` emits advisory text/block/formula-density split recommendations, without rewriting math, silently shrinking text or changing page order. Browser geometry still determines actual overflow. The mirror workflow is `.github/workflows/skill-mirror.yml` and remains dispatch-only with an explicitly configured secret. `evals/scene_browser.py` is a representative two-page six-variant Chromium smoke, not full visual coverage.
+
+
+Full inventory: `python scripts/coverage_report.py /path/to/math-notes --out output/coverage` scans the canonical JSONL tree and committed Git note paths. Run against a clean checkout; the source commit is recorded. Every topic gets candidate route, actual source review metadata, formula counts, and six-slot presence/missing files. No source formulas or notes are modified. The coverage-report workflow publishes JSONL/JSON/Markdown artifacts; route candidates and file presence are not validated pedagogical fit or publication status.
