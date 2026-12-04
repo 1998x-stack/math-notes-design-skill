@@ -38,3 +38,6 @@ For composite scenes, validate mathematical constraints, check the visible depen
 
 
 Use numeric applicability witnesses only for supported rules; independently verify universal conditions and prose/MathML. Verify storyboards and template sequence when selected. Topic routing is advisory.
+
+
+For symbolic_claim, only PROVED is accepted; preserve original-domain restrictions and independently review prose. UNKNOWN or timeout blocks the opt-in claim, not legacy formulas. See symbolic-claims.md.

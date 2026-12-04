@@ -1,3 +1,8 @@
+# 4.0.0 — Domain-aware symbolic claims
+
+- Add bounded real AST and isolated SymPy proof/refutation/unknown statuses, original-domain guards, same-source MathML and symbolic integration in build and variant gates.
+- Optional dependency; no blanket certification of existing formulas.
+
 # 4.0.0 — Solid/statistics and layout planning refinement
 
 - Add triangular prism, cylinder, horizontal sections and cumulative frequency. Refine cone generators, localize browser sample, add density/split advisory and regression tests.

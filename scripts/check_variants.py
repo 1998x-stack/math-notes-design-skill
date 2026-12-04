@@ -7,6 +7,7 @@ from profiles import resolve
 from parameterized_figures import validate
 from figure_scene import prepare
 from math_checks import verify as verify_math
+from symbolic_checks import verified_mathml
 from teaching import verify_storyboards,verify_template
 from figures import FIGURES
 
@@ -27,11 +28,12 @@ def signature(deck):
     cards=[]
     for c in deck['cards']:
         if 'math_checks' in c:verify_math(c['math_checks'])
+        if 'symbolic_claim' in c:verified_mathml(c['symbolic_claim'])
         if 'figure_spec' in c:
             validate(c['figure_spec'])
         if 'figure_scene' in c:prepare(c['figure_scene'],practice=c.get('purpose')=='practice')
         if 'figure' in c and c['figure'] not in FIGURES:raise ValueError('unknown figure')
-        page={k:c.get(k) for k in ('layout','purpose','figure','figure_spec','figure_scene','math_checks','storyboard','question_id','answer_to')}
+        page={k:c.get(k) for k in ('layout','purpose','figure','figure_spec','figure_scene','math_checks','symbolic_claim','storyboard','question_id','answer_to')}
         page['theme']=c.get('theme',deck.get('theme',p['level']['theme']))
         page['formula']=math_structure(c.get('formula'))
         page['block_math']=[math_structure(b['math']) for b in c.get('blocks',[]) if 'math' in b]

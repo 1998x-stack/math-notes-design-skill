@@ -70,3 +70,6 @@ Seven supported parameterized models accept optional boolean `question`; explici
 
 
 `figure_scene` is a third mutually exclusive figure input. See [scene DSL](figure-scene.md) for its closed schema and construction/visibility constraints. Captions require one of the three figure inputs.
+
+
+Optional card symbolic_claim replaces formula and renders its own MathML including the declared real domain. It is forbidden on explicit practice pages. See [symbolic claims](symbolic-claims.md).

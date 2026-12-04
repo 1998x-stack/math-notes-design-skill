@@ -550,6 +550,9 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 40
+        },
+        "symbolic_claim": {
+          "$ref": "#/$defs/symbolic_claim"
         }
       },
       "allOf": [
@@ -600,6 +603,14 @@
                   "figure_scene"
                 ]
               }
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "formula",
+              "symbolic_claim"
             ]
           }
         }
@@ -3034,6 +3045,217 @@
           }
         }
       }
+    },
+    "symbolic_expr": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        {
+          "type": "string",
+          "pattern": "^(?:[a-z]|pi)$"
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 9,
+          "prefixItems": [
+            {
+              "enum": [
+                "add",
+                "mul",
+                "sub",
+                "div",
+                "neg",
+                "pow",
+                "sqrt",
+                "abs",
+                "sin",
+                "cos",
+                "tan",
+                "exp",
+                "log",
+                "asin",
+                "acos",
+                "atan"
+              ]
+            }
+          ],
+          "items": {
+            "$ref": "#/$defs/symbolic_expr"
+          }
+        }
+      ]
+    },
+    "symbolic_claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "variables",
+        "domain",
+        "lhs",
+        "rhs"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "identity",
+            "derivative",
+            "antiderivative",
+            "definite-integral",
+            "equation-solutions"
+          ]
+        },
+        "variables": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-df-z]$"
+          }
+        },
+        "domain": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "exclude"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "real"
+                },
+                "exclude": {
+                  "type": "array",
+                  "maxItems": 12,
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^-?[0-9]{1,6}/[1-9][0-9]{0,5}$"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "lower",
+                "upper",
+                "left_open",
+                "right_open",
+                "exclude"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "interval"
+                },
+                "lower": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^-?[0-9]{1,6}/[1-9][0-9]{0,5}$"
+                    }
+                  ]
+                },
+                "upper": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -1000000,
+                      "maximum": 1000000
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^-?[0-9]{1,6}/[1-9][0-9]{0,5}$"
+                    }
+                  ]
+                },
+                "left_open": {
+                  "type": "boolean"
+                },
+                "right_open": {
+                  "type": "boolean"
+                },
+                "exclude": {
+                  "type": "array",
+                  "maxItems": 12,
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "integer",
+                        "minimum": -1000000,
+                        "maximum": 1000000
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^-?[0-9]{1,6}/[1-9][0-9]{0,5}$"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "lhs": {
+          "$ref": "#/$defs/symbolic_expr"
+        },
+        "rhs": {
+          "$ref": "#/$defs/symbolic_expr"
+        },
+        "solutions": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/symbolic_expr"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "equation-solutions"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "solutions"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "solutions"
+              ]
+            }
+          }
+        }
+      ]
     }
   }
 }

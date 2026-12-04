@@ -33,7 +33,7 @@ def review(d):
         if blocks>(1 if i==1 else profile['level']['max_blocks']):err(i,'too many competing blocks')
         if not c.get('takeaway') or not c.get('cue'):err(i,'explicit labelled takeaway/action required')
         if i==1 and (not c.get('lead') or not c.get('eyebrow')):err(i,'cover requires audience/level context and concrete promise')
-        if i==1 and c.get('formula') and (c.get('figure') or c.get('figure_spec') or c.get('figure_scene')):err(i,'cover has two competing mathematical focal points')
+        if i==1 and (c.get('formula') or c.get('symbolic_claim')) and (c.get('figure') or c.get('figure_spec') or c.get('figure_scene')):err(i,'cover has two competing mathematical focal points')
         if RISK.search(text):err(i,'potential misleading or manipulative claim')
         if purpose=='practice':
             spec=c.get('figure_spec')

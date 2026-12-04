@@ -10,6 +10,7 @@ from figures import render_figure
 from parameterized_figures import render as render_parameterized
 from figure_scene import render as render_scene
 from math_checks import verify as verify_math
+from symbolic_checks import verified_mathml
 from teaching import verify_storyboards,verify_template
 ROOT=Path(__file__).resolve().parents[1]
 THEMES=json.loads((ROOT/'assets/themes.json').read_text())
@@ -41,7 +42,7 @@ def block_html(b):
     require('text' in b or 'math' in b,'block requires text or math')
     return out+'</section>'
 def card_html(c,n,total,d):
-    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','figure_spec','figure_scene','math_checks','storyboard','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
+    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','figure_spec','figure_scene','math_checks','symbolic_claim','storyboard','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
     if 'math_checks' in c:verify_math(c['math_checks'])
     layout=c.get('layout'); theme=c.get('theme',d.get('theme',resolve(d)['level']['theme'] if 'stage' in d else 'academic'))
     require(layout in LAYOUTS,f'card {n}: invalid layout'); require(theme in THEMES,f'card {n}: invalid theme')
@@ -54,7 +55,11 @@ def card_html(c,n,total,d):
     if 'eyebrow' in c: out+=f'<div class="eyebrow">{string(c["eyebrow"],"eyebrow",60)}</div>'
     out+=f'<h1>{title}</h1>'
     if 'lead' in c: out+=f'<p class="lead">{string(c["lead"],"lead",160)}</p>'
-    formula=f'<div class="formula">{mathml(c["formula"])}</div>' if 'formula' in c else ''
+    require(not ('formula' in c and 'symbolic_claim' in c),'symbolic_claim generates its own formula')
+    if 'symbolic_claim' in c:
+        require(purpose!='practice','symbolic_claim displays a verified answer; use on explanation/answer pages')
+        formula=f'<div class="formula">{mathml(verified_mathml(c["symbolic_claim"]))}</div>'
+    else:formula=f'<div class="formula">{mathml(c["formula"])}</div>' if 'formula' in c else ''
     if layout!='visual': out+=formula
     figure_fields={'figure','figure_spec','figure_scene'} & set(c)
     require(len(figure_fields)<=1,'choose only one figure input')

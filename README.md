@@ -483,3 +483,6 @@ Legacy string presets are fixed examples; parameterized models use figure_spec. 
 新增知识点图元路由、8 类数值适用条件检查、分镜一致性及四类教学模板；详见 [生产辅助](references/production-assistance.md)。
 
 新增基础立体截面、三棱柱、圆柱、累计频数与自适应布局建议（不自动改写数学内容）。
+
+
+新增符号数学验证：封闭 AST、原式定义域、CAS 隔离验证、同源 MathML 生成。详见 [symbolic claims](references/symbolic-claims.md)。旧内容无需迁移。

@@ -128,3 +128,7 @@ Use exactly one of figure, figure_spec, figure_scene. Read [figure-scene](refere
 Read [production assistance](references/production-assistance.md). Use topic_router.py for candidate mapping (not proof of coverage), optional math_checks for supported numeric domain checks, storyboard for stable scene sequences, and teaching_template for opt-in difficulty/teaching purpose sequence. No arbitrary mathematical semantics are certified.
 
 Use layout_planner.py before rendering dense decks; treat its report as advisory, preserve mathematical conditions and practice/answer adjacency if splitting pages. For statistics, use validated cumulative frequencies rather than arbitrary visually guessed points. For 3D, use supported schematic horizontal sections only; projected lengths are not actual lengths.
+
+
+## Symbolic verification
+Use optional `symbolic_claim` instead of `formula` when the bounded real AST supports the claim. It verifies and renders the same original expression and declared domain. Read [symbolic claims](references/symbolic-claims.md). Never treat UNKNOWN as PASS, or generalize a numeric witness or CAS assertion to arbitrary prose. Install requirements-symbolic.txt for this feature.
