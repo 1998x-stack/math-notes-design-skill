@@ -1,0 +1,190 @@
+{
+  "title": "Triangle construction",
+  "series": "Geometry",
+  "stage": "middle-school",
+  "language": "en",
+  "theme": "morandi",
+  "mode": "editorial",
+  "cards": [
+    {
+      "layout": "visual",
+      "title": "Construct a perpendicular",
+      "figure_scene": {
+        "bounds": [
+          -1,
+          7,
+          -1,
+          5
+        ],
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 6,
+            "y": 0
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 2,
+            "y": 4
+          },
+          {
+            "kind": "polygon",
+            "id": "T",
+            "points": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "kind": "foot",
+            "id": "H",
+            "point": "C",
+            "line": [
+              "A",
+              "B"
+            ],
+            "role": "solution",
+            "step": 1
+          },
+          {
+            "kind": "segment",
+            "id": "CH",
+            "points": [
+              "C",
+              "H"
+            ],
+            "style": "guide",
+            "role": "solution",
+            "step": 1
+          },
+          {
+            "kind": "right-angle",
+            "id": "R",
+            "points": [
+              "C",
+              "H",
+              "B"
+            ],
+            "role": "solution",
+            "step": 1
+          }
+        ],
+        "step": 0,
+        "constraints": [
+          {
+            "kind": "perpendicular",
+            "pairs": [
+              [
+                "C",
+                "H"
+              ],
+              [
+                "A",
+                "B"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "layout": "visual",
+      "title": "Altitude and right angle",
+      "figure_scene": {
+        "bounds": [
+          -1,
+          7,
+          -1,
+          5
+        ],
+        "objects": [
+          {
+            "kind": "point",
+            "id": "A",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "kind": "point",
+            "id": "B",
+            "x": 6,
+            "y": 0
+          },
+          {
+            "kind": "point",
+            "id": "C",
+            "x": 2,
+            "y": 4
+          },
+          {
+            "kind": "polygon",
+            "id": "T",
+            "points": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          {
+            "kind": "foot",
+            "id": "H",
+            "point": "C",
+            "line": [
+              "A",
+              "B"
+            ],
+            "role": "solution",
+            "step": 1
+          },
+          {
+            "kind": "segment",
+            "id": "CH",
+            "points": [
+              "C",
+              "H"
+            ],
+            "style": "guide",
+            "role": "solution",
+            "step": 1
+          },
+          {
+            "kind": "right-angle",
+            "id": "R",
+            "points": [
+              "C",
+              "H",
+              "B"
+            ],
+            "role": "solution",
+            "step": 1
+          }
+        ],
+        "step": 1,
+        "constraints": [
+          {
+            "kind": "perpendicular",
+            "pairs": [
+              [
+                "C",
+                "H"
+              ],
+              [
+                "A",
+                "B"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -473,3 +473,8 @@ Legacy string presets are fixed examples; parameterized models use figure_spec. 
 ## 统一 Skill 与第二轮质量扩展
 
 现有 36 个固定图元和 32 个参数化模型。四处 Skill 采用同一便携文件树（仓库级 `.github` 除外），包括 README 与 CHANGELOG。新增 `scripts/check_sync.py`、`scripts/check_variants.py`；使用方式见 [参数化图元](references/parameterized-figures.md)。
+
+
+## L5 组合数学图元
+
+新增 `figure_scene`，支持共享坐标系、几何构造、约束、函数与切线、统计图、基础立体示意及分步展示。参阅 [组合数学 DSL](references/figure-scene.md)。原有 36 个固定预设和 32 类参数模型保持兼容。

@@ -8,6 +8,7 @@ from communication import review
 from profiles import resolve, footer_html, english_leaks
 from figures import render_figure
 from parameterized_figures import render as render_parameterized
+from figure_scene import render as render_scene
 ROOT=Path(__file__).resolve().parents[1]
 THEMES=json.loads((ROOT/'assets/themes.json').read_text())
 MODES={'editorial','student-feed','parent-feed','classroom'}
@@ -38,7 +39,7 @@ def block_html(b):
     require('text' in b or 'math' in b,'block requires text or math')
     return out+'</section>'
 def card_html(c,n,total,d):
-    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','figure_spec','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
+    require(isinstance(c,dict) and set(c)<= {'layout','theme','title','eyebrow','lead','formula','figure','figure_spec','figure_scene','caption','blocks','takeaway','purpose','cue','question_id','answer_to'},f'card {n}: unknown fields')
     layout=c.get('layout'); theme=c.get('theme',d.get('theme',resolve(d)['level']['theme'] if 'stage' in d else 'academic'))
     require(layout in LAYOUTS,f'card {n}: invalid layout'); require(theme in THEMES,f'card {n}: invalid theme')
     mode=d.get('mode','editorial'); purpose=c.get('purpose','explain')
@@ -52,9 +53,12 @@ def card_html(c,n,total,d):
     if 'lead' in c: out+=f'<p class="lead">{string(c["lead"],"lead",160)}</p>'
     formula=f'<div class="formula">{mathml(c["formula"])}</div>' if 'formula' in c else ''
     if layout!='visual': out+=formula
-    require(not ('figure' in c and 'figure_spec' in c),'choose figure or figure_spec, not both')
-    if 'figure' in c or 'figure_spec' in c:
-        if 'figure_spec' in c:
+    figure_fields={'figure','figure_spec','figure_scene'} & set(c)
+    require(len(figure_fields)<=1,'choose only one figure input')
+    if figure_fields:
+        if 'figure_scene' in c:
+            svg=render_scene(c['figure_scene'],f"fig{n}",p["language"],practice=purpose=='practice')
+        elif 'figure_spec' in c:
             spec=c['figure_spec']
             svg=render_parameterized(spec,f"fig{n}",p["language"])
             if purpose=='practice' and spec['kind'] in {'number-line','rmb','ruler','fraction-circle','area-grid','planting','inscribed-angle'}:

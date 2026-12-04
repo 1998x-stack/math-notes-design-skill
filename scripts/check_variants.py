@@ -5,6 +5,7 @@ import argparse,json,xml.etree.ElementTree as ET
 from pathlib import Path
 from profiles import resolve
 from parameterized_figures import validate
+from figure_scene import prepare
 from figures import FIGURES
 
 PLATFORMS={'xiaohongshu','douyin','wechat'}
@@ -24,8 +25,9 @@ def signature(deck):
     for c in deck['cards']:
         if 'figure_spec' in c:
             validate(c['figure_spec'])
+        if 'figure_scene' in c:prepare(c['figure_scene'],practice=c.get('purpose')=='practice')
         if 'figure' in c and c['figure'] not in FIGURES:raise ValueError('unknown figure')
-        page={k:c.get(k) for k in ('layout','purpose','figure','figure_spec','question_id','answer_to')}
+        page={k:c.get(k) for k in ('layout','purpose','figure','figure_spec','figure_scene','question_id','answer_to')}
         page['theme']=c.get('theme',deck.get('theme',p['level']['theme']))
         page['formula']=math_structure(c.get('formula'))
         page['block_math']=[math_structure(b['math']) for b in c.get('blocks',[]) if 'math' in b]

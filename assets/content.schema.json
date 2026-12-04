@@ -291,6 +291,9 @@
         },
         "figure_spec": {
           "$ref": "#/$defs/figure_spec"
+        },
+        "figure_scene": {
+          "$ref": "#/$defs/figure_scene"
         }
       },
       "allOf": [
@@ -299,6 +302,22 @@
             "required": [
               "figure",
               "figure_spec"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "figure",
+              "figure_scene"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "figure_spec",
+              "figure_scene"
             ]
           }
         },
@@ -318,6 +337,11 @@
               {
                 "required": [
                   "figure_spec"
+                ]
+              },
+              {
+                "required": [
+                  "figure_scene"
                 ]
               }
             ]
@@ -1182,6 +1206,1353 @@
           }
         }
       ]
+    },
+    "figure_scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bounds",
+        "objects"
+      ],
+      "properties": {
+        "bounds": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100
+          }
+        },
+        "axes": {
+          "type": "boolean"
+        },
+        "step": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "objects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 48,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "point"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  },
+                  "label": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "points"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "midpoint"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  },
+                  "label": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "point",
+                  "line"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "foot"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "point": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "line": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  },
+                  "label": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "lines"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "intersection"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "lines": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                      }
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  },
+                  "label": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "points"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "bisector"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  },
+                  "label": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "curve"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "vertex"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "curve": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  },
+                  "label": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "curve",
+                  "x"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "curve-point"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "curve": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  },
+                  "label": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "points"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "segment"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "points"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "polygon"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 10,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "center",
+                  "radius"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "circle"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "center": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "radius": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "points"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "angle"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "points"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "right-angle"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "pairs"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "equal-mark"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "pairs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                      }
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "pairs"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "parallel-mark"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "pairs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 4,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                      }
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "family",
+                  "a",
+                  "b",
+                  "c",
+                  "domain"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "function"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "family": {
+                    "enum": [
+                      "linear",
+                      "quadratic",
+                      "reciprocal",
+                      "sin",
+                      "cos",
+                      "exp",
+                      "log"
+                    ]
+                  },
+                  "a": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "b": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "c": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "domain": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "curve",
+                  "x",
+                  "domain"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "tangent"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "curve": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "domain": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "points"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "scatter"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 60,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "number",
+                        "minimum": -100,
+                        "maximum": 100
+                      }
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "edges",
+                  "counts"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "histogram"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "edges": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 16,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "counts": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 15,
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "five",
+                  "y"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "boxplot"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "five": {
+                    "type": "array",
+                    "minItems": 5,
+                    "maxItems": 5,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": -100,
+                    "maximum": 100
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "origin",
+                  "length",
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "cuboid"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "origin": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "length": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "origin",
+                  "length",
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "pyramid"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "origin": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "length": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "origin",
+                  "radius",
+                  "height"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "cone"
+                  },
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "origin": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "radius": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0.01,
+                    "maximum": 100
+                  },
+                  "step": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "role": {
+                    "enum": [
+                      "given",
+                      "solution"
+                    ]
+                  },
+                  "style": {
+                    "enum": [
+                      "accent",
+                      "secondary",
+                      "guide"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "maxItems": 24,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "pairs"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "perpendicular"
+                  },
+                  "pairs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "pairs"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "parallel"
+                  },
+                  "pairs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "pairs"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "equal_length"
+                  },
+                  "pairs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "points"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "collinear"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "point",
+                  "circle"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "on_circle"
+                  },
+                  "point": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  },
+                  "circle": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "points",
+                  "degrees"
+                ],
+                "properties": {
+                  "kind": {
+                    "const": "angle_degrees"
+                  },
+                  "points": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]{0,5}$"
+                    }
+                  },
+                  "degrees": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 180
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
     }
   }
 }

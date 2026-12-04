@@ -118,3 +118,7 @@ Use `figure_spec` for bounded mathematical parameters, or the existing `figure` 
 Read [parameterized figures](references/parameterized-figures.md) for the 32 model families, graph windows, answer masking and consistency checks. Use question=true on supported independent practice diagrams. For six-version production, run `python scripts/check_variants.py` with all six JSON files; a structural pass does not prove translated mathematical prose. Use `scripts/check_sync.py` to verify portable Skill copies (including README and CHANGELOG). Never report an unrun browser or visual check as PASS.
 
 Six-version parity additionally requires identical same-language source content (except platform/legacy footer) and matching symbolic MathML structure across languages; localized mtext is excluded from symbolic comparison. Review translated prose independently.
+
+
+## Composite scenes (L5)
+Use exactly one of figure, figure_spec, figure_scene. Read [figure-scene](references/figure-scene.md) for bounded composite geometry, constraints, analytic curves, proof marks, statistics, solid schematics and step/solution visibility. Prefer explicit mathematical constraints over visual guessing. Do not claim a general symbolic solver. Run unit tests plus browser audit; preserve identical scene specifications across all language/platform variants.

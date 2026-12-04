@@ -67,3 +67,6 @@ Legacy string presets are fixed examples; parameterized models use the separate 
 
 
 Seven supported parameterized models accept optional boolean `question`; explicit practice cards using them must set it true. See [parameterized figures](parameterized-figures.md) for six new model contracts and cross-version checks.
+
+
+`figure_scene` is a third mutually exclusive figure input. See [scene DSL](figure-scene.md) for its closed schema and construction/visibility constraints. Captions require one of the three figure inputs.

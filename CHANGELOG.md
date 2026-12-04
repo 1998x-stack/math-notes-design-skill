@@ -1,3 +1,8 @@
+# 4.0.0 — Composite scene DSL foundation
+
+- Add a bounded composite figure_scene input, geometry construction and checks, sampled functions/tangents, statistics, schematic solids, step/solution visibility, label placement and regression tests.
+- Integrate with build, schema, communication, browser audit and six-variant comparison. Preserve old figure interfaces.
+
 - Follow-up quality refinement: mask number-line target tick, correct axis labels and integral bounds, and strengthen same-language and symbolic MathML variant checks.
 
 # 4.0.0 — Parameterized quality and consistency extension

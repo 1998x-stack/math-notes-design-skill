@@ -17,7 +17,9 @@ AUDIT_JS = r'''() => [...document.querySelectorAll('.card')].map((c,i)=>{
  for(const e of c.querySelectorAll('.block')){const q=e.getBoundingClientRect();for(const ch of e.children){const z=ch.getBoundingClientRect();if(!bounds(z,q.left,q.right)||z.bottom>q.bottom+2)errors.push('block child overflow: '+ch.tagName)}}
  for(const e of c.querySelectorAll('svg text')){const q=e.getBBox(),v=e.ownerSVGElement.viewBox.baseVal;if(q.x<v.x-2||q.y<v.y-2||q.x+q.width>v.x+v.width+2||q.y+q.height>v.y+v.height+2)errors.push('SVG label clipped: '+e.textContent)}
  for(const svg of c.querySelectorAll('svg:has([data-figure-kind])')){
-  const labels=[...svg.querySelectorAll('text')].filter(e=>e.textContent.trim()).map(e=>({text:e.textContent,b:e.getBoundingClientRect()}));
+  const labels=[...svg.querySelectorAll('text')].filter(e=>e.textContent.trim()).map(e=>({text:e.textContent,b:e.getBoundingClientRect(),size:parseFloat(getComputedStyle(e).fontSize)}));
+  const v=svg.viewBox.baseVal, scale=Math.min(svg.getBoundingClientRect().width/v.width,svg.getBoundingClientRect().height/v.height)/3;
+  for(const p of labels)if(p.size*scale<8)warnings.push('SVG label below 8px at phone preview: '+p.text);
   for(let a=0;a<labels.length;a++)for(let j=a+1;j<labels.length;j++){
    const p=labels[a],q=labels[j],w=Math.min(p.b.right,q.b.right)-Math.max(p.b.left,q.b.left),h=Math.min(p.b.bottom,q.b.bottom)-Math.max(p.b.top,q.b.top);
    if(w>3&&h>3&&w*h>Math.min(p.b.width*p.b.height,q.b.width*q.b.height)*.25)warnings.push('SVG label collision: '+p.text+' / '+q.text);
